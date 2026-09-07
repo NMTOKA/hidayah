@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "@type": ["Organization", "MedicalBusiness"],
               name: site.name,
               url: site.url,
-              telephone: site.phone,
+              telephone: site.phoneHref.replace("tel:", ""),
               slogan: site.tagline,
               areaServed: { "@type": "Country", name: "Australia" },
               knowsLanguage: ["en", "ar", "tr", "ur", "so", "bn"],

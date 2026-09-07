@@ -60,11 +60,11 @@ arrangements usually look like the latter.
 Small, cheap, and blocks a surprising amount. The phone number alone surfaces in ~20 places
 on the site, all from `lib/site.ts`.
 
-- [ ] 🔴 **Phone number.** A 1300 number, or a mobile to start with
+- [x] 🔴 **Phone number** — 0435 632 118 (mobile, to start with)
 - [ ] 🔴 **Email address** that actually receives mail
 - [ ] **Domain** — `hidayahcareaustralia.com.au`. The ABN now exists, which is what
       `.com.au` registration requires
-- [ ] Update `lib/site.ts`: `phone`, `phoneHref`, `email`, `url`
+- [~] Update `lib/site.ts`: `phone` ✅, `phoneHref` ✅, `email`, `url`
 
 > ⚠️ **Do not attach the domain to Vercel until [Phase 6](#phase-6--launch-gate) is clear.**
 > Protection is set to `all_except_custom_domains` — attaching a custom domain removes it
