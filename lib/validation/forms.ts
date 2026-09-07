@@ -15,9 +15,9 @@ const phone = z
 /* Values match the Postgres enquiry_kind enum and must not change without
    a migration. Only the labels are audience-facing. */
 export const ENQUIRY_KINDS = [
-  { value: "staffing", label: "I need staff for my organisation" },
-  { value: "aged_care", label: "Staffing for residential aged care" },
-  { value: "disability_ndis", label: "Staffing for home care or disability services" },
+  { value: "staffing", label: "We are a registered provider looking to subcontract" },
+  { value: "aged_care", label: "Residential aged care service delivery" },
+  { value: "disability_ndis", label: "Home care or disability service delivery" },
   { value: "careers", label: "I'm looking for work" },
   { value: "complaint", label: "A complaint or concern" },
   { value: "accessibility", label: "A problem with this website" },

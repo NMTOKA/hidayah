@@ -50,6 +50,19 @@ export const site = {
    * TODO: set once the Labour Hire Authority grants the licence.
    */
   labourHireLicence: null as string | null,
+  /**
+   * Whether Victorian labour hire licensing applies to us at all.
+   *
+   * As an associated provider we deliver services under our own
+   * supervision rather than supplying workers to a host, which may put
+   * us outside the scheme. Unconfirmed until the Labour Hire Authority
+   * says so (1300 545 200), so the footer stays silent on licensing
+   * rather than asserting a status either way.
+   */
+  labourHireApplies: null as boolean | null,
+  /** Accurate today, and the thing providers actually need to know. */
+  associatedProviderStatement:
+    "An associated provider under the Aged Care Act 2024. We deliver funded aged care services on behalf of registered providers.",
 } as const;
 
 export type NavItem = {
@@ -61,50 +74,43 @@ export type NavItem = {
 
 export const nav: NavItem[] = [
   {
-    label: "Staffing",
-    href: "/staffing",
+    label: "Services",
+    href: "/services",
     children: [
       {
-        label: "Nurses",
-        href: "/staffing/nurses",
-        description: "Registered and Enrolled Nurses for shifts and roster lines",
+        label: "How we work together",
+        href: "/services/how-we-work-together",
+        description: "The subcontract relationship, and who carries what",
       },
       {
-        label: "Care staff",
-        href: "/staffing/care-staff",
-        description: "AINs, personal care workers and support workers",
+        label: "Personal care & daily living",
+        href: "/services/personal-care",
+        description: "Direct care delivered to your clients",
       },
       {
-        label: "How we credential",
-        href: "/staffing/credentialing",
-        description: "What every worker has completed before a first shift",
+        label: "Nursing services",
+        href: "/services/nursing",
+        description: "Clinical care by our Registered and Enrolled Nurses",
       },
       {
-        label: "Culturally matched staff",
-        href: "/staffing/culturally-matched-staff",
-        description: "Workers matched to your residents' language and faith",
+        label: "Culturally responsive care",
+        href: "/services/culturally-responsive-care",
+        description: "Matched to your clients' language, faith and preferences",
+      },
+      {
+        label: "How we evidence compliance",
+        href: "/services/compliance",
+        description: "Screening, Code of Conduct and audit-ready records",
       },
     ],
   },
   {
-    label: "Who we staff",
+    label: "Who we partner with",
     href: "/sectors",
     children: [
-      {
-        label: "Residential aged care",
-        href: "/sectors/residential-aged-care",
-        description: "Facilities and nursing homes across Victoria",
-      },
-      {
-        label: "Home care providers",
-        href: "/sectors/home-care-providers",
-        description: "Support at Home and CHSP providers",
-      },
-      {
-        label: "Disability providers",
-        href: "/sectors/disability-providers",
-        description: "SIL, SDA and community services",
-      },
+      { label: "Residential aged care", href: "/sectors/residential-aged-care" },
+      { label: "Home care providers", href: "/sectors/home-care-providers" },
+      { label: "Disability providers", href: "/sectors/disability-providers" },
     ],
   },
   {
@@ -138,6 +144,6 @@ export const legalNav: NavItem[] = [
 ];
 
 export const utilityNav: NavItem[] = [
-  { label: "Request staff", href: "/contact" },
+  { label: "Discuss a partnership", href: "/contact" },
   { label: "Refer a worker", href: "/refer-a-worker" },
 ];

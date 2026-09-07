@@ -8,29 +8,44 @@ healthcare staffing.
 The original approved plan — research, regulatory context, and the
 **pre-launch compliance checklist** — is at [`docs/PLAN.md`](docs/PLAN.md).
 
+## Progress tracker
+
+Business milestones and build tasks are tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+Most remaining blockers are not code.
+
 ## What this business actually is
 
-Hidayah is a **labour hire / staffing business**, not a care provider. It supplies nurses
-and care staff to residential aged care facilities, home care providers and disability
-services across Victoria. The client relationship belongs to those organisations.
+Hidayah is an **associated provider** under the Aged Care Act 2024: it delivers
+government-funded aged care services *on behalf of* registered providers, under written
+subcontract, using its own workers under its own supervision.
 
-An earlier version of this site was built as a consumer-facing care provider — Support at
-Home, CHSP, private home care, NDIS participant pages. That was wrong and has been
-restructured. Old URLs 301 to their B2B equivalents in `next.config.ts`.
+It is **not** a registered provider (the partner holds registration, funding and the client
+relationship) and **not** a labour hire agency (we deliver a service, we do not supply
+workers to work under someone else's direction).
+
+Two earlier framings were wrong and have been corrected: a consumer-facing care provider,
+then a staffing agency. Old URLs 301 to current equivalents in `next.config.ts`.
+
+**Why this matters commercially.** A registered provider engaging us is accountable for our
+workers as if they were its own, must notify the Commission of the arrangement, and must
+evidence oversight. The site is built to make accepting that accountability feel safe —
+which is why `/services/compliance` and `/services/how-we-work-together` are the two most
+important pages on it.
 
 ### Labour hire licensing — the launch blocker
 
-Victoria requires a labour hire licence (Labour Hire Licensing Act 2018), and nursing
-agencies are in scope. **Advertising labour hire services while unlicensed is a separate
-offence** — $167,280 for a corporation, $41,820 for an individual (2026-27). Providing
-them unlicensed is $669,120 / $167,280.
+Victorian labour hire licensing turns on whether workers are **supplied to a host** to work
+in that host's business, or whether we **deliver a service** under our own direction. The
+associated provider model looks like the latter, which may put us outside the scheme —
+but classification depends on the actual contracts and is unconfirmed.
 
-This website is advertising. It must not go public until the licence is granted.
+Until it is settled the site must not describe itself as supplying labour. Penalties for
+advertising labour hire while unlicensed are $167,280 for a corporation.
 
-`site.labourHireLicence` is `null`, so the footer renders an honest "application in
-progress" line. Set it to the licence number once granted — hosts are legally obliged to
-verify providers on the LHA register before engaging them, so displaying it removes
-friction from every B2B conversation.
+`site.labourHireApplies` is `null` and `site.labourHireLicence` is `null`, so the footer
+states the associated provider relationship — which is accurate — and says nothing about
+licensing either way. Confirm with the Labour Hire Authority on **1300 545 200**, then set
+both fields.
 
 Verify status: <https://www.labourhireauthority.vic.gov.au/check-a-provider-s-licence-status/>
 Authority enquiries: 1300 545 200.
