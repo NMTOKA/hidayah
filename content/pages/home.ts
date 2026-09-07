@@ -9,8 +9,8 @@ import type { PageDoc } from "@/lib/content/types";
  * problem" — because under the Aged Care Act 2024 our workers count as
  * theirs and they must evidence oversight to the Commission.
  *
- * TODO: the stat band renders em-dashes until real figures exist. Do not
- * invent them — this audience does due diligence.
+ * The band under the hero carries process commitments rather than
+ * statistics. See the note on that block before changing it.
  */
 export const homePage: PageDoc = {
   slug: "",
@@ -31,12 +31,29 @@ export const homePage: PageDoc = {
       },
     },
     {
+      /* Not headcount or client volume. A company registered in August 2026
+         has no impressive numbers, and a thin figure a provider can check is
+         worse than none. These are process commitments — true from day one,
+         and precisely what a provider assessing subcontracting risk asks
+         about. Replace only with something equally verifiable. */
       _type: "statBand",
       stats: [
-        { value: "—", label: "Care and nursing workers" },
-        { value: "—", label: "Registered providers we deliver for" },
-        { value: "—", label: "Languages spoken by our workers" },
-        { value: "—", label: "Victorian regions covered" },
+        {
+          value: "Verified at source",
+          label: "AHPRA and screening checks completed before any delivery",
+        },
+        {
+          value: "Same day",
+          label: "Incident notification, with a written report within 24 hours",
+        },
+        {
+          value: "On request",
+          label: "Audit-ready compliance evidence for any worker, any time",
+        },
+        {
+          value: "In writing",
+          label: "Scope and obligations agreed before delivery begins",
+        },
       ],
     },
     {
