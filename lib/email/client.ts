@@ -16,9 +16,25 @@ export function getResend(): Resend | null {
   return cached;
 }
 
-/** Verified sending domain. Must be configured in Resend before launch. */
-export const FROM =
-  process.env.RESEND_FROM ?? "Hidayah Health Care <noreply@hidayahhealthcare.com.au>";
+/**
+ * Sending identity.
+ *
+ * No silent default: falling back to an address on an unverified domain
+ * makes every send fail while looking configured, which is exactly the
+ * failure mode this whole layer is built to avoid. An unset value is
+ * surfaced loudly instead, and getResend() refuses to send without it.
+ */
+export function getFrom(): string | null {
+  const from = process.env.RESEND_FROM;
+  if (!from) {
+    console.error(
+      "[email] RESEND_FROM is not set — refusing to send. " +
+        "Set it in .env.local (see .env.example).",
+    );
+    return null;
+  }
+  return from;
+}
 
 /**
  * Where each enquiry type is routed. Falls back to ENQUIRY_TO_EMAIL so
