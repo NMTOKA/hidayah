@@ -291,6 +291,28 @@ breach, not a marketing error.
 The lockups use live `<text>` with Fraunces and Public Sans. **Convert to outlines before
 sending to any printer or signwriter** — they will not have the fonts.
 
+## Repository and deployment
+
+- **GitHub:** `NMTOKA/hidayah` (private)
+- **Vercel:** `chalk-den/hidayah`, connected to that repo, production branch `main`
+- **Region:** `syd1`, pinned in `vercel.json`
+
+**Every push to `main` deploys to production automatically.** There is no manual step.
+
+### The protection setting is load-bearing
+
+SSO protection is set to `all_except_custom_domains`. Every `*.vercel.app` URL — preview
+*and* production — sits behind Vercel login, which is why pushing does not publish
+anything.
+
+**Attaching a custom domain removes that protection and makes the site publicly live.**
+For a labour hire business advertising without a licence, that is a $167,280 exposure.
+The safe order is: licence granted → `site.labourHireLicence` set → domain attached.
+Not the reverse.
+
+To harden it so custom domains are covered too, set protection to `standard` in
+Vercel → Settings → Deployment Protection, and lift it deliberately at launch.
+
 ## Deploying to Vercel
 
 Environment variables to set in the Vercel project:
