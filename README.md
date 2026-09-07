@@ -8,6 +8,33 @@ healthcare staffing.
 The original approved plan — research, regulatory context, and the
 **pre-launch compliance checklist** — is at [`docs/PLAN.md`](docs/PLAN.md).
 
+## What this business actually is
+
+Hidayah is a **labour hire / staffing business**, not a care provider. It supplies nurses
+and care staff to residential aged care facilities, home care providers and disability
+services across Victoria. The client relationship belongs to those organisations.
+
+An earlier version of this site was built as a consumer-facing care provider — Support at
+Home, CHSP, private home care, NDIS participant pages. That was wrong and has been
+restructured. Old URLs 301 to their B2B equivalents in `next.config.ts`.
+
+### Labour hire licensing — the launch blocker
+
+Victoria requires a labour hire licence (Labour Hire Licensing Act 2018), and nursing
+agencies are in scope. **Advertising labour hire services while unlicensed is a separate
+offence** — $167,280 for a corporation, $41,820 for an individual (2026-27). Providing
+them unlicensed is $669,120 / $167,280.
+
+This website is advertising. It must not go public until the licence is granted.
+
+`site.labourHireLicence` is `null`, so the footer renders an honest "application in
+progress" line. Set it to the licence number once granted — hosts are legally obliged to
+verify providers on the LHA register before engaging them, so displaying it removes
+friction from every B2B conversation.
+
+Verify status: <https://www.labourhireauthority.vic.gov.au/check-a-provider-s-licence-status/>
+Authority enquiries: 1300 545 200.
+
 ## Naming — read before changing
 
 Three names exist and they are not interchangeable:

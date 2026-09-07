@@ -1,99 +1,120 @@
 import type { PageDoc } from "@/lib/content/types";
 
-/* TODO — PLACEHOLDER STATISTICS. Replace with Hidayah's real figures
-   before launch. Publishing invented numbers on an aged care site is a
-   trust problem, and where they touch registration, a compliance one. */
+/**
+ * Homepage — B2B.
+ *
+ * The audience is a facility manager or care manager who is short-staffed
+ * this week, not a family looking for care. Every claim here has to survive
+ * a buyer who has been let down by agencies before.
+ *
+ * TODO: the stat band renders em-dashes until real figures exist. Do not
+ * invent them — this audience checks.
+ */
 export const homePage: PageDoc = {
   slug: "",
   title: "Hidayah Care Australia — Guided by care",
   description:
-    "Aged care, disability and NDIS support delivered with respect for who you are. Support at Home, CHSP, private care and healthcare staffing across Victoria.",
+    "Nurses and care staff for Victorian aged care facilities. Credentialed before their first shift, matched to your residents, and the same faces back next week.",
   blocks: [
     {
       _type: "hero",
-      eyebrow: "Aged care · Disability & NDIS · Healthcare staffing",
-      heading: "Care that respects who you are.",
+      eyebrow: "Aged care staffing · Victoria",
+      heading: "The same faces back next week.",
       body:
-        "Hidayah means guidance. Working out what support you can get — and who should provide it — is confusing. We'll walk you through it in plain language, then deliver care that fits your life, your family and your faith.",
-      primary: { href: "/contact", label: "Book a free consultation" },
-      secondary: { href: "/aged-care", label: "Explore aged care" },
+        "Agency staffing has a reputation problem and most of it is deserved. A different worker every shift costs you more than the hourly rate — in handover time, in resident distress, and in the risk that someone misses something. We roster the same people back to the same facility wherever we can.",
+      primary: { href: "/contact", label: "Request staff" },
+      secondary: { href: "/staffing/credentialing", label: "How we credential" },
     },
     {
       _type: "statBand",
       stats: [
-        { value: "—", label: "People supported each week" },
-        { value: "—", label: "Care and support workers" },
-        { value: "—", label: "Languages spoken by our team" },
-        { value: "—", label: "Victorian regions we serve" },
+        { value: "—", label: "Nurses and care staff on our books" },
+        { value: "—", label: "Facilities we staff in Victoria" },
+        { value: "—", label: "Languages spoken by our workers" },
+        { value: "—", label: "Average fill time for a short-notice shift" },
       ],
     },
     {
       _type: "serviceGrid",
-      id: "help",
-      heading: "How we can help",
+      id: "who",
+      heading: "Who we supply",
       intro:
-        "Three ways we work — with older people and their families, with NDIS participants, and with the organisations who need qualified care staff.",
+        "Credentialed before a first shift, not after it. You can request current evidence for any worker we have sent you.",
       cards: [
         {
-          audience: "For older people & families",
-          title: "Aged care at home",
-          href: "/aged-care",
+          audience: "Clinical",
+          title: "Registered & Enrolled Nurses",
+          href: "/staffing/nurses",
           description:
-            "Support at Home, CHSP and private care. Help with personal care, housework, nursing, allied health and getting out into the community.",
+            "AHPRA registration verified at source and monitored for changes. Medication endorsement recorded where held.",
         },
         {
-          audience: "For NDIS participants",
-          title: "Disability & NDIS support",
-          href: "/disability-ndis",
+          audience: "Direct care",
+          title: "AINs & personal care workers",
+          href: "/staffing/care-staff",
           description:
-            "Daily living support, community access and supported independent living, delivered by workers who are matched to you.",
+            "Certificate III qualified or working towards it, with manual handling, infection control and dementia care current.",
         },
         {
-          audience: "For providers & facilities",
-          title: "Healthcare staffing",
-          href: "/for-providers",
+          audience: "What makes us different",
+          title: "Culturally matched staff",
+          href: "/staffing/culturally-matched-staff",
           description:
-            "Registered nurses, enrolled nurses, AINs, support workers and allied health professionals — for a single shift or an ongoing contract.",
+            "Workers matched to your residents' language, faith and gender preferences — at the point of allocation, not on request.",
         },
       ],
     },
     {
       _type: "featureSplit",
       id: "cultural",
-      eyebrow: "What makes us different",
-      heading: "Care that already understands your household.",
+      eyebrow: "Where we are genuinely different",
+      heading: "Your CALD residents, properly supported.",
       body:
-        "Most providers treat culture as a box to tick at intake. We build it into the care plan. That means you are not explaining yourself every time a new worker walks through the door — and it applies to every family we support, whatever their background.",
+        "Standard 1 of the strengthened Quality Standards makes diversity your obligation, and it is usually hardest to meet at 3am with an agency worker who has never met the resident. This is the part of our workforce we have built deliberately.",
       tone: "gold-tint",
       points: [
-        "Halal meal preparation, and respect for how your kitchen is run",
-        "Prayer times and direction accommodated in the care schedule",
-        "Gender-matched personal care, arranged as the default and not on request",
-        "Support workers who speak your language — Arabic, Turkish, Urdu, Somali, Bengali and more",
-        "Care plans that account for Ramadan, Eid and other observances",
-        "Culturally aware palliative and end-of-life support, with family involved",
+        "Workers who speak your residents' languages — Arabic, Turkish, Urdu, Somali, Bengali and more",
+        "Gender-matched personal care arranged at allocation, not left to the shift",
+        "Halal food handling understood, including why separate utensils matter",
+        "Staff who can support prayer and observance without being asked how",
+        "Ramadan rostering that accounts for changed meal and medication timing",
+        "Culturally aware support at end of life, where families are most exposed",
       ],
       cta: {
-        href: "/aged-care/culturally-responsive-care",
-        label: "Read about culturally responsive care",
+        href: "/staffing/culturally-matched-staff",
+        label: "How cultural matching works",
       },
     },
     {
       _type: "stepProcess",
-      heading: "Getting started is simpler than it looks",
+      heading: "How a booking works",
       intro:
-        "Most people come to us unsure whether they even qualify. That first conversation is free, and there is no obligation.",
+        "No portal to learn and no account manager you never reach. Tell us the gap, we tell you honestly whether we can cover it.",
       steps: [
-        { title: "Talk to us", body: "Tell us what is going on at home. We'll explain what support exists and what you are likely to be eligible for." },
-        { title: "Get assessed", body: "For government-funded care you'll need an assessment through My Aged Care or the NDIS. We'll help you arrange it." },
-        { title: "Plan your care", body: "We sit down with you and your family to design a plan around your routine, your preferences and your budget." },
-        { title: "Start support", body: "Your workers are matched to you and introduced properly. We check in regularly and adjust as things change." },
+        {
+          title: "Tell us the gap",
+          body: "The shift pattern, the setting and any resident needs that affect who we should send.",
+        },
+        {
+          title: "We answer honestly",
+          body: "Including when the answer is no. A quick no is more useful to you than a fill we cannot sustain.",
+        },
+        {
+          title: "We match, not just fill",
+          body: "Skills, location, language and gender preference. Wherever possible, someone who has worked your floor before.",
+        },
+        {
+          title: "You hear from us first",
+          body: "If anything goes wrong on our shift, you hear it from us the same day — not at your next audit.",
+        },
       ],
     },
     {
       _type: "ctaBand",
-      heading: "Not sure where to start?",
-      body: "Have a free, no-obligation conversation with someone who knows the system. We'll tell you what you're entitled to, even if that turns out not to be us.",
+      heading: "Struggling with a roster line you cannot fill?",
+      body:
+        "Tell us the shift pattern and where you are. We will tell you honestly what we can cover consistently in your area.",
+      primaryLabel: "Request staff",
     },
   ],
 };

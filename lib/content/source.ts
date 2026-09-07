@@ -1,8 +1,7 @@
 import type { PageDoc } from "./types";
 import { homePage } from "@/content/pages/home";
-import { agedCarePages } from "@/content/pages/aged-care";
-import { disabilityPages } from "@/content/pages/disability";
-import { providerPages } from "@/content/pages/providers";
+import { staffingPages } from "@/content/pages/staffing";
+import { sectorPages } from "@/content/pages/sectors";
 import { careerPages } from "@/content/pages/careers";
 import { aboutPages } from "@/content/pages/about";
 import { legalPages } from "@/content/pages/legal";
@@ -23,9 +22,8 @@ import { PAGE_QUERY, ALL_PAGES_QUERY } from "@/sanity/lib/queries";
 
 const filePages: PageDoc[] = [
   homePage,
-  ...agedCarePages,
-  ...disabilityPages,
-  ...providerPages,
+  ...staffingPages,
+  ...sectorPages,
   ...careerPages,
   ...aboutPages,
   ...legalPages,

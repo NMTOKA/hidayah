@@ -77,6 +77,14 @@ export function Footer() {
             on which we work and live, and pays respect to Elders past and present. We welcome
             people of every faith, culture, language, ability, gender and sexuality.
           </p>
+          {/* Hosts are legally obliged to verify labour hire providers on
+              the LHA register before engaging them, so the status is stated
+              plainly rather than omitted until the licence lands. */}
+          <p className="mt-4 text-sm text-jade-100">
+            {site.labourHireLicence
+              ? `Victorian labour hire licence ${site.labourHireLicence}`
+              : "Victorian labour hire licence: application in progress. We will confirm our current status in writing on request."}
+          </p>
           <p className="mt-4 text-sm text-jade-100">
             {/* The ABN is shown against the registered legal entity, not the
                 trading name — they currently differ. See the README. */}

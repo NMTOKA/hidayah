@@ -43,8 +43,8 @@ export function getFrom(): string | null {
 export function inboxFor(kind: string): string | null {
   const fallback = process.env.ENQUIRY_TO_EMAIL ?? null;
   const map: Record<string, string | undefined> = {
-    aged_care: process.env.INBOX_AGED_CARE,
-    disability_ndis: process.env.INBOX_NDIS,
+    aged_care: process.env.INBOX_AGED_CARE,     // residential
+    disability_ndis: process.env.INBOX_NDIS,    // home care + disability
     staffing: process.env.INBOX_STAFFING,
     careers: process.env.INBOX_CAREERS,
     // Complaints must reach someone accountable, not a general inbox.

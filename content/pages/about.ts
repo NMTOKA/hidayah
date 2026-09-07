@@ -18,7 +18,7 @@ export const aboutPages: PageDoc[] = [
         eyebrow: "About us",
         heading: "Hidayah means guidance.",
         body:
-          "We are an Australian aged care and disability provider, and a healthcare staffing agency. We were founded on a straightforward observation: families navigating this system are given forms when what they need is someone to explain things.",
+          "We supply nurses and care staff to aged care, home care and disability providers across Victoria. We are a staffing business, not a care provider — the organisations we work with hold the client relationship, and our job is to make sure the person who turns up is the right one.",
         primary: { href: "/contact", label: "Get in touch" },
       },
       {
@@ -50,7 +50,7 @@ export const aboutPages: PageDoc[] = [
         eyebrow: "Our story",
         heading: "Founded because the system was not built for every family.",
         body:
-          "Hidayah was started by people who had watched their own parents and grandparents receive care that did not understand them — and who believed that could be done properly rather than apologised for.",
+          "Hidayah was started by people who had watched their own parents and grandparents receive care from workers who did not understand them — and who concluded that the fix belongs upstream, in who gets sent to the shift.",
       },
       {
         _type: "richText",
