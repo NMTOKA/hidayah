@@ -100,10 +100,12 @@ Corrected the site from "staffing agency" to "associated provider". See
 Everything here is currently a placeholder. **Do not invent any of it** — this audience
 checks, and a registered provider doing due diligence will notice.
 
-- [ ] 🔴 **Stat band** on the homepage renders `—` in 4 places (`content/pages/home.ts`).
-      Real figures only
-- [ ] 🔴 **Team page** — at minimum, whoever holds clinical governance responsibility, named,
-      with a photograph. Stock photography is worse than none
+- [x] **Stat band** — replaced with process commitments rather than figures. A company
+      registered in Aug 2026 has no headcount worth publishing, and a thin number a
+      partner can check is worse than none. Revisit only when a figure genuinely helps
+- [ ] 🔴 **Team page** — waiting on names. Needed per person: full name, role, background,
+      qualifications, and **who holds clinical governance responsibility**. Photograph
+      optional but real only — stock photography is worse than none
 - [ ] **Founding story** (`about/our-story`) — specific and personal. A generic version is
       worse than none
 - [ ] **Languages actually spoken** across the current workforce
