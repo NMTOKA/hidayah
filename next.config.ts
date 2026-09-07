@@ -58,6 +58,8 @@ const nextConfig: NextConfig = {
       { source: "/staffing/credentialing", destination: "/services/compliance", permanent: true },
       { source: "/staffing/culturally-matched-staff", destination: "/services/culturally-responsive-care", permanent: true },
       { source: "/for-providers/clinical-governance", destination: "/services/compliance", permanent: true },
+      // Team page unpublished until there are real people to name.
+      { source: "/about/team", destination: "/about", permanent: false },
       // Consumer referral route makes no sense here.
       { source: "/refer", destination: "/contact", permanent: true },
     ];
