@@ -162,6 +162,26 @@ ORDER BY created_at DESC;
 Run this until `RESEND_API_KEY` and `ENQUIRY_TO_EMAIL` are set, because until then
 **every** submission lands in the database with nobody notified.
 
+### Setting Resend up
+
+```bash
+# 1. Sign up at resend.com and create an API key with sending access
+# 2. Put it in .env.local:
+#      RESEND_API_KEY=re_...
+#      RESEND_FROM="Hidayah Health Care <onboarding@resend.dev>"
+#      ENQUIRY_TO_EMAIL=you@example.com
+# 3. Verify it works — sends one of each template so you can see them:
+npm run email:test -- you@example.com
+```
+
+`onboarding@resend.dev` works immediately but **only delivers to the email
+address on your own Resend account**. Once `hidayahhealthcare.com.au` is
+registered, add it under Resend → Domains, complete the DNS records, then switch
+`RESEND_FROM` to `noreply@hidayahhealthcare.com.au` and re-run the test.
+
+`npm run email:test` also reports routing gaps — a working API key with no
+`ENQUIRY_TO_EMAIL` still means real submissions reach nobody.
+
 **Routing.** Everything falls back to `ENQUIRY_TO_EMAIL`. Per-stream inboxes
 (`INBOX_AGED_CARE`, `INBOX_NDIS`, `INBOX_STAFFING`, `INBOX_CAREERS`, `INBOX_REFERRALS`,
 `INBOX_COMPLAINTS`, `INBOX_ACCESSIBILITY`) override it. Route complaints to someone
