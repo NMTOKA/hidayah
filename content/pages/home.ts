@@ -5,9 +5,9 @@ import type { PageDoc } from "@/lib/content/types";
    trust problem, and where they touch registration, a compliance one. */
 export const homePage: PageDoc = {
   slug: "",
-  title: "Hidayah Health Care Australia — Guided by care",
+  title: "Hidayah Care Australia — Guided by care",
   description:
-    "Aged care, disability and NDIS support delivered with respect for who you are. Support at Home, CHSP, private care and healthcare staffing across Australia.",
+    "Aged care, disability and NDIS support delivered with respect for who you are. Support at Home, CHSP, private care and healthcare staffing across Victoria.",
   blocks: [
     {
       _type: "hero",
@@ -24,7 +24,7 @@ export const homePage: PageDoc = {
         { value: "—", label: "People supported each week" },
         { value: "—", label: "Care and support workers" },
         { value: "—", label: "Languages spoken by our team" },
-        { value: "—", label: "Locations across Australia" },
+        { value: "—", label: "Victorian regions we serve" },
       ],
     },
     {

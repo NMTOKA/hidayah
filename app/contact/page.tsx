@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact us",
   description:
-    "Talk to Hidayah Health Care Australia about aged care, NDIS support, staffing or working with us. Free, no-obligation conversation.",
+    "Talk to Hidayah Care Australia about aged care, NDIS support, staffing or working with us. Free, no-obligation conversation.",
   alternates: { canonical: "/contact" },
 };
 
