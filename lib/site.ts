@@ -23,8 +23,13 @@ export const site = {
   /* E.164 so the link works from overseas and while roaming, which a
      national display format does not. */
   phoneHref: "tel:+61435632118",
-  // TODO: a working address. The domain above does not resolve yet.
-  email: "hello@hidayahcareaustralia.com.au",
+  /**
+   * TODO: NOT YET DELIVERABLE. hidayahcareaustralia.com.au returns
+   * NXDOMAIN — the domain is not registered, so mail to this address
+   * bounces. Register the domain and set up a mailbox before relying on
+   * it, or before quoting it to anyone.
+   */
+  email: "admin@hidayahcareaustralia.com.au",
   /** Verified against the ABR: checksum valid, active from 18 Aug 2026. */
   abn: "68 701 505 857",
   /**
