@@ -1,0 +1,201 @@
+import type { PageDoc } from "@/lib/content/types";
+
+/**
+ * TODO before launch: every page in this cluster needs real content —
+ * founding story, named leadership with photographs, the actual
+ * registration categories held, and the real office locations.
+ * Placeholders are marked inline.
+ */
+export const aboutPages: PageDoc[] = [
+  {
+    slug: "about",
+    title: "About Hidayah",
+    description:
+      "Who we are, how we are governed, and where we work. Hidayah Health Care Australia provides aged care, disability support and healthcare staffing.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "About us",
+        heading: "Hidayah means guidance.",
+        body:
+          "We are an Australian aged care and disability provider, and a healthcare staffing agency. We were founded on a straightforward observation: families navigating this system are given forms when what they need is someone to explain things.",
+        primary: { href: "/contact", label: "Get in touch" },
+      },
+      {
+        _type: "serviceGrid",
+        id: "about-nav",
+        heading: "More about us",
+        cards: [
+          { title: "Our story", href: "/about/our-story", description: "Why Hidayah exists and what we set out to do differently." },
+          { title: "Quality & safety", href: "/about/quality-and-safety", description: "How we are governed, registered and held to account." },
+          { title: "Our team", href: "/about/team", description: "The people responsible for care and clinical oversight." },
+          { title: "Locations", href: "/about/locations", description: "Where we currently deliver services." },
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Want to talk to someone?",
+        body: "Whether you are looking for care, a job, or staff for your service — start with a conversation.",
+      },
+    ],
+  },
+
+  {
+    slug: "about/our-story",
+    title: "Our story",
+    description: "Why Hidayah Health Care Australia was founded and what we set out to do differently.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "Our story",
+        heading: "Founded because the system was not built for every family.",
+        body:
+          "Hidayah was started by people who had watched their own parents and grandparents receive care that did not understand them — and who believed that could be done properly rather than apologised for.",
+      },
+      {
+        _type: "richText",
+        id: "story",
+        heading: "Why we exist",
+        paragraphs: [
+          "TODO — replace with the real founding story: who started Hidayah, when, what happened that prompted it, and what the first year looked like. This is the most-read page on most provider sites after the service pages, and a generic version of it is worse than none.",
+          "It should be specific and personal. Families choosing a care provider are looking for evidence that real people are behind it.",
+        ],
+      },
+      {
+        _type: "featureSplit",
+        id: "values",
+        eyebrow: "What we hold ourselves to",
+        heading: "Four things we do not compromise on.",
+        body: "These are the standards we would want applied to our own families.",
+        tone: "jade-tint",
+        points: [
+          "Tell people the truth, including when it costs us the work",
+          "Match workers to households properly, every time",
+          "Pay and treat our staff well, because care quality follows from it",
+          "Respect how a household runs rather than expecting it to adapt to us",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Want to work with us?",
+        body: "For care, for staffing, or for a job — start with a conversation.",
+      },
+    ],
+  },
+
+  {
+    slug: "about/quality-and-safety",
+    title: "Quality and safety",
+    description:
+      "How Hidayah is registered and governed, our obligations under the Aged Care Act 2024 and the NDIS Code of Conduct, and how to raise a concern.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "Governance",
+        heading: "Who holds us to account, and how to use them.",
+        body:
+          "You have a right to complain about us to a regulator without going through us first. That is not something we will make difficult to find out about.",
+      },
+      {
+        _type: "richText",
+        id: "registration",
+        heading: "Our registration",
+        paragraphs: [
+          "TODO — before this page is published, confirm and state precisely: the registration category held under the Aged Care Act 2024, the NDIS registration groups held, the provider registration numbers, and the exact services each registration covers.",
+          "Do not publish 'registered provider' language until this has been checked against the register. Advertising a service you are not registered to deliver is a compliance breach, not a marketing error.",
+        ],
+      },
+      {
+        _type: "featureSplit",
+        id: "standards",
+        eyebrow: "The standards we work to",
+        heading: "What applies to us.",
+        body:
+          "The Aged Care Act 2024 and the seven strengthened Quality Standards have applied since 1 November 2025.",
+        points: [
+          "The strengthened Aged Care Quality Standards, including governance, clinical care, food and nutrition, dementia and diversity",
+          "The Aged Care Code of Conduct",
+          "The NDIS Practice Standards and the NDIS Code of Conduct",
+          "The Aged Care Rules 2025, including service agreement requirements",
+          "Privacy Act 1988 and the Australian Privacy Principles",
+        ],
+      },
+      {
+        _type: "richText",
+        id: "raise",
+        heading: "Raising a concern",
+        tone: "gold-tint",
+        paragraphs: [
+          "Tell us first if you are comfortable doing so — we would rather hear it and fix it. But you are not required to.",
+          "For aged care, contact the Aged Care Quality and Safety Commission on 1800 951 822. For NDIS services, contact the NDIS Quality and Safeguards Commission on 1800 035 544.",
+          "Raising a complaint will never affect the care you receive from us. See our feedback and complaints page for the full process.",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Have a concern about our service?",
+        body: "Tell us directly, or go straight to the regulator. Both are legitimate.",
+        primaryHref: "/legal/feedback-and-complaints",
+        primaryLabel: "Feedback and complaints",
+      },
+    ],
+  },
+
+  {
+    slug: "about/team",
+    title: "Our team",
+    description: "The people responsible for care delivery, clinical oversight and governance at Hidayah Health Care Australia.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "Our team",
+        heading: "The people accountable for your care.",
+        body:
+          "Families should be able to see who is responsible before they hand over the care of someone they love.",
+      },
+      {
+        _type: "richText",
+        id: "team",
+        heading: "Leadership",
+        paragraphs: [
+          "TODO — replace with real named team members: role, background, qualifications and a photograph. At minimum this page should name whoever holds clinical governance responsibility.",
+          "Stock photography is worse than no photograph. Families can tell.",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Want to speak to someone directly?",
+        body: "Ask for the person responsible for your service and we will put you through.",
+      },
+    ],
+  },
+
+  {
+    slug: "about/locations",
+    title: "Locations",
+    description: "Where Hidayah Health Care Australia currently delivers aged care, disability support and staffing services.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "Where we work",
+        heading: "Where we can currently deliver.",
+        body:
+          "Coverage varies by service. Rather than claim national coverage we cannot staff, we will tell you honestly what we can deliver in your suburb.",
+        primary: { href: "/contact", label: "Check your area" },
+      },
+      {
+        _type: "richText",
+        id: "locations",
+        heading: "Our service areas",
+        paragraphs: [
+          "TODO — replace with real office addresses, service regions per state, and contact details for each. Each location should eventually get its own page: location landing pages are the bulk of a care provider's organic search traffic, and they are the highest-return content to add after launch.",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Not sure if we cover your area?",
+        body: "Tell us your suburb and the service you need. We will give you a straight answer.",
+      },
+    ],
+  },
+];

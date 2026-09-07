@@ -1,0 +1,87 @@
+/* =============================================================
+   Hidayah Health Care Australia — design tokens
+   Single source of truth for colour, type and spacing.
+
+   Every colour pairing used for text is contrast-verified.
+   Ratios in comments are measured against sand-50 (#FAF7F2)
+   unless stated otherwise. Audience skews 75+, so body text
+   targets WCAG 2.2 AAA, and nothing ships below AA.
+   ============================================================= */
+
+@theme {
+  /* --- Brand: jade (primary) ------------------------------- */
+  --color-jade-900: #0A3B34;  /* 11.64 AAA — dark sections, footer */
+  --color-jade-700: #0F5C52;  /*  7.35 AAA — PRIMARY. buttons, links */
+  --color-jade-500: #1A8574;  /*  4.23 — NON-TEXT ONLY: hover, borders, illustration */
+  --color-jade-100: #DCEDE8;  /* tinted section background */
+
+  /* --- Brand: gold (accent) -------------------------------- */
+  --color-gold-800: #6B4C06;  /*  7.38 AAA — accent text */
+  --color-gold-700: #755206;  /*  6.63 AA  — accent text, small sizes ok */
+  --color-gold-600: #B8860F;  /*  3.04 — NON-TEXT / large text ≥24px only */
+  --color-gold-400: #D9A441;  /*  2.10 — DECORATIVE FILL ONLY. never text.
+                                  as a button fill it carries ink-900 at 7.37 AAA */
+  --color-gold-100: #FBF1DC;  /* warm callout background */
+
+  /* --- Neutrals -------------------------------------------- */
+  --color-ink-900: #14211E;   /* 15.52 AAA — body text */
+  --color-ink-600: #4A5A55;   /*  6.81 AA  — secondary text */
+  --color-sand-50: #FAF7F2;   /* page background — warm, not clinical white */
+  --color-sand-200: #EDE6DA;  /* borders, dividers, card edges */
+
+  /* --- Warmth accent --------------------------------------- */
+  --color-clay-700: #984424;  /*  6.17 AA  — clay as text */
+  --color-clay-500: #C4643F;  /*  3.75 — NON-TEXT / large text only */
+
+  /* --- Semantic (derived from brand hues, not stock Tailwind) */
+  --color-success: #1F6B4A;
+  --color-warning: #8A5A06;
+  --color-error:   #A32A1E;
+  --color-info:    #0F5C52;
+
+  /* --- Typography ------------------------------------------ */
+  --font-heading: var(--font-fraunces), 'Source Serif 4', Georgia, serif;
+  --font-body: var(--font-public-sans), system-ui, -apple-system, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif;
+
+  /* Base is 18px, not 16px. Non-negotiable for this audience.
+     1.25 modular scale. */
+  --text-xs:   0.778rem;  /* 14px — the floor. nothing smaller, ever */
+  --text-sm:   0.889rem;  /* 16px */
+  --text-base: 1rem;      /* 18px */
+  --text-lg:   1.25rem;   /* 22.5px */
+  --text-xl:   1.563rem;  /* 28px */
+  --text-2xl:  1.953rem;  /* 35px */
+  --text-3xl:  2.441rem;  /* 44px */
+  --text-4xl:  3.052rem;  /* 55px */
+  --text-5xl:  3.815rem;  /* 69px */
+
+  --leading-body: 1.65;
+  --leading-heading: 1.15;
+
+  /* --- Layout ---------------------------------------------- */
+  --measure: 68ch;          /* max line length for readable prose */
+  --radius-card: 0.75rem;
+  --radius-button: 0.5rem;
+  --shadow-card: 0 1px 2px rgb(20 33 30 / 0.05), 0 4px 12px rgb(20 33 30 / 0.06);
+
+  /* Tap targets: WCAG 2.2 AA requires 24px minimum.
+     We use 48px — older hands, smaller screens. */
+  --tap-min: 3rem;
+}
+
+/* Root font size drives the whole 18px scale. Using a percentage
+   rather than px so the user's browser font-size preference is
+   respected — critical for an older audience. */
+:root {
+  font-size: 112.5%; /* 18px at a 16px browser default */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

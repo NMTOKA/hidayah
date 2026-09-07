@@ -1,36 +1,241 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hidayah Health Care Australia
 
-## Getting Started
+Website for Hidayah Health Care Australia — aged care, disability & NDIS support, and
+healthcare staffing.
 
-First, run the development server:
+**Tagline:** Guided by care.
+
+## Running locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in DATABASE_URL
+npm run dev                  # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Layer | Choice | Status |
+|---|---|---|
+| Framework | Next.js 16 (App Router, RSC) + TypeScript | ✅ |
+| Styling | Tailwind CSS v4, tokens in `styles/tokens.css` | ✅ |
+| Content | Typed files in `content/`, read through `lib/content/source.ts` | ✅ |
+| Database | Neon Postgres, `ap-southeast-2` (Sydney), project `icy-lab-04712231` | ✅ |
+| Forms | Server Actions + Zod + honeypot | ✅ |
+| CMS | Sanity — schemas, Studio, seed script all built | 🟡 needs a project ID |
+| Email | Resend — templates, routing, confirmations | 🟡 needs an API key |
+| Security headers | HSTS, nosniff, frame-deny, permissions policy | ✅ |
+| Studio | Embedded at `/studio` | ✅ 404s until a project ID is set |
+| Hosting | Vercel | ⬜ not yet deployed |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Architecture
 
-## Learn More
+### Content is data, not JSX
 
-To learn more about Next.js, take a look at the following resources:
+Pages are `PageDoc` objects composed of typed blocks, rendered by
+`components/blocks/BlockRenderer.tsx`. This is why 26 pages cost roughly what 3 pages
+cost, and it is the same model Healthcare Australia uses to run 228 pages cheaply.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The block union in `lib/content/types.ts` is exhaustive — adding a block type without
+handling it in the renderer is a TypeScript error, not a silent blank section.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`SectionTone` is split into `LightSectionTone` (blocks that render dark ink text) and the
+full set. A block that renders ink text cannot be placed on a dark ground; the type
+forbids it rather than leaving it to review.
 
-## Deploy on Vercel
+### Sanity
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Everything is built: schemas, an embedded Studio at `/studio`, GROQ queries, a seed
+script, and a publish webhook. The only missing piece is a Sanity project, which needs a
+browser login.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Finishing the setup — three commands:**
+
+```bash
+npx sanity login
+npx sanity init --project-plan free   # creates the project, prints a project ID
+# put the project ID in .env.local as NEXT_PUBLIC_SANITY_PROJECT_ID,
+# then create an Editor token at sanity.io/manage -> API -> Tokens
+# and put it in SANITY_API_TOKEN
+npm run sanity:seed
+```
+
+`npm run sanity:seed:dry` prints what would be written without writing it. The seed is
+idempotent — every document has a deterministic id and is written with `createOrReplace`
+inside a single transaction, so re-running produces the same dataset rather than
+duplicates.
+
+**The switchover is an environment variable.** While `NEXT_PUBLIC_SANITY_PROJECT_ID` is
+unset, the site reads content from `content/` and `/studio` returns 404. Set it, and the
+same pages read from Sanity. No code changes.
+
+**Sanity failing never takes the site down.** Every fetch goes through
+`sanity/lib/fetch.ts`, which returns null on any error, and every caller falls back to
+the file content. This is verified: with an unreachable project configured, all routes
+still return 200 with full content and the fallback is logged per query. An out-of-date
+phone number is survivable; a blank complaints page is not.
+
+**Publishing updates the live site.** Point a Sanity webhook at `/api/revalidate` with
+`SANITY_REVALIDATE_SECRET` as the shared secret — setup details are in the route file.
+The signature is verified, so the endpoint cannot be used to force cache churn.
+
+### Content is the seed, not dead weight
+
+The typed files in `content/` remain useful after migration: they are the seed data and
+the fallback. Keep them roughly in step with Sanity, or re-seed from them after a major
+content restructure.
+
+## Design tokens
+
+`styles/tokens.css` is the single source of truth. Because the palette and type scale are
+declared in Tailwind v4's `@theme` block, Tailwind generates the utilities directly —
+use `bg-jade-700`, `text-2xl`, `rounded-card`, **not** `bg-[var(--color-jade-700)]`.
+Arbitrary `text-[var(--…)]` values are ambiguous between font-size and colour and will
+silently resolve to the wrong property.
+
+### Colour rules that are not negotiable
+
+Every text pairing is contrast-verified against `sand-50`. Four colours are
+**decorative only**:
+
+| Token | Ratio | Rule |
+|---|---|---|
+| `gold-400` | 2.10 | **Never text.** Fill only — as a button fill it carries `ink-900` at 7.37 (AAA) |
+| `gold-600` | 3.04 | Non-text, or large text ≥24px |
+| `clay-500` | 3.75 | Non-text, or large text |
+| `jade-500` | 4.23 | Non-text: hover, borders, illustration |
+
+For accent **text**, use `gold-700` (6.63 AA) or `gold-800` (7.38 AAA).
+
+### Typography
+
+Fraunces for headings, Public Sans (the Australian Government Design System face) for
+everything else. Base size is **18px**, set as `font-size: 112.5%` on `:root` so a reader
+who has already enlarged their browser text still gets their own scaling on top. 14px is
+the floor anywhere on the site, including legal text.
+
+## Accessibility
+
+WCAG 2.2 AA is a build requirement, not an audit item — there is real exposure under the
+Disability Discrimination Act 1992, and more so for a disability services provider.
+
+Nine representative routes currently pass axe-core with **0 violations**, covering the
+homepage, content pages, the job board, job detail, all three forms, and the legal pages.
+
+Still to do manually: screen reader passes (VoiceOver, NVDA), 200% zoom, and an older
+Android device.
+
+### Running axe — read this first
+
+**Run accessibility checks at a realistic viewport (1280px or wider).** At very narrow
+widths the footer's four columns stack into a single ~2700px column, and axe-core's
+background-colour detection gives up on elements that tall. It then falls back to the
+`body` background and reports the whole footer as failing contrast at 1.13:1.
+
+That is a false positive. The footer computes to `rgb(10, 59, 52)` (jade-900) with
+jade-100 text — a real ratio of **10.26 (AAA)**. The same pages report 0 violations at
+1280×900. If you see a wall of footer contrast failures, check the viewport before
+changing any colours.
+
+## Email
+
+Notification and confirmation email is built: per-stream routing, HTML templates, and
+reply-to set to the sender so staff can just hit reply.
+
+**Email is best-effort and never blocks a submission.** The row is written to Postgres
+first. If sending then fails — no API key, unverified domain, Resend outage — the person
+still sees success, the submission is still safe, and `notified_at` stays NULL.
+
+**Find submissions nobody was emailed about:**
+
+```sql
+SELECT 'enquiries' AS source, id::text, created_at FROM enquiries WHERE notified_at IS NULL
+UNION ALL SELECT 'job_applications', id::text, created_at FROM job_applications WHERE notified_at IS NULL
+UNION ALL SELECT 'referrals', id::text, created_at FROM referrals WHERE notified_at IS NULL
+ORDER BY created_at DESC;
+```
+
+Run this until `RESEND_API_KEY` and `ENQUIRY_TO_EMAIL` are set, because until then
+**every** submission lands in the database with nobody notified.
+
+**Routing.** Everything falls back to `ENQUIRY_TO_EMAIL`. Per-stream inboxes
+(`INBOX_AGED_CARE`, `INBOX_NDIS`, `INBOX_STAFFING`, `INBOX_CAREERS`, `INBOX_REFERRALS`,
+`INBOX_COMPLAINTS`, `INBOX_ACCESSIBILITY`) override it. Route complaints to someone
+accountable rather than a shared inbox — they carry regulatory timeframes, and the
+notification email says so.
+
+**Confirmations never echo the person's message back.** Enquiries can contain health
+information and email addresses are often shared within a household.
+
+## Security headers
+
+Set in `next.config.ts` for every route: HSTS (2 years, preload), `nosniff`,
+`X-Frame-Options: DENY`, `strict-origin-when-cross-origin`, a deny-all permissions
+policy, and `X-Robots-Tag: noindex` on `/studio`. `X-Powered-By` is off.
+
+**No Content-Security-Policy yet.** Next injects inline scripts and the Studio loads from
+several Sanity origins, so a real CSP needs nonce middleware and per-route allowances.
+Worth doing before launch — but a silently broken CSP is worse than none, so it is left
+as a deliberate follow-up rather than a half-configured header.
+
+## Database
+
+Neon Postgres in Sydney. Three tables: `enquiries`, `job_applications`, `referrals`.
+
+Form submissions contain health information — *sensitive information* under the Privacy
+Act 1988 — so they are stored in Australia rather than in a marketing tool or an overseas
+form service. Every form captures explicit consent (APP 3.3) at the point of collection.
+
+Referrals deliberately collect **initials and postcode only** for the person being
+referred, not a full identity, until that person has consented and become a client.
+
+## Before launch — placeholders that must be replaced
+
+Search for `TODO`:
+
+- `lib/site.ts` — phone number, email, **ABN** (required in the footer)
+- `content/pages/home.ts` — the stat band renders `—`. Real figures only.
+- `content/pages/about.ts` — founding story, named team, real locations
+- `content/pages/legal.ts` — privacy policy and terms need a lawyer, not a template
+- `content/pages/aged-care.ts` — the Support at Home funding table needs the full
+  official classification figures from health.gov.au
+- `content/jobs.ts` — example vacancies, not real openings
+- `content/posts.ts` — drafts, need editorial review
+
+**Registration claims.** Do not publish "registered provider" language until the
+registration category has been confirmed against the register for every service the site
+advertises. Advertising a service you are not registered to deliver is a compliance
+breach, not a marketing error.
+
+## Brand assets
+
+`brand/` holds the logo set: `mark.svg`, `mark-mono.svg`, `lockup-horizontal.svg`,
+`lockup-stacked.svg`, `lockup-reversed.svg`, `favicon.svg`.
+
+The lockups use live `<text>` with Fraunces and Public Sans. **Convert to outlines before
+sending to any printer or signwriter** — they will not have the fonts.
+
+## Deploying to Vercel
+
+Environment variables to set in the Vercel project:
+
+| Variable | Needed for |
+|---|---|
+| `DATABASE_URL` | Forms. Must be the Sydney Neon project. |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Switches content to Sanity. Omit to stay on files. |
+| `NEXT_PUBLIC_SANITY_DATASET` | `production` |
+| `SANITY_API_TOKEN` | Seed script only — not needed at runtime for published content. |
+| `SANITY_REVALIDATE_SECRET` | The publish webhook. |
+| `RESEND_API_KEY`, `RESEND_FROM` | Email. Domain must be verified in Resend. |
+| `ENQUIRY_TO_EMAIL` | Catch-all inbox. Everything falls back to it. |
+| `INBOX_*` | Optional per-stream routing. |
+
+Set the Vercel region to **Sydney (`syd1`)** so server actions run next to the database.
+
+## Known advisories
+
+`npm audit` reports issues in `@sanity/cli`'s build-time dependency chain (js-yaml,
+smol-toml, uuid). These are CLI tooling, not shipped to the browser and not on any
+production request path. `npm audit fix` would downgrade Sanity, so they are left as-is
+and reviewed at each Sanity upgrade.
