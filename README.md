@@ -5,6 +5,9 @@ healthcare staffing.
 
 **Tagline:** Guided by care.
 
+The original approved plan — research, regulatory context, and the
+**pre-launch compliance checklist** — is at [`docs/PLAN.md`](docs/PLAN.md).
+
 ## Running locally
 
 ```bash
