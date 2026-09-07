@@ -1,7 +1,7 @@
 /**
  * Site-wide configuration and information architecture.
  *
- * PLACEHOLDERS: phone, ABN and the stat band are marked TODO.
+ * PLACEHOLDERS: email, domain and the stat band are still marked TODO.
  * These must be replaced with real values before launch —
  * publishing invented statistics on an aged care site is both a
  * trust problem and, for registration claims, a compliance one.
@@ -19,8 +19,10 @@ export const site = {
    * Update here and in Resend once decided.
    */
   url: "https://hidayahcareaustralia.com.au",
-  phone: "1300 000 000", // TODO: real 1300 number
-  phoneHref: "tel:1300000000", // TODO
+  phone: "0435 632 118",
+  /* E.164 so the link works from overseas and while roaming, which a
+     national display format does not. */
+  phoneHref: "tel:+61435632118",
   // TODO: a working address. The domain above does not resolve yet.
   email: "hello@hidayahcareaustralia.com.au",
   /** Verified against the ABR: checksum valid, active from 18 Aug 2026. */
