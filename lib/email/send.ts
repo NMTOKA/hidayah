@@ -1,5 +1,5 @@
 import "server-only";
-import { getResend, FROM, inboxFor } from "./client";
+import { getResend, getFrom, inboxFor } from "./client";
 import {
   enquiryNotification,
   enquiryConfirmation,
@@ -30,9 +30,11 @@ async function send(
 ): Promise<boolean> {
   const resend = getResend();
   if (!resend) return false;
+  const from = getFrom();
+  if (!from) return false;
   try {
     const { error } = await resend.emails.send({
-      from: FROM,
+      from,
       to,
       subject,
       html,

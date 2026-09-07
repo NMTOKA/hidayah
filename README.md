@@ -174,8 +174,12 @@ Run this until `RESEND_API_KEY` and `ENQUIRY_TO_EMAIL` are set, because until th
 npm run email:test -- you@example.com
 ```
 
-`onboarding@resend.dev` works immediately but **only delivers to the email
-address on your own Resend account**. Once `hidayahhealthcare.com.au` is
+`.env.local` is currently set to the sandbox sender. `onboarding@resend.dev` works
+immediately but **only delivers to the email address on your own Resend account** — so
+while it is in use, `ENQUIRY_TO_EMAIL` must be that same address or nothing arrives.
+
+`RESEND_FROM` has no default. If it is unset, sending is refused and logged, rather than
+silently failing against an unverified domain. Once `hidayahhealthcare.com.au` is
 registered, add it under Resend → Domains, complete the DNS records, then switch
 `RESEND_FROM` to `noreply@hidayahhealthcare.com.au` and re-run the test.
 
