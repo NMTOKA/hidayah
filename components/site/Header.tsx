@@ -130,7 +130,7 @@ export function Header() {
           </nav>
 
           <div className="hidden xl:block">
-            <ButtonLink href="/contact">Book a free consultation</ButtonLink>
+            <ButtonLink href="/contact">Discuss a partnership</ButtonLink>
           </div>
 
           {/* Mobile toggle */}
@@ -185,7 +185,7 @@ export function Header() {
             </ul>
             <div className="pb-6">
               <ButtonLink href="/contact" className="w-full">
-                Book a free consultation
+                Discuss a partnership
               </ButtonLink>
             </div>
           </Container>
