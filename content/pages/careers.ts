@@ -1,0 +1,123 @@
+import type { PageDoc } from "@/lib/content/types";
+
+export const careerPages: PageDoc[] = [
+  {
+    slug: "careers",
+    title: "Careers",
+    description:
+      "Nursing, aged care, disability support and allied health roles across Australia. Paid properly, rostered fairly, and matched to where you actually want to work.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "Work with us",
+        heading: "Care work is hard enough without a bad employer.",
+        body:
+          "Late pay, shifts cancelled with no notice, being sent somewhere you have never been with no handover — none of that is inevitable, and none of it happens here.",
+        primary: { href: "/careers/jobs", label: "See open roles" },
+        secondary: { href: "/careers/register", label: "Register your interest" },
+      },
+      {
+        _type: "serviceGrid",
+        id: "start",
+        heading: "Where to start",
+        cards: [
+          {
+            title: "Find a job",
+            href: "/careers/jobs",
+            description: "Browse current openings by role, location and employment basis.",
+          },
+          {
+            title: "Register with us",
+            href: "/careers/register",
+            description:
+              "Not ready to apply for something specific? Register and we will contact you when something fits.",
+          },
+          {
+            title: "Why work with Hidayah",
+            href: "/careers/why-hidayah",
+            description: "Pay, rostering, training and what we actually commit to.",
+          },
+        ],
+      },
+      {
+        _type: "featureSplit",
+        id: "who",
+        eyebrow: "Who we hire",
+        heading: "Roles we recruit for.",
+        body: "Across aged care, disability and community settings nationally.",
+        tone: "jade-tint",
+        points: [
+          "Registered Nurses and Enrolled Nurses",
+          "Assistants in Nursing and personal care workers",
+          "Disability support workers",
+          "Home care and community support workers",
+          "Allied health professionals and assistants",
+          "Corporate, rostering and clinical management roles",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Nothing quite right today?",
+        body: "Register anyway. Plenty of our roles are filled before they are advertised.",
+        primaryHref: "/careers/register",
+        primaryLabel: "Register with us",
+      },
+    ],
+  },
+
+  {
+    slug: "careers/why-hidayah",
+    title: "Why work with Hidayah",
+    description:
+      "Paid weekly, rosters you can plan a life around, training paid at your hourly rate, and a real person answering the phone.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "Why work with us",
+        heading: "The things that actually make a job liveable.",
+        body:
+          "You already know what the work involves. What varies between employers is whether you get paid on time, whether your roster is predictable, and whether anyone picks up the phone at 6am.",
+        primary: { href: "/careers/jobs", label: "See open roles" },
+      },
+      {
+        _type: "featureSplit",
+        id: "commitments",
+        eyebrow: "What we commit to",
+        heading: "In writing, not as a slogan.",
+        body: "If we fail on any of these, tell us and we will fix it.",
+        points: [
+          "Paid weekly, on time, at or above the relevant award",
+          "Your roster published in advance so you can plan around it",
+          "Shifts not cancelled at the last minute without payment",
+          "Mandatory training paid at your hourly rate — your time is not free",
+          "A real person on the phone, including outside business hours",
+          "Travel between clients paid, not absorbed",
+          "Say no to a shift without it affecting what you are offered next",
+        ],
+      },
+      {
+        _type: "featureSplit",
+        id: "belonging",
+        eyebrow: "Who works here",
+        heading: "A workforce that reflects the people we support.",
+        body:
+          "Our multilingual staff are central to how we deliver care, not a diversity statistic. If you speak a community language, that is a skill we pay attention to and actively look for.",
+        tone: "gold-tint",
+        points: [
+          "Prayer time and prayer space respected during shifts",
+          "Rostering that accommodates Ramadan and religious observances",
+          "Community languages treated as a professional skill",
+          "Gender preferences for personal care work respected in allocation",
+          "Cultural safety training for every worker, not only new starters",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Ready to apply?",
+        body: "Browse open roles, or register and we will contact you when something suits.",
+        primaryHref: "/careers/jobs",
+        primaryLabel: "See open roles",
+      },
+    ],
+  },
+];
