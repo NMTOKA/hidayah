@@ -61,10 +61,13 @@ Small, cheap, and blocks a surprising amount. The phone number alone surfaces in
 on the site, all from `lib/site.ts`.
 
 - [x] 🔴 **Phone number** — 0435 632 118 (mobile, to start with)
-- [ ] 🔴 **Email address** that actually receives mail
-- [ ] **Domain** — `hidayahcareaustralia.com.au`. The ABN now exists, which is what
-      `.com.au` registration requires
-- [~] Update `lib/site.ts`: `phone` ✅, `phoneHref` ✅, `email`, `url`
+- [~] 🔴 **Email address** — `admin@hidayahcareaustralia.com.au` is set in `lib/site.ts`,
+      but **not yet deliverable**: the domain returns NXDOMAIN. It is deliberately not
+      displayed anywhere on the site until it works. Register the domain, then a mailbox
+- [ ] 🔴 **Domain** — `hidayahcareaustralia.com.au` is **not registered** (NXDOMAIN
+      as of 8 Sep 2026). The ABN now exists, which is what `.com.au` requires. This one
+      item blocks the email, Resend domain verification, and the live site
+- [~] Update `lib/site.ts`: `phone` ✅, `phoneHref` ✅, `email` ✅ (pending domain), `url`
 
 > ⚠️ **Do not attach the domain to Vercel until [Phase 6](#phase-6--launch-gate) is clear.**
 > Protection is set to `all_except_custom_domains` — attaching a custom domain removes it
