@@ -16,13 +16,12 @@ const publicSans = Public_Sans({
   display: "swap",
 });
 
-const SITE_URL = "https://hidayahhealthcare.com.au";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Hidayah Health Care Australia — Guided by care",
-    template: "%s | Hidayah Health Care Australia",
+    default: "Hidayah Care Australia — Guided by care",
+    template: "%s | Hidayah Care Australia",
   },
   description:
     "Aged care, disability and NDIS support delivered with respect for who you are. " +
@@ -30,8 +29,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_AU",
-    siteName: "Hidayah Health Care Australia",
-    url: SITE_URL,
+    siteName: site.name,
+    url: site.url,
   },
   robots: { index: true, follow: true },
   icons: { icon: "/brand/favicon.svg" },

@@ -5,7 +5,7 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 export const metadata: Metadata = {
   title: "Refer a worker",
   description:
-    "Know a good nurse, carer or support worker? Refer them to Hidayah Health Care Australia.",
+    "Know a good nurse, carer or support worker? Refer them to Hidayah Care Australia.",
   alternates: { canonical: "/refer-a-worker" },
 };
 

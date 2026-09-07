@@ -17,7 +17,7 @@ export const legalPages: PageDoc[] = [
     slug: "legal/feedback-and-complaints",
     title: "Feedback and complaints",
     description:
-      "How to raise a concern about Hidayah Health Care Australia, what happens next, and how to escalate to the Aged Care Quality and Safety Commission or the NDIS Commission.",
+      "How to raise a concern about Hidayah Care Australia, what happens next, and how to escalate to the Aged Care Quality and Safety Commission or the NDIS Commission.",
     blocks: [
       {
         _type: "hero",
@@ -97,7 +97,7 @@ export const legalPages: PageDoc[] = [
     slug: "legal/privacy",
     title: "Privacy policy",
     description:
-      "How Hidayah Health Care Australia collects, uses, stores and discloses your personal and health information under the Privacy Act 1988.",
+      "How Hidayah Care Australia collects, uses, stores and discloses your personal and health information under the Privacy Act 1988.",
     blocks: [
       {
         _type: "hero",
@@ -127,7 +127,7 @@ export const legalPages: PageDoc[] = [
   {
     slug: "legal/terms",
     title: "Terms of use",
-    description: "Terms governing your use of the Hidayah Health Care Australia website.",
+    description: "Terms governing your use of the Hidayah Care Australia website.",
     blocks: [
       {
         _type: "hero",

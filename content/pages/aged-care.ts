@@ -24,7 +24,7 @@ export const agedCarePages: PageDoc[] = [
     slug: "aged-care",
     title: "Aged care at home",
     description:
-      "Support at Home, CHSP and private aged care across Australia. We explain what you're entitled to in plain language, then deliver care that fits your life.",
+      "Support at Home, CHSP and private aged care across Victoria. We explain what you're entitled to in plain language, then deliver care that fits your life.",
     blocks: [
       {
         _type: "hero",

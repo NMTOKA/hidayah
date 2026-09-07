@@ -1,6 +1,8 @@
 import type { Job } from "@/lib/content/types";
 
 /**
+ * Victoria-wide, matching the company's registered location (VIC 3064).
+ *
  * TODO before launch: replace with real vacancies. These are structurally
  * accurate examples so the board, filters and JobPosting structured data
  * can be built and tested — they are not real openings.
@@ -10,15 +12,15 @@ import type { Job } from "@/lib/content/types";
  */
 export const jobs: Job[] = [
   {
-    slug: "registered-nurse-aged-care-western-sydney",
+    slug: "registered-nurse-aged-care-melbourne-north",
     title: "Registered Nurse — Aged Care",
     classification: "Nursing",
     basis: "Part time",
-    state: "NSW",
-    suburb: "Western Sydney",
+    state: "VIC",
+    suburb: "Melbourne North",
     salary: "$45 – $55 per hour + super",
     summary:
-      "Clinical care in residential aged care across Western Sydney, on a rostered part-time line rather than ad-hoc shifts.",
+      "Clinical care in residential aged care across Melbourne's north, on a rostered part-time line rather than ad-hoc shifts.",
     responsibilities: [
       "Assessment, care planning and clinical documentation",
       "Medication management and administration",
@@ -65,15 +67,15 @@ export const jobs: Job[] = [
     featured: true,
   },
   {
-    slug: "disability-support-worker-sil-brisbane",
+    slug: "disability-support-worker-sil-geelong",
     title: "Disability Support Worker — SIL",
     classification: "Disability support",
     basis: "Casual",
-    state: "QLD",
-    suburb: "Brisbane South",
+    state: "VIC",
+    suburb: "Geelong",
     salary: "$36 – $44 per hour + penalties",
     summary:
-      "Supported independent living house in Brisbane's south. Mix of day, evening and sleepover shifts.",
+      "Supported independent living house in Geelong. Mix of day, evening and sleepover shifts.",
     responsibilities: [
       "Daily living support and personal care",
       "Community access and social participation",
@@ -91,15 +93,15 @@ export const jobs: Job[] = [
     postedAt: "2026-08-28",
   },
   {
-    slug: "enrolled-nurse-perth",
+    slug: "enrolled-nurse-ballarat",
     title: "Enrolled Nurse",
     classification: "Nursing",
     basis: "Casual",
-    state: "WA",
-    suburb: "Perth Metro",
+    state: "VIC",
+    suburb: "Ballarat",
     salary: "$38 – $46 per hour + penalties",
     summary:
-      "Agency shifts across residential aged care facilities in the Perth metropolitan area.",
+      "Agency shifts across residential aged care facilities in Ballarat and surrounds.",
     responsibilities: [
       "Delivering nursing care within your scope of practice",
       "Medication administration where endorsed",
@@ -115,15 +117,15 @@ export const jobs: Job[] = [
     postedAt: "2026-08-25",
   },
   {
-    slug: "occupational-therapist-adelaide",
+    slug: "occupational-therapist-bendigo",
     title: "Occupational Therapist",
     classification: "Allied health",
     basis: "Full time",
-    state: "SA",
-    suburb: "Adelaide",
+    state: "VIC",
+    suburb: "Bendigo",
     salary: "$95,000 – $115,000 + super",
     summary:
-      "Community-based OT across aged care and NDIS clients in metropolitan Adelaide.",
+      "Community-based OT across aged care and NDIS clients in Bendigo and central Victoria.",
     responsibilities: [
       "Functional assessments in clients' homes",
       "Home modification and assistive technology recommendations",
@@ -139,12 +141,12 @@ export const jobs: Job[] = [
     postedAt: "2026-08-20",
   },
   {
-    slug: "rostering-coordinator-sydney",
+    slug: "rostering-coordinator-craigieburn",
     title: "Rostering Coordinator",
     classification: "Corporate",
     basis: "Full time",
-    state: "NSW",
-    suburb: "Sydney",
+    state: "VIC",
+    suburb: "Craigieburn",
     salary: "$70,000 – $80,000 + super",
     summary:
       "Building and maintaining rosters across our aged care and disability workforce, and being the voice on the phone when a shift falls over.",

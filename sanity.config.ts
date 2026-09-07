@@ -12,7 +12,7 @@ import { projectId, dataset, apiVersion } from "./sanity/env";
  */
 export default defineConfig({
   name: "hidayah",
-  title: "Hidayah Health Care Australia",
+  title: "Hidayah Care Australia",
   basePath: "/studio",
   projectId: projectId!,
   dataset,

@@ -14,7 +14,7 @@ function shell(title: string, bodyHtml: string, banner?: string) {
 <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #EDE6DA;border-radius:10px;overflow:hidden">
 ${banner ? `<div style="background:#A32A1E;color:#ffffff;padding:12px 24px;font-weight:700">${banner}</div>` : ""}
 <div style="background:${JADE};color:${SAND};padding:20px 24px">
-  <div style="font-size:20px;font-weight:700">Hidayah Health Care Australia</div>
+  <div style="font-size:20px;font-weight:700">Hidayah Care Australia</div>
   <div style="font-size:14px;opacity:.85">${title}</div>
 </div>
 <div style="padding:24px">${bodyHtml}</div>

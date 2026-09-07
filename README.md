@@ -8,6 +8,27 @@ healthcare staffing.
 The original approved plan — research, regulatory context, and the
 **pre-launch compliance checklist** — is at [`docs/PLAN.md`](docs/PLAN.md).
 
+## Naming — read before changing
+
+Three names exist and they are not interchangeable:
+
+| Field in `lib/site.ts` | Value | Where it belongs |
+|---|---|---|
+| `name` | Hidayah Care Australia | Brand, page titles, prose |
+| `legalEntity` | Hidayah Care Australia Pty Ltd | Beside the ABN, in the footer |
+| `registeredBusinessName` | Hidayah Care Australia Aged Care & Disability Support | Formal identification — service agreements, regulator-facing pages |
+
+**ABN 68 701 505 857** — verified against the ABR: checksum valid, active from
+18 Aug 2026, GST registered, VIC 3064.
+
+The site originally said "Hidayah Health Care Australia". That name is **not registered**
+to this ABN, so pairing it with the ABN in the footer would have been misleading. It was
+renamed to match the ABR record. Do not reintroduce "Health" without first registering
+that business name with ASIC.
+
+Service area is **Victoria** — metropolitan Melbourne plus Geelong, Ballarat and Bendigo.
+Earlier drafts claimed national coverage; that has been removed.
+
 ## Running locally
 
 ```bash

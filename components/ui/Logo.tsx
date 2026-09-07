@@ -57,10 +57,10 @@ export function Logo({
           Hidayah
         </span>
         <span
-          className="mt-1 whitespace-nowrap text-[0.7rem] font-medium uppercase tracking-[0.18em]"
+          className="mt-1 whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.26em]"
           style={{ color: reversed ? "var(--color-jade-100)" : "var(--color-ink-600)" }}
         >
-          Health Care Australia
+          Care Australia
         </span>
       </span>
     </span>

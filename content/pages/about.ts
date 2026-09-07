@@ -11,7 +11,7 @@ export const aboutPages: PageDoc[] = [
     slug: "about",
     title: "About Hidayah",
     description:
-      "Who we are, how we are governed, and where we work. Hidayah Health Care Australia provides aged care, disability support and healthcare staffing.",
+      "Who we are, how we are governed, and where we work. Hidayah Care Australia provides aged care, disability support and healthcare staffing.",
     blocks: [
       {
         _type: "hero",
@@ -43,7 +43,7 @@ export const aboutPages: PageDoc[] = [
   {
     slug: "about/our-story",
     title: "Our story",
-    description: "Why Hidayah Health Care Australia was founded and what we set out to do differently.",
+    description: "Why Hidayah Care Australia was founded and what we set out to do differently.",
     blocks: [
       {
         _type: "hero",
@@ -144,7 +144,7 @@ export const aboutPages: PageDoc[] = [
   {
     slug: "about/team",
     title: "Our team",
-    description: "The people responsible for care delivery, clinical oversight and governance at Hidayah Health Care Australia.",
+    description: "The people responsible for care delivery, clinical oversight and governance at Hidayah Care Australia.",
     blocks: [
       {
         _type: "hero",
@@ -173,14 +173,14 @@ export const aboutPages: PageDoc[] = [
   {
     slug: "about/locations",
     title: "Locations",
-    description: "Where Hidayah Health Care Australia currently delivers aged care, disability support and staffing services.",
+    description: "Where Hidayah Care Australia currently delivers aged care, disability support and staffing services.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "Where we work",
         heading: "Where we can currently deliver.",
         body:
-          "Coverage varies by service. Rather than claim national coverage we cannot staff, we will tell you honestly what we can deliver in your suburb.",
+          "We work across Victoria — metropolitan Melbourne and regional centres. Rather than claim national coverage we cannot staff, we will tell you honestly what we can deliver in your suburb.",
         primary: { href: "/contact", label: "Check your area" },
       },
       {
@@ -188,7 +188,9 @@ export const aboutPages: PageDoc[] = [
         id: "locations",
         heading: "Our service areas",
         paragraphs: [
-          "TODO — replace with real office addresses, service regions per state, and contact details for each. Each location should eventually get its own page: location landing pages are the bulk of a care provider's organic search traffic, and they are the highest-return content to add after launch.",
+          "Hidayah Care Australia is based in Melbourne's north and delivers services across Victoria — metropolitan Melbourne, Geelong, Ballarat, Bendigo and surrounding regional areas.",
+          "Coverage genuinely varies by service and by suburb. Home care in a metropolitan area is not the same proposition as consistent SIL staffing in a regional town, and we would rather tell you that at the first conversation than take a referral we cannot staff.",
+          "TODO — replace with the real office address and confirmed service regions. Each region should eventually get its own page: location landing pages are the bulk of a care provider's organic search traffic and are the highest-return content to add after launch.",
         ],
       },
       {

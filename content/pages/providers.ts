@@ -6,7 +6,7 @@ export const providerPages: PageDoc[] = [
     slug: "for-providers",
     title: "Healthcare staffing for providers",
     description:
-      "Registered nurses, enrolled nurses, AINs, support workers and allied health professionals for aged care, disability and community providers across Australia.",
+      "Registered nurses, enrolled nurses, AINs, support workers and allied health professionals for aged care, disability and community providers across Victoria.",
     blocks: [
       {
         _type: "hero",

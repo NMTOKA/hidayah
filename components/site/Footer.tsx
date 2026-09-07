@@ -73,14 +73,14 @@ export function Footer() {
             Australian care provider, and expected by government clients. */}
         <div className="border-t border-white/15 py-8">
           <p className="prose-measure text-sm text-jade-100">
-            Hidayah Health Care Australia acknowledges the Traditional Custodians of the lands
+            Hidayah Care Australia acknowledges the Traditional Custodians of the lands
             on which we work and live, and pays respect to Elders past and present. We welcome
             people of every faith, culture, language, ability, gender and sexuality.
           </p>
           <p className="mt-4 text-sm text-jade-100">
-            {/* TODO: replace with the real ABN and confirmed registration wording
-                before launch — see the compliance checklist. */}
-            ABN {site.abn} · © {new Date().getFullYear()} {site.name}
+            {/* The ABN is shown against the registered legal entity, not the
+                trading name — they currently differ. See the README. */}
+            {site.legalEntity} · ABN {site.abn} · © {new Date().getFullYear()}
           </p>
         </div>
       </Container>

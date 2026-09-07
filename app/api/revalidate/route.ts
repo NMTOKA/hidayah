@@ -7,7 +7,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * the affected pages rather than waiting for the next deploy.
  *
  * Set up in Sanity → API → Webhooks:
- *   URL     https://hidayahhealthcare.com.au/api/revalidate
+ *   URL     https://<your-domain>/api/revalidate
  *   Dataset production
  *   Trigger on: create, update, delete
  *   Secret  same value as SANITY_REVALIDATE_SECRET
