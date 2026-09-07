@@ -22,7 +22,7 @@ export const homePage: PageDoc = {
       heading: "The same faces back next week.",
       body:
         "Agency staffing has a reputation problem and most of it is deserved. A different worker every shift costs you more than the hourly rate — in handover time, in resident distress, and in the risk that someone misses something. We roster the same people back to the same facility wherever we can.",
-      primary: { href: "/contact", label: "Request staff" },
+      primary: { href: "/contact", label: "Discuss a partnership" },
       secondary: { href: "/staffing/credentialing", label: "How we credential" },
     },
     {
@@ -37,7 +37,7 @@ export const homePage: PageDoc = {
     {
       _type: "serviceGrid",
       id: "who",
-      heading: "Who we supply",
+      heading: "What we deliver",
       intro:
         "Credentialed before a first shift, not after it. You can request current evidence for any worker we have sent you.",
       cards: [
@@ -114,7 +114,7 @@ export const homePage: PageDoc = {
       heading: "Struggling with a roster line you cannot fill?",
       body:
         "Tell us the shift pattern and where you are. We will tell you honestly what we can cover consistently in your area.",
-      primaryLabel: "Request staff",
+      primaryLabel: "Discuss a partnership",
     },
   ],
 };

@@ -42,16 +42,23 @@ const nextConfig: NextConfig = {
       { source: "/aged-care", destination: "/sectors/residential-aged-care", permanent: true },
       { source: "/aged-care/support-at-home", destination: "/sectors/home-care-providers", permanent: true },
       { source: "/aged-care/chsp", destination: "/sectors/home-care-providers", permanent: true },
-      { source: "/aged-care/private-care", destination: "/staffing", permanent: true },
-      { source: "/aged-care/culturally-responsive-care", destination: "/staffing/culturally-matched-staff", permanent: true },
+      { source: "/aged-care/private-care", destination: "/services", permanent: true },
+      { source: "/aged-care/culturally-responsive-care", destination: "/services/culturally-responsive-care", permanent: true },
       { source: "/disability-ndis", destination: "/sectors/disability-providers", permanent: true },
       { source: "/disability-ndis/participants", destination: "/sectors/disability-providers", permanent: true },
       { source: "/disability-ndis/coordinators", destination: "/sectors/disability-providers", permanent: true },
-      { source: "/for-providers", destination: "/staffing", permanent: true },
+      { source: "/for-providers", destination: "/services", permanent: true },
       { source: "/for-providers/aged-care-facilities", destination: "/sectors/residential-aged-care", permanent: true },
       { source: "/for-providers/disability-community", destination: "/sectors/disability-providers", permanent: true },
-      { source: "/for-providers/clinical-governance", destination: "/staffing/credentialing", permanent: true },
-      // Consumer referral route makes no sense for a staffing business.
+      // Repositioned from staffing to associated provider: we deliver
+      // services under subcontract rather than supplying labour.
+      { source: "/staffing", destination: "/services", permanent: true },
+      { source: "/staffing/nurses", destination: "/services/nursing", permanent: true },
+      { source: "/staffing/care-staff", destination: "/services/personal-care", permanent: true },
+      { source: "/staffing/credentialing", destination: "/services/compliance", permanent: true },
+      { source: "/staffing/culturally-matched-staff", destination: "/services/culturally-responsive-care", permanent: true },
+      { source: "/for-providers/clinical-governance", destination: "/services/compliance", permanent: true },
+      // Consumer referral route makes no sense here.
       { source: "/refer", destination: "/contact", permanent: true },
     ];
   },

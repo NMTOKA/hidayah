@@ -1,0 +1,184 @@
+# Hidayah — progress tracker
+
+> **What this business is.** Hidayah Care Australia Pty Ltd is an **associated provider**
+> under the Aged Care Act 2024: we deliver government-funded aged care services *on behalf
+> of* registered providers, under subcontract. We are not a registered provider, we do not
+> hold the client relationship, and we are not a labour hire agency.
+
+| | |
+|---|---|
+| **Legal entity** | Hidayah Care Australia Pty Ltd |
+| **ABN** | 68 701 505 857 — active 18 Aug 2026, GST registered |
+| **Registered business name** | Hidayah Care Australia Aged Care & Disability Support |
+| **Location / service area** | VIC 3064 · Victoria-wide |
+| **Website** | Built, 42+ pages, deployed to a **protected** Vercel preview |
+| **Repo** | `NMTOKA/hidayah` (private) → auto-deploys `main` to Vercel production |
+
+**Current phase:** pre-launch. The site is complete enough to launch; the business is not.
+
+**The one thing blocking launch:** no confirmed regulatory classification. Until the
+Labour Hire Authority confirms whether labour hire licensing applies to the associated
+provider model, the site must not go public. See [Phase 1](#phase-1--regulatory-clarity).
+
+---
+
+## Legend
+
+`[ ]` not started · `[~]` in progress · `[x]` done · 🔴 blocks launch · 💰 costs money
+
+---
+
+## Phase 1 — Regulatory clarity
+
+**Nothing else matters until this is settled.** Advertising labour hire services in
+Victoria without a licence is an offence carrying **$167,280** for a corporation. Whether
+that applies to us is genuinely open: licensing turns on whether we *supply workers* who
+work under a host's direction, or *deliver a service* under our own. Associated provider
+arrangements usually look like the latter.
+
+- [ ] 🔴 **Call the Labour Hire Authority — 1300 545 200.** Describe the associated
+      provider model specifically: we deliver services under subcontract to registered
+      providers, using our own workers under our own supervision. Ask directly whether a
+      licence is required.
+  - Record the answer, the date, and the name of who you spoke to
+- [ ] 🔴 If a licence **is** required: apply. Set `site.labourHireLicence` once granted
+- [ ] If a licence is **not** required: set `site.labourHireApplies = false` and remove the
+      licence line from the footer
+- [ ] Confirm which services we deliver appear on the **Aged Care Service List** — the
+      associated provider definition only bites for services on that list
+- [ ] 💰 Professional indemnity and public liability insurance appropriate to care delivery
+- [ ] 💰 Legal review of a **subcontract template** for registered provider agreements —
+      scope, worker screening, Code of Conduct, incident reporting, indemnities
+
+**Useful:** [LHA licence check](https://www.labourhireauthority.vic.gov.au/check-a-provider-s-licence-status/) ·
+[Associated provider guidance (ACQSC)](https://www.agedcarequality.gov.au/providers/guidance-associated-providers)
+
+---
+
+## Phase 2 — Contact details
+
+Small, cheap, and blocks a surprising amount. The phone number alone surfaces in ~20 places
+on the site, all from `lib/site.ts`.
+
+- [ ] 🔴 **Phone number.** A 1300 number, or a mobile to start with
+- [ ] 🔴 **Email address** that actually receives mail
+- [ ] **Domain** — `hidayahcareaustralia.com.au`. The ABN now exists, which is what
+      `.com.au` registration requires
+- [ ] Update `lib/site.ts`: `phone`, `phoneHref`, `email`, `url`
+
+> ⚠️ **Do not attach the domain to Vercel until [Phase 6](#phase-6--launch-gate) is clear.**
+> Protection is set to `all_except_custom_domains` — attaching a custom domain removes it
+> and publishes the site immediately.
+
+---
+
+## Phase 3 — Site repositioning
+
+Correcting the site from "staffing agency" to "associated provider". See
+`docs/PLAN.md` for why the framing changed.
+
+- [x] Restructure from consumer care provider to B2B
+- [ ] `/staffing/*` → `/services/*`, with redirects
+- [ ] New page: **How we work together** — the subcontract relationship, worker screening,
+      Code of Conduct, incident reporting, and the oversight evidence we provide
+- [ ] Rewrite `/services/compliance` around the real anxiety: a registered provider is
+      accountable for our workers as if they were its own
+- [ ] Terminology sweep — "supply staff" → "deliver services", "Request staff" →
+      "Discuss a partnership"
+- [ ] Reframe `/sectors/*` as partners rather than markets
+- [ ] Fix the stale TODO in `content/pages/about.ts` about obtaining provider registration —
+      wrong for this model
+- [ ] Footer: associated provider statement, licence line conditional
+
+---
+
+## Phase 4 — Real content
+
+Everything here is currently a placeholder. **Do not invent any of it** — this audience
+checks, and a registered provider doing due diligence will notice.
+
+- [ ] 🔴 **Stat band** on the homepage renders `—` in 4 places (`content/pages/home.ts`).
+      Real figures only
+- [ ] 🔴 **Team page** — at minimum, whoever holds clinical governance responsibility, named,
+      with a photograph. Stock photography is worse than none
+- [ ] **Founding story** (`about/our-story`) — specific and personal. A generic version is
+      worse than none
+- [ ] **Languages actually spoken** across the current workforce
+      (`content/pages/services.ts`)
+- [ ] **Service areas** — the real regions we can cover, not aspirational ones
+- [ ] **Vacancies** — `content/jobs.ts` holds six structurally accurate examples, not real
+      openings
+- [ ] **Insights** — four accurate drafts in `content/posts.ts`, need editorial review
+- [ ] Photography — budget a half-day with real staff. Stock imagery is the fastest way to
+      look like every other provider
+
+---
+
+## Phase 5 — Legal and infrastructure
+
+- [ ] 🔴 💰 **Privacy policy** — a lawyer, not a template. The forms collect health
+      information, which is *sensitive information* under the Privacy Act 1988 and needs
+      explicit consent (already implemented) plus a compliant APP 1 policy
+- [ ] 🔴 💰 **Terms of use**
+- [x] Feedback & complaints page — written, names both regulators
+- [x] Accessibility statement
+- [ ] **Resend** — API key + `ENQUIRY_TO_EMAIL`. Until set, every submission saves to the
+      database with **nobody notified**. Check with:
+      `SELECT * FROM enquiries WHERE notified_at IS NULL ORDER BY created_at;`
+- [ ] Route complaints to an accountable person via `INBOX_COMPLAINTS`, not a shared inbox
+- [ ] **Sanity** — `npx sanity login && npx sanity init`, then `npm run sanity:seed`.
+      Optional; the site runs on file content until then
+- [ ] Consider setting Vercel protection to `standard` so custom domains stay covered
+
+---
+
+## Phase 6 — Launch gate
+
+**Every line must be true before the domain is attached.** Attaching it publishes the site.
+
+- [ ] Labour hire classification confirmed, and licensed if required
+- [ ] Insurances in place
+- [ ] Subcontract template reviewed
+- [ ] Privacy policy and terms published, lawyer-reviewed
+- [ ] ABN in the footer *(already done)*
+- [ ] Phone and email live and monitored
+- [ ] Resend sending, and a test enquiry confirmed received by a human
+- [ ] No placeholder statistics anywhere
+- [ ] Team page names a real person
+- [ ] No claim of registration or licensing we do not hold
+- [ ] Accessibility pass: keyboard, VoiceOver/NVDA, 200% zoom, older Android device
+- [ ] Then, and only then: attach the domain in Vercel
+
+---
+
+## Done
+
+- [x] Brand — the Guiding Star mark (interlaced squares, *khatam* construction), jade/gold/sand
+      palette with every text pairing contrast-verified, Fraunces + Public Sans at an 18px base
+- [x] ABN verified against the ABR — checksum valid, entity confirmed
+- [x] Renamed to match the ABR record. "Hidayah Health Care Australia" was registered to
+      nobody; pairing it with the ABN would have been misleading
+- [x] Next.js 16 + Tailwind v4, block-driven content model, 42 pages
+- [x] Neon Postgres in `ap-southeast-2` (Sydney) — health information stays onshore
+- [x] Three forms with Zod validation, explicit consent, honeypot, and `notified_at` audit
+- [x] Email layer — templates, per-stream routing, complaint escalation with regulator
+      numbers. Needs only an API key
+- [x] Sanity integration — schemas, Studio, seed script, and file-content fallback so a CMS
+      outage cannot take the site down
+- [x] Security headers; SSO-protected deployment
+- [x] Zero axe violations across tested routes
+- [x] GitHub + Vercel wired, auto-deploy on push
+
+---
+
+## Notes for whoever picks this up
+
+- **Run axe at 1280px width.** Narrower viewports produce a false positive on the footer —
+  see the README.
+- **Pages are data, not JSX.** Adding a page means adding a `PageDoc` to `content/pages/`,
+  not writing a component.
+- **`RESEND_FROM` has no default** — sending is refused rather than silently failing against
+  an unverified domain.
+- **Commit attribution:** this repo uses the GitHub noreply address. Commits authored as
+  `nazirmtoka@yahoo.com` are unattributed on GitHub and get **blocked** by Vercel on a
+  private repo. Adding that email to your GitHub account fixes it retroactively.

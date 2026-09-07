@@ -11,14 +11,14 @@ export const aboutPages: PageDoc[] = [
     slug: "about",
     title: "About Hidayah",
     description:
-      "Who we are, how we are governed, and where we work. Hidayah Care Australia provides aged care, disability support and healthcare staffing.",
+      "Who we are, how we are governed, and where we work. Hidayah Care Australia provides aged care, disability support and aged care service delivery.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "About us",
         heading: "Hidayah means guidance.",
         body:
-          "We supply nurses and care staff to aged care, home care and disability providers across Victoria. We are a staffing business, not a care provider — the organisations we work with hold the client relationship, and our job is to make sure the person who turns up is the right one.",
+          "We supply nurses and care staff to aged care, home care and disability providers across Victoria. We are a associated provider, not a care provider — the organisations we work with hold the client relationship, and our job is to make sure the person who turns up is the right one.",
         primary: { href: "/contact", label: "Get in touch" },
       },
       {
@@ -94,15 +94,16 @@ export const aboutPages: PageDoc[] = [
         eyebrow: "Governance",
         heading: "Who holds us to account, and how to use them.",
         body:
-          "You have a right to complain about us to a regulator without going through us first. That is not something we will make difficult to find out about.",
+          "We are an associated provider, not a registered provider — so the organisations we work with carry the legal responsibility, and we make our compliance inspectable to them. You also have a right to complain to a regulator directly, and we will never make that difficult to find out about.",
       },
       {
         _type: "richText",
         id: "registration",
         heading: "Our registration",
         paragraphs: [
-          "TODO — before this page is published, confirm and state precisely: the registration category held under the Aged Care Act 2024, the NDIS registration groups held, the provider registration numbers, and the exact services each registration covers.",
-          "Do not publish 'registered provider' language until this has been checked against the register. Advertising a service you are not registered to deliver is a compliance breach, not a marketing error.",
+          "Hidayah is an associated provider under the Aged Care Act 2024, not a registered provider. We deliver funded aged care services on behalf of registered providers, who hold the registration, the funding and the relationship with the older person.",
+          "That means we do not hold our own aged care registration, and we will never claim to. Registered providers who engage us must notify the Aged Care Quality and Safety Commission of the arrangement, and we provide whatever detail that notification requires.",
+          "TODO before launch: confirm with the Labour Hire Authority (1300 545 200) whether Victorian labour hire licensing applies to this model, and record the outcome here. Set site.labourHireApplies accordingly.",
         ],
       },
       {
