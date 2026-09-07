@@ -135,7 +135,6 @@ export const nav: NavItem[] = [
     children: [
       { label: "Our story", href: "/about/our-story" },
       { label: "Quality & governance", href: "/about/quality-and-safety" },
-      { label: "Our team", href: "/about/team" },
       { label: "Where we work", href: "/about/locations" },
     ],
   },

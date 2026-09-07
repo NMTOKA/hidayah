@@ -27,9 +27,8 @@ export const aboutPages: PageDoc[] = [
         heading: "More about us",
         cards: [
           { title: "Our story", href: "/about/our-story", description: "Why Hidayah exists and what we set out to do differently." },
-          { title: "Quality & safety", href: "/about/quality-and-safety", description: "How we are governed, registered and held to account." },
-          { title: "Our team", href: "/about/team", description: "The people responsible for care and clinical oversight." },
-          { title: "Locations", href: "/about/locations", description: "Where we currently deliver services." },
+          { title: "Quality & governance", href: "/about/quality-and-safety", description: "How we are governed and held to account." },
+          { title: "Where we work", href: "/about/locations", description: "The Victorian regions we currently deliver in." },
         ],
       },
       {
@@ -142,34 +141,6 @@ export const aboutPages: PageDoc[] = [
     ],
   },
 
-  {
-    slug: "about/team",
-    title: "Our team",
-    description: "The people responsible for care delivery, clinical oversight and governance at Hidayah Care Australia.",
-    blocks: [
-      {
-        _type: "hero",
-        eyebrow: "Our team",
-        heading: "The people accountable for your care.",
-        body:
-          "Families should be able to see who is responsible before they hand over the care of someone they love.",
-      },
-      {
-        _type: "richText",
-        id: "team",
-        heading: "Leadership",
-        paragraphs: [
-          "TODO — replace with real named team members: role, background, qualifications and a photograph. At minimum this page should name whoever holds clinical governance responsibility.",
-          "Stock photography is worse than no photograph. Families can tell.",
-        ],
-      },
-      {
-        _type: "ctaBand",
-        heading: "Want to speak to someone directly?",
-        body: "Ask for the person responsible for your service and we will put you through.",
-      },
-    ],
-  },
 
   {
     slug: "about/locations",
@@ -201,4 +172,50 @@ export const aboutPages: PageDoc[] = [
       },
     ],
   },
+];
+
+/**
+ * Team page — NOT PUBLISHED.
+ *
+ * Held out of `aboutPages` deliberately. A page that says "our team" and
+ * then names nobody reads worse to a prospective partner than no page at
+ * all, and a clinical governance lead is not something to invent.
+ *
+ * To restore: add real bios below, spread `draftAboutPages` into
+ * `aboutPages`, re-add the nav entry in `lib/site.ts`, put the card back
+ * in the about overview, and drop the /about/team redirect from
+ * `next.config.ts`.
+ *
+ * Needed per person: full name, role, background, qualifications, and
+ * who holds clinical governance responsibility.
+ */
+export const draftAboutPages: PageDoc[] = [
+{
+    slug: "about/team",
+    title: "Our team",
+    description: "The people responsible for care delivery, clinical oversight and governance at Hidayah Care Australia.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "Our team",
+        heading: "The people accountable for your care.",
+        body:
+          "Families should be able to see who is responsible before they hand over the care of someone they love.",
+      },
+      {
+        _type: "richText",
+        id: "team",
+        heading: "Leadership",
+        paragraphs: [
+          "TODO — replace with real named team members: role, background, qualifications and a photograph. At minimum this page should name whoever holds clinical governance responsibility.",
+          "Stock photography is worse than no photograph. Families can tell.",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Want to speak to someone directly?",
+        body: "Ask for the person responsible for your service and we will put you through.",
+      },
+    ],
+  }
 ];
