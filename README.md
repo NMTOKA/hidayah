@@ -258,7 +258,16 @@ Environment variables to set in the Vercel project:
 | `ENQUIRY_TO_EMAIL` | Catch-all inbox. Everything falls back to it. |
 | `INBOX_*` | Optional per-stream routing. |
 
-Set the Vercel region to **Sydney (`syd1`)** so server actions run next to the database.
+The region is pinned to **Sydney (`syd1`)** in `vercel.json`, so server actions run next
+to the database. `vercel.json` also sets `framework: nextjs` explicitly — without it the
+project preset looked for a `dist` directory and the deploy failed.
+
+**Current deployment:** preview only, at `chalk-den/hidayah`, protected by Vercel SSO.
+
+It is deliberately **not** in production. The site collects health information through its
+forms while `legal/privacy` is still a TODO stub, which is a Privacy Act problem (APP 1),
+and the ABN and registration claims are unconfirmed. Promote with `vercel deploy --prod`
+once the items in the compliance checklist are cleared.
 
 ## Known advisories
 
