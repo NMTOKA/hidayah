@@ -38,6 +38,18 @@ export const site = {
    */
   registeredBusinessName:
     "Hidayah Care Australia Aged Care & Disability Support",
+  /**
+   * Victorian labour hire licence number.
+   *
+   * Hosts are legally obliged to verify providers on the LHA register
+   * before engaging them, so this is a sales asset as much as a
+   * compliance one. Leave null until the licence is granted — the
+   * footer and staffing pages render an honest "application in
+   * progress" line rather than a fabricated number.
+   *
+   * TODO: set once the Labour Hire Authority grants the licence.
+   */
+  labourHireLicence: null as string | null,
 } as const;
 
 export type NavItem = {
@@ -49,68 +61,69 @@ export type NavItem = {
 
 export const nav: NavItem[] = [
   {
-    label: "Aged Care",
-    href: "/aged-care",
+    label: "Staffing",
+    href: "/staffing",
     children: [
       {
-        label: "Support at Home",
-        href: "/aged-care/support-at-home",
-        description: "Government-funded care in your own home",
+        label: "Nurses",
+        href: "/staffing/nurses",
+        description: "Registered and Enrolled Nurses for shifts and roster lines",
       },
       {
-        label: "Commonwealth Home Support (CHSP)",
-        href: "/aged-care/chsp",
-        description: "Entry-level help with everyday tasks",
+        label: "Care staff",
+        href: "/staffing/care-staff",
+        description: "AINs, personal care workers and support workers",
       },
       {
-        label: "Private Care",
-        href: "/aged-care/private-care",
-        description: "Self-funded support, no waiting list",
+        label: "How we credential",
+        href: "/staffing/credentialing",
+        description: "What every worker has completed before a first shift",
       },
       {
-        label: "Culturally Responsive Care",
-        href: "/aged-care/culturally-responsive-care",
-        description: "Care that respects your faith, language and family",
+        label: "Culturally matched staff",
+        href: "/staffing/culturally-matched-staff",
+        description: "Workers matched to your residents' language and faith",
       },
     ],
   },
   {
-    label: "Disability & NDIS",
-    href: "/disability-ndis",
+    label: "Who we staff",
+    href: "/sectors",
     children: [
-      { label: "For Participants", href: "/disability-ndis/participants" },
       {
-        label: "For Coordinators & Plan Managers",
-        href: "/disability-ndis/coordinators",
+        label: "Residential aged care",
+        href: "/sectors/residential-aged-care",
+        description: "Facilities and nursing homes across Victoria",
       },
-    ],
-  },
-  {
-    label: "For Providers",
-    href: "/for-providers",
-    children: [
-      { label: "Aged Care Facilities", href: "/for-providers/aged-care-facilities" },
-      { label: "Disability & Community", href: "/for-providers/disability-community" },
-      { label: "Clinical Governance", href: "/for-providers/clinical-governance" },
+      {
+        label: "Home care providers",
+        href: "/sectors/home-care-providers",
+        description: "Support at Home and CHSP providers",
+      },
+      {
+        label: "Disability providers",
+        href: "/sectors/disability-providers",
+        description: "SIL, SDA and community services",
+      },
     ],
   },
   {
     label: "Careers",
     href: "/careers",
     children: [
-      { label: "Find a Job", href: "/careers/jobs" },
-      { label: "Register With Us", href: "/careers/register" },
-      { label: "Why Work With Hidayah", href: "/careers/why-hidayah" },
+      { label: "Find a job", href: "/careers/jobs" },
+      { label: "Register with us", href: "/careers/register" },
+      { label: "Why work with Hidayah", href: "/careers/why-hidayah" },
     ],
   },
   {
     label: "About",
     href: "/about",
     children: [
-      { label: "Our Story", href: "/about/our-story" },
-      { label: "Quality & Safety", href: "/about/quality-and-safety" },
-      { label: "Our Team", href: "/about/team" },
-      { label: "Locations", href: "/about/locations" },
+      { label: "Our story", href: "/about/our-story" },
+      { label: "Quality & governance", href: "/about/quality-and-safety" },
+      { label: "Our team", href: "/about/team" },
+      { label: "Where we work", href: "/about/locations" },
     ],
   },
   { label: "Insights", href: "/insights" },
@@ -125,6 +138,6 @@ export const legalNav: NavItem[] = [
 ];
 
 export const utilityNav: NavItem[] = [
-  { label: "Refer a client", href: "/refer" },
+  { label: "Request staff", href: "/contact" },
   { label: "Refer a worker", href: "/refer-a-worker" },
 ];

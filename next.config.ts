@@ -32,6 +32,30 @@ const nextConfig: NextConfig = {
   // Do not advertise the framework version.
   poweredByHeader: false,
 
+  /**
+   * The site was restructured from a consumer care provider to a B2B
+   * staffing business. These old URLs were published in the sitemap and
+   * a preview deploy, so they redirect rather than 404.
+   */
+  async redirects() {
+    return [
+      { source: "/aged-care", destination: "/sectors/residential-aged-care", permanent: true },
+      { source: "/aged-care/support-at-home", destination: "/sectors/home-care-providers", permanent: true },
+      { source: "/aged-care/chsp", destination: "/sectors/home-care-providers", permanent: true },
+      { source: "/aged-care/private-care", destination: "/staffing", permanent: true },
+      { source: "/aged-care/culturally-responsive-care", destination: "/staffing/culturally-matched-staff", permanent: true },
+      { source: "/disability-ndis", destination: "/sectors/disability-providers", permanent: true },
+      { source: "/disability-ndis/participants", destination: "/sectors/disability-providers", permanent: true },
+      { source: "/disability-ndis/coordinators", destination: "/sectors/disability-providers", permanent: true },
+      { source: "/for-providers", destination: "/staffing", permanent: true },
+      { source: "/for-providers/aged-care-facilities", destination: "/sectors/residential-aged-care", permanent: true },
+      { source: "/for-providers/disability-community", destination: "/sectors/disability-providers", permanent: true },
+      { source: "/for-providers/clinical-governance", destination: "/staffing/credentialing", permanent: true },
+      // Consumer referral route makes no sense for a staffing business.
+      { source: "/refer", destination: "/contact", permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

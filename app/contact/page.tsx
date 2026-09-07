@@ -14,8 +14,8 @@ export default function ContactPage() {
   return (
     <FormPageShell
       eyebrow="Contact"
-      heading="Start with a conversation."
-      intro="Tell us what is going on and we will tell you honestly what your options are — including when the answer is another provider."
+      heading="Tell us what you need."
+      intro="Your setting, your roster gaps, or the work you are looking for. We will come back to you within two business days with a straight answer — including when the answer is no."
       aside={
         <div className="space-y-6">
           <div className="rounded-card border border-sand-200 bg-white p-6">

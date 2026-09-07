@@ -5,7 +5,7 @@ export const careerPages: PageDoc[] = [
     slug: "careers",
     title: "Careers",
     description:
-      "Nursing, aged care, disability support and allied health roles across Victoria. Paid properly, rostered fairly, and matched to where you actually want to work.",
+      "Nursing, aged care and disability support shifts across Victoria. Paid weekly, rostered fairly, and matched to where you actually want to work.",
     blocks: [
       {
         _type: "hero",
@@ -44,7 +44,7 @@ export const careerPages: PageDoc[] = [
         id: "who",
         eyebrow: "Who we hire",
         heading: "Roles we recruit for.",
-        body: "Across aged care, disability and community settings throughout Victoria.",
+        body: "Shifts and roster lines across Victorian aged care, disability and community settings.",
         tone: "jade-tint",
         points: [
           "Registered Nurses and Enrolled Nurses",

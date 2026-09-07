@@ -12,11 +12,13 @@ const phone = z
   .min(8, "Enter a contact phone number")
   .max(20, "That phone number looks too long");
 
+/* Values match the Postgres enquiry_kind enum and must not change without
+   a migration. Only the labels are audience-facing. */
 export const ENQUIRY_KINDS = [
-  { value: "aged_care", label: "Aged care for myself or a family member" },
-  { value: "disability_ndis", label: "Disability or NDIS support" },
-  { value: "staffing", label: "Staffing for my organisation" },
-  { value: "careers", label: "Working for Hidayah" },
+  { value: "staffing", label: "I need staff for my organisation" },
+  { value: "aged_care", label: "Staffing for residential aged care" },
+  { value: "disability_ndis", label: "Staffing for home care or disability services" },
+  { value: "careers", label: "I'm looking for work" },
   { value: "complaint", label: "A complaint or concern" },
   { value: "accessibility", label: "A problem with this website" },
   { value: "general", label: "Something else" },
