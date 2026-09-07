@@ -11,7 +11,7 @@
 | **ABN** | 68 701 505 857 — active 18 Aug 2026, GST registered |
 | **Registered business name** | Hidayah Care Australia Aged Care & Disability Support |
 | **Location / service area** | VIC 3064 · Victoria-wide |
-| **Website** | Built, 42+ pages, deployed to a **protected** Vercel preview |
+| **Website** | Built, 43 pages, deployed to **protected** Vercel production |
 | **Repo** | `NMTOKA/hidayah` (private) → auto-deploys `main` to Vercel production |
 
 **Current phase:** pre-launch. The site is complete enough to launch; the business is not.
@@ -72,23 +72,23 @@ on the site, all from `lib/site.ts`.
 
 ---
 
-## Phase 3 — Site repositioning
+## Phase 3 — Site repositioning ✅ complete
 
-Correcting the site from "staffing agency" to "associated provider". See
+Corrected the site from "staffing agency" to "associated provider". See
 `docs/PLAN.md` for why the framing changed.
 
 - [x] Restructure from consumer care provider to B2B
-- [ ] `/staffing/*` → `/services/*`, with redirects
-- [ ] New page: **How we work together** — the subcontract relationship, worker screening,
+- [x] `/staffing/*` → `/services/*`, with redirects
+- [x] New page: **How we work together** — the subcontract relationship, worker screening,
       Code of Conduct, incident reporting, and the oversight evidence we provide
-- [ ] Rewrite `/services/compliance` around the real anxiety: a registered provider is
+- [x] Rewrite `/services/compliance` around the real anxiety: a registered provider is
       accountable for our workers as if they were its own
-- [ ] Terminology sweep — "supply staff" → "deliver services", "Request staff" →
+- [x] Terminology sweep — "supply staff" → "deliver services", "Request staff" →
       "Discuss a partnership"
-- [ ] Reframe `/sectors/*` as partners rather than markets
-- [ ] Fix the stale TODO in `content/pages/about.ts` about obtaining provider registration —
+- [x] Reframe `/sectors/*` as partners rather than markets
+- [x] Fix the stale TODO in `content/pages/about.ts` about obtaining provider registration —
       wrong for this model
-- [ ] Footer: associated provider statement, licence line conditional
+- [x] Footer: associated provider statement, licence line conditional
 
 ---
 
