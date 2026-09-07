@@ -6,7 +6,7 @@ export function CtaBand({
   heading,
   body,
   primaryHref = "/contact",
-  primaryLabel = "Book a free consultation",
+  primaryLabel = "Discuss a partnership",
 }: {
   heading: string;
   body?: string;
