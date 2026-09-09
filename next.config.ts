@@ -28,14 +28,30 @@ const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
 ];
 
+/**
+ * Is this deployment meant to be found?
+ *
+ * The Vercel plan here cannot protect production, so the .vercel.app URL
+ * is publicly reachable well before launch. Until SITE_LIVE is set, every
+ * response carries X-Robots-Tag: noindex and robots.txt disallows
+ * everything, so the unfinished site cannot be indexed by anyone who
+ * finds the URL.
+ *
+ * Set SITE_LIVE=true in the Vercel environment as the last step of the
+ * launch gate — at the same time the custom domain is attached, not
+ * before. See docs/ROADMAP.md Phase 6.
+ */
+export const siteIsLive = process.env.SITE_LIVE === "true";
+
 const nextConfig: NextConfig = {
   // Do not advertise the framework version.
   poweredByHeader: false,
 
   /**
-   * The site was restructured from a consumer care provider to a B2B
-   * staffing business. These old URLs were published in the sitemap and
-   * a preview deploy, so they redirect rather than 404.
+   * The site was restructured twice — from a consumer care provider, to a
+   * staffing business, to an associated provider. These old URLs were
+   * published in the sitemap and a live deploy, so they redirect rather
+   * than 404.
    */
   async redirects() {
     return [
@@ -62,12 +78,22 @@ const nextConfig: NextConfig = {
       { source: "/about/team", destination: "/about", permanent: false },
       // Consumer referral route makes no sense here.
       { source: "/refer", destination: "/contact", permanent: true },
+      // Insights rewritten for the provider audience; slugs changed with them.
+      { source: "/insights/support-at-home-what-changed", destination: "/insights/support-at-home-delivery-capacity", permanent: true },
+      { source: "/insights/my-aged-care-assessment-what-to-expect", destination: "/insights/overseeing-an-associated-provider", permanent: true },
+      { source: "/insights/culturally-appropriate-aged-care", destination: "/insights/vetting-a-delivery-partner-on-diversity", permanent: true },
+      { source: "/insights/agency-nursing-what-to-look-for", destination: "/insights/what-to-look-for-in-a-care-employer", permanent: true },
     ];
   },
 
   async headers() {
     return [
-      { source: "/:path*", headers: securityHeaders },
+      {
+        source: "/:path*",
+        headers: siteIsLive
+          ? securityHeaders
+          : [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       // The Studio is an authoring tool, never a search result.
       {
         source: "/studio/:path*",

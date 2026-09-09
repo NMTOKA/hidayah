@@ -3,7 +3,7 @@ import type { PageDoc } from "@/lib/content/types";
 /**
  * Partners cluster — the registered providers we deliver on behalf of.
  *
- * These are not markets we sell staffing into. Each is a type of
+ * These are not markets we sell into. Each is a type of
  * registered provider that may subcontract delivery to us as an
  * associated provider under the Aged Care Act 2024.
  *

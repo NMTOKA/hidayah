@@ -1,25 +1,37 @@
 import type { PageDoc } from "@/lib/content/types";
 
 /**
- * TODO before launch: every page in this cluster needs real content —
- * founding story, named leadership with photographs, the actual
- * registration categories held, and the real office locations.
- * Placeholders are marked inline.
+ * About cluster.
+ *
+ * The reader is a manager at a registered provider deciding whether to
+ * subcontract delivery to us, so this cluster answers "who are we dealing
+ * with and who is accountable" — not "why should my mother choose you".
+ *
+ * Still outstanding, and deliberately absent rather than invented: the real
+ * founding story (see the comment on /about/our-story), named leadership
+ * including whoever holds clinical governance (see `draftAboutPages`), the
+ * office address, and the confirmed service regions. None of these are
+ * placeholders on the page — where a fact is missing the copy either omits
+ * it or says it is confirmed on request.
  */
 export const aboutPages: PageDoc[] = [
   {
     slug: "about",
     title: "About Hidayah",
     description:
-      "Who we are, how we are governed, and where we work. Hidayah Care Australia provides aged care, disability support and aged care service delivery.",
+      "Hidayah Care Australia is an associated provider under the Aged Care Act 2024, delivering funded aged care and disability services on behalf of registered providers across Victoria.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "About us",
         heading: "Hidayah means guidance.",
         body:
-          "We supply nurses and care staff to aged care, home care and disability providers across Victoria. We are a associated provider, not a care provider — the organisations we work with hold the client relationship, and our job is to make sure the person who turns up is the right one.",
-        primary: { href: "/contact", label: "Get in touch" },
+          "We are an associated provider under the Aged Care Act 2024. We deliver funded aged care services on behalf of registered providers, under a written subcontract, using our own workers under our own supervision. The provider keeps the registration, the funding and the relationship with the older person. Our job is to make the delivery something they can account for.",
+        primary: { href: "/contact", label: "Discuss a partnership" },
+        secondary: {
+          href: "/services/how-we-work-together",
+          label: "How the arrangement works",
+        },
       },
       {
         _type: "serviceGrid",
@@ -34,7 +46,7 @@ export const aboutPages: PageDoc[] = [
       {
         _type: "ctaBand",
         heading: "Want to talk to someone?",
-        body: "Whether you are looking for care, a job, or staff for your service — start with a conversation.",
+        body: "Whether you are weighing up subcontracting delivery, or looking for work with us — start with a conversation.",
       },
     ],
   },
@@ -47,17 +59,26 @@ export const aboutPages: PageDoc[] = [
       {
         _type: "hero",
         eyebrow: "Our story",
-        heading: "Founded because the system was not built for every family.",
+        heading: "Founded because the fix belongs at allocation.",
         body:
-          "Hidayah was started by people who had watched their own parents and grandparents receive care from workers who did not understand them — and who concluded that the fix belongs upstream, in who gets sent to the shift.",
+          "Hidayah was started by people who had watched their own parents and grandparents receive care from workers who could not speak with them — and who concluded that the problem is decided long before anyone reaches the door, in who gets sent.",
       },
       {
+        /* Interim copy. This says what is true today without inventing
+           biography: no founder names, no dates, no first-year numbers.
+           Replace this whole block with the real founding story when it is
+           supplied — who started Hidayah, when, what prompted it, and what
+           the first year looked like. It is the most-read page on a provider
+           site after the service pages, and a generic version of it is worse
+           than none. */
         _type: "richText",
         id: "story",
         heading: "Why we exist",
         paragraphs: [
-          "TODO — replace with the real founding story: who started Hidayah, when, what happened that prompted it, and what the first year looked like. This is the most-read page on most provider sites after the service pages, and a generic version of it is worse than none.",
-          "It should be specific and personal. Families choosing a care provider are looking for evidence that real people are behind it.",
+          "An older person can receive technically correct care and still be poorly served by it. If the worker cannot speak their language, does not know why the utensils are kept separate, or treats prayer as an interruption to the schedule, the care is being delivered to someone else's idea of that household.",
+          "Registered providers know this. Standard 1 makes diversity their obligation, and it is hardest to evidence exactly where their own workforce cannot match a client's language or faith. That is the gap we were built to close.",
+          "We concluded that the fix is not better instructions at the bedside — it is the allocation decision. Match on language, gender and observance when the service is assigned, and most of what families complain about never happens. Leave it to the shift and no amount of cultural awareness training recovers it.",
+          "So we built a workforce deliberately rather than opportunistically, and we made our compliance inspectable, because a provider subcontracting delivery to us is accountable for our workers as if they were its own.",
         ],
       },
       {
@@ -77,7 +98,7 @@ export const aboutPages: PageDoc[] = [
       {
         _type: "ctaBand",
         heading: "Want to work with us?",
-        body: "For care, for staffing, or for a job — start with a conversation.",
+        body: "Whether you are a registered provider considering subcontracting delivery, or a nurse or support worker looking for work — start with a conversation.",
       },
     ],
   },
@@ -86,7 +107,7 @@ export const aboutPages: PageDoc[] = [
     slug: "about/quality-and-safety",
     title: "Quality and safety",
     description:
-      "How Hidayah is registered and governed, our obligations under the Aged Care Act 2024 and the NDIS Code of Conduct, and how to raise a concern.",
+      "How Hidayah is governed as an associated provider, our obligations under the Aged Care Act 2024 and the NDIS Code of Conduct, and how to raise a concern.",
     blocks: [
       {
         _type: "hero",
@@ -96,13 +117,18 @@ export const aboutPages: PageDoc[] = [
           "We are an associated provider, not a registered provider — so the organisations we work with carry the legal responsibility, and we make our compliance inspectable to them. You also have a right to complain to a regulator directly, and we will never make that difficult to find out about.",
       },
       {
+        /* Victorian labour hire licensing: whether the scheme applies to the
+           associated provider model is unconfirmed, pending a call to the
+           Labour Hire Authority (1300 545 200). Tracked in docs/ROADMAP.md
+           Phase 1. Deliberately not discussed on this page — asserting either
+           answer before it is confirmed would be a claim we cannot support. */
         _type: "richText",
         id: "registration",
         heading: "Our registration",
         paragraphs: [
           "Hidayah is an associated provider under the Aged Care Act 2024, not a registered provider. We deliver funded aged care services on behalf of registered providers, who hold the registration, the funding and the relationship with the older person.",
           "That means we do not hold our own aged care registration, and we will never claim to. Registered providers who engage us must notify the Aged Care Quality and Safety Commission of the arrangement, and we provide whatever detail that notification requires.",
-          "TODO before launch: confirm with the Labour Hire Authority (1300 545 200) whether Victorian labour hire licensing applies to this model, and record the outcome here. Set site.labourHireApplies accordingly.",
+          "Under the Act our workers are treated as workers of the registered provider engaging us. They meet the same screening requirements and the same Aged Care Code of Conduct, and we keep the evidence current so it can be produced on request.",
         ],
       },
       {
@@ -145,30 +171,35 @@ export const aboutPages: PageDoc[] = [
   {
     slug: "about/locations",
     title: "Locations",
-    description: "Where Hidayah Care Australia currently delivers aged care, disability support and staffing services.",
+    description: "The Victorian regions where Hidayah Care Australia currently delivers aged care and disability services on behalf of registered providers.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "Where we work",
         heading: "Where we can currently deliver.",
         body:
-          "We work across Victoria — metropolitan Melbourne and regional centres. Rather than claim national coverage we cannot staff, we will tell you honestly what we can deliver in your suburb.",
+          "We work across Victoria — metropolitan Melbourne and regional centres. Rather than claim coverage we cannot staff, we will tell you honestly what we can deliver consistently in a given area.",
         primary: { href: "/contact", label: "Check your area" },
       },
       {
+        /* Two things still to add here, neither of them invented in the
+           meantime: the registered office address, and the confirmed region
+           list. Each region should eventually get its own page — location
+           landing pages are the bulk of a care provider's organic search
+           traffic and the highest-return content to add after launch. */
         _type: "richText",
         id: "locations",
         heading: "Our service areas",
         paragraphs: [
-          "Hidayah Care Australia is based in Melbourne's north and delivers services across Victoria — metropolitan Melbourne, Geelong, Ballarat, Bendigo and surrounding regional areas.",
-          "Coverage genuinely varies by service and by suburb. Home care in a metropolitan area is not the same proposition as consistent SIL staffing in a regional town, and we would rather tell you that at the first conversation than take a referral we cannot staff.",
-          "TODO — replace with the real office address and confirmed service regions. Each region should eventually get its own page: location landing pages are the bulk of a care provider's organic search traffic and are the highest-return content to add after launch.",
+          "Hidayah Care Australia is based in Melbourne's north and delivers across Victoria — metropolitan Melbourne and regional centres including Geelong, Ballarat and Bendigo.",
+          "Coverage genuinely varies by service type and by suburb, so we confirm it against your actual requirement rather than publishing a map. Delivering personal care in a metropolitan suburb is not the same proposition as consistent overnight cover in a regional town.",
+          "Tell us the service, the region and the pattern, and we will give you a straight answer at the first conversation — including when the answer is that we cannot deliver it consistently yet.",
         ],
       },
       {
         _type: "ctaBand",
         heading: "Not sure if we cover your area?",
-        body: "Tell us your suburb and the service you need. We will give you a straight answer.",
+        body: "Tell us the region and the service. We will give you a straight answer.",
       },
     ],
   },
@@ -198,9 +229,9 @@ export const draftAboutPages: PageDoc[] = [
       {
         _type: "hero",
         eyebrow: "Our team",
-        heading: "The people accountable for your care.",
+        heading: "The people accountable for delivery.",
         body:
-          "Families should be able to see who is responsible before they hand over the care of someone they love.",
+          "A provider subcontracting delivery to us should be able to see who is accountable for it, and who holds clinical governance, before signing anything.",
       },
       {
         _type: "richText",
@@ -208,13 +239,13 @@ export const draftAboutPages: PageDoc[] = [
         heading: "Leadership",
         paragraphs: [
           "TODO — replace with real named team members: role, background, qualifications and a photograph. At minimum this page should name whoever holds clinical governance responsibility.",
-          "Stock photography is worse than no photograph. Families can tell.",
+          "Stock photography is worse than no photograph. Providers can tell.",
         ],
       },
       {
         _type: "ctaBand",
         heading: "Want to speak to someone directly?",
-        body: "Ask for the person responsible for your service and we will put you through.",
+        body: "Ask for the person accountable for your service and we will put you through.",
       },
     ],
   }
