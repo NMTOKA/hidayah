@@ -101,7 +101,7 @@ export const jobs: Job[] = [
     suburb: "Ballarat",
     salary: "$38 – $46 per hour + penalties",
     summary:
-      "Agency shifts across residential aged care facilities in Ballarat and surrounds.",
+      "Shifts we deliver across residential aged care sites in Ballarat and surrounds.",
     responsibilities: [
       "Delivering nursing care within your scope of practice",
       "Medication administration where endorsed",

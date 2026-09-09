@@ -24,8 +24,9 @@ export const metadata: Metadata = {
     template: "%s | Hidayah Care Australia",
   },
   description:
-    "Aged care, disability and NDIS support delivered with respect for who you are. " +
-    "Support at Home, CHSP, private care and healthcare staffing across Australia.",
+    "An associated provider under the Aged Care Act 2024. We deliver funded aged care " +
+    "and disability services on behalf of registered providers across Victoria — " +
+    "personal care, nursing and culturally responsive care, under written subcontract.",
   openGraph: {
     type: "website",
     locale: "en_AU",

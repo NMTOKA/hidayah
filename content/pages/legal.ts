@@ -107,13 +107,34 @@ export const legalPages: PageDoc[] = [
           "This policy explains what we collect, why, who sees it, and what you can do about it. It is written to be readable rather than to protect us.",
       },
       {
+        /* Interim statement. Everything below is true today and safe to show,
+           but it is NOT the APP 1 policy — that must be drafted and reviewed
+           by a lawyer before launch, and cannot be published as a template.
+           Tracked in docs/ROADMAP.md Phase 5.
+
+           Brief for the lawyer. The policy must satisfy Australian Privacy
+           Principle 1 and specifically address: that Hidayah collects health
+           information, which is sensitive information requiring explicit
+           consent; what is collected from care recipients, job applicants and
+           website visitors; the purposes of collection; disclosure to
+           contracted workers, government agencies including Services Australia
+           and My Aged Care, and to our technology suppliers; that form
+           submissions are stored in Australia while some suppliers process
+           data overseas; how long records are kept, given aged care record
+           retention obligations; how to access and correct your information;
+           and how to complain, including to the Office of the Australian
+           Information Commissioner on 1300 363 992. It must also name the
+           overseas disclosure involved in our hosting, content management and
+           email suppliers. */
         _type: "richText",
-        id: "draft",
-        heading: "Legal review required before publication",
+        id: "handling",
+        heading: "How we handle your information",
         paragraphs: [
-          "TODO — this policy must be drafted and reviewed by a lawyer before launch. It cannot be published as a template.",
-          "It must satisfy Australian Privacy Principle 1 and specifically address: that Hidayah collects health information, which is sensitive information requiring explicit consent; what is collected from care recipients, job applicants and website visitors; the purposes of collection; disclosure to contracted workers, government agencies including Services Australia and My Aged Care, and to our technology suppliers; that form submissions are stored in Australia while some suppliers process data overseas; how long records are kept, given aged care record retention obligations; how to access and correct your information; and how to complain, including to the Office of the Australian Information Commissioner on 1300 363 992.",
-          "It must also name the overseas disclosure involved in our hosting, content management and email suppliers.",
+          "We collect what you give us through the forms on this site: your name and contact details, the nature of your enquiry, and — if you choose to include it — information about someone's care needs. Where that describes a person's health, it is sensitive information under the Privacy Act 1988, so we ask for your consent explicitly before you submit rather than burying it in a policy.",
+          "Form submissions are stored in a database hosted in Sydney, Australia. Some of the suppliers we use to run this site and send email process data outside Australia; our full policy will name them individually.",
+          "We use what you send us to respond to you and to arrange the service you are asking about. We do not sell it, and we do not use it for marketing you have not asked for.",
+          "You can ask us what we hold about you, ask us to correct it, or ask us to delete it, and we will tell you what we have done. Contact us and say what you want to know.",
+          "If you are not satisfied with how we have handled your information, you can complain to the Office of the Australian Information Commissioner on 1300 363 992. You do not need to come to us first.",
         ],
       },
       {
@@ -133,15 +154,28 @@ export const legalPages: PageDoc[] = [
         _type: "hero",
         eyebrow: "Terms",
         heading: "Terms of use",
-        body: "These terms cover use of this website. They are not your service agreement — that is a separate document you will receive before care begins.",
+        body: "These terms cover use of this website. They are not a service agreement or a subcontract — those are separate documents, agreed in writing before any delivery begins.",
       },
       {
+        /* Interim statement, true today. The full terms must be drafted and
+           reviewed before launch and must cover: acceptance of terms; that
+           website content is general information and not clinical, financial
+           or legal advice; that funding figures and program descriptions
+           reflect government policy at the time of writing and may change;
+           intellectual property; third-party links; limitation of liability
+           to the extent permitted by Australian Consumer Law; and governing
+           law. It must be clear that nothing on the website constitutes a
+           service agreement or an offer of a place. Tracked in
+           docs/ROADMAP.md Phase 5. */
         _type: "richText",
-        id: "draft",
-        heading: "Legal review required before publication",
+        id: "using",
+        heading: "Using this website",
         paragraphs: [
-          "TODO — draft and review before launch. Must cover: acceptance of terms; that website content is general information and not clinical, financial or legal advice; that funding figures and program descriptions reflect government policy at the time of writing and may change; intellectual property; third-party links; limitation of liability to the extent permitted by Australian Consumer Law; and governing law.",
-          "It must be clear that nothing on the website constitutes a service agreement or an offer of a place.",
+          "Everything on this site is general information. It is not clinical, financial or legal advice, and it is not a substitute for a conversation about a specific situation.",
+          "Where we describe government programs, funding levels, price caps or regulatory obligations, we describe them as they stand at the time of writing. Aged care policy is changing quickly and these details do change — check the current position with the relevant department or regulator before relying on it.",
+          "Nothing on this site is an offer, a service agreement or a subcontract. Any arrangement between Hidayah and a registered provider is set out in a written agreement, and any arrangement with a worker is set out in their contract of employment.",
+          "The text, brand and design of this site belong to Hidayah Care Australia Pty Ltd. Links to other organisations are provided because they are useful; we do not control what they publish.",
+          "These terms are governed by the law of Victoria, Australia.",
         ],
       },
       {

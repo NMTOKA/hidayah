@@ -469,14 +469,20 @@ export const servicePages: PageDoc[] = [
         ],
       },
       {
+        /* ⚠️ UNVERIFIED CLAIM. The specific languages named below have not
+           been confirmed against the current workforce, and the same list is
+           asserted in content/pages/home.ts. A registered provider doing due
+           diligence will ask, so either confirm the list or cut it — do not
+           let it stand as a claim by default. Tracked in docs/ROADMAP.md
+           Phase 4. The page deliberately does not publish a count. */
         _type: "richText",
         id: "languages",
         heading: "Languages our workers speak",
         tone: "jade-tint",
         paragraphs: [
-          "Our team collectively speaks a number of community languages, including Arabic, Turkish, Urdu, Somali and Bengali.",
-          "Which are available depends on the region and the service, and we will be specific with you rather than quote an organisation-wide list. A provider can truthfully claim twenty languages and still have nobody available in your client's suburb on a Tuesday night.",
-          "TODO before launch: replace with the actual languages spoken across the current workforce, and keep it accurate as the team grows.",
+          "Our workforce covers a number of community languages, including Arabic, Turkish, Urdu, Somali and Bengali.",
+          "We will not publish a total, because a total is the least useful number here. Which language is actually available depends on the region, the service and the shift pattern — a provider can truthfully claim twenty languages and still have nobody available in your client's suburb on a Tuesday night.",
+          "So we confirm the current list against your specific requirement instead. Tell us the language, the region and the pattern, and we will tell you whether we can match it consistently or not at all.",
         ],
       },
       {

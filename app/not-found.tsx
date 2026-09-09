@@ -18,9 +18,9 @@ export default function NotFound() {
             </p>
             <ul className="mt-8 list-none space-y-3 p-0">
               {[
-                ["Aged care at home", "/aged-care"],
-                ["Disability and NDIS support", "/disability-ndis"],
-                ["Staffing for providers", "/for-providers"],
+                ["What we deliver", "/services"],
+                ["How the arrangement works", "/services/how-we-work-together"],
+                ["Who we partner with", "/sectors"],
                 ["Find a job", "/careers/jobs"],
                 ["Contact us", "/contact"],
               ].map(([label, href]) => (

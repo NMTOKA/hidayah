@@ -11,10 +11,19 @@
 | **ABN** | 68 701 505 857 — active 18 Aug 2026, GST registered |
 | **Registered business name** | Hidayah Care Australia Aged Care & Disability Support |
 | **Location / service area** | VIC 3064 · Victoria-wide |
-| **Website** | Built, 43 pages, deployed to **protected** Vercel production |
+| **Website** | Built, 42 pages, deployed to Vercel production — **publicly reachable**, see below |
 | **Repo** | `NMTOKA/hidayah` (private) → auto-deploys `main` to Vercel production |
 
 **Current phase:** pre-launch. The site is complete enough to launch; the business is not.
+
+> ⚠️ **The production deployment is public.** `https://hidayah-jade.vercel.app` returns 200 to
+> anyone — this Vercel plan cannot apply Vercel Authentication to production, so the
+> `all_except_custom_domains` setting only ever covered preview deployments. It was recorded
+> in this file as "protected"; that was wrong. Since 9 Sep 2026 every response carries
+> `X-Robots-Tag: noindex, nofollow` and `robots.txt` disallows everything, so it cannot be
+> indexed, but anyone with the URL can read it. Treat the site as published when you change
+> it. To make it findable at launch, set `SITE_LIVE=true` in the Vercel environment — that
+> is the switch, and it belongs at the very end of [Phase 6](#phase-6--launch-gate).
 
 **The one thing blocking launch:** no confirmed regulatory classification. Until the
 Labour Hire Authority confirms whether labour hire licensing applies to the associated
@@ -69,9 +78,9 @@ on the site, all from `lib/site.ts`.
       item blocks the email, Resend domain verification, and the live site
 - [~] Update `lib/site.ts`: `phone` ✅, `phoneHref` ✅, `email` ✅ (pending domain), `url`
 
-> ⚠️ **Do not attach the domain to Vercel until [Phase 6](#phase-6--launch-gate) is clear.**
-> Protection is set to `all_except_custom_domains` — attaching a custom domain removes it
-> and publishes the site immediately.
+> ⚠️ **Do not attach the domain until [Phase 6](#phase-6--launch-gate) is clear.** Attaching
+> it, and setting `SITE_LIVE=true`, is what makes the site findable. Note the site is
+> already *reachable* — see the warning at the top of this file.
 
 ---
 
@@ -117,7 +126,9 @@ checks, and a registered provider doing due diligence will notice.
 - [ ] **Service areas** — the real regions we can cover, not aspirational ones
 - [ ] **Vacancies** — `content/jobs.ts` holds six structurally accurate examples, not real
       openings
-- [ ] **Insights** — four accurate drafts in `content/posts.ts`, need editorial review
+- [x] **Insights** — rewritten for the registered-provider reader (9 Sep 2026). Three of the
+      four were addressed to families choosing care and one described Hidayah as an
+      "agency"; slugs changed, with redirects. The careers piece stays aimed at workers
 - [ ] Photography — budget a half-day with real staff. Stock imagery is the fastest way to
       look like every other provider
 
@@ -137,7 +148,9 @@ checks, and a registered provider doing due diligence will notice.
 - [ ] Route complaints to an accountable person via `INBOX_COMPLAINTS`, not a shared inbox
 - [ ] **Sanity** — `npx sanity login && npx sanity init`, then `npm run sanity:seed`.
       Optional; the site runs on file content until then
-- [ ] Consider setting Vercel protection to `standard` so custom domains stay covered
+- [x] Vercel protection — **not available on this plan for production.** Mitigated instead
+      with a `SITE_LIVE` flag gating `robots.txt` and `X-Robots-Tag` (9 Sep 2026). Upgrading
+      the plan is the only way to actually gate access
 
 ---
 
@@ -153,10 +166,15 @@ checks, and a registered provider doing due diligence will notice.
 - [ ] Phone and email live and monitored
 - [ ] Resend sending, and a test enquiry confirmed received by a human
 - [ ] No placeholder statistics anywhere
+- [ ] `grep -rn 'TODO' content/` shows hits only inside comments — **never inside a
+      `paragraphs` array.** Six of them rendered as visible body copy until 9 Sep 2026,
+      because `RichText` prints whatever is in that array
 - [ ] Team page names a real person
 - [ ] No claim of registration or licensing we do not hold
 - [ ] Accessibility pass: keyboard, VoiceOver/NVDA, 200% zoom, older Android device
-- [ ] Then, and only then: attach the domain in Vercel
+- [ ] Languages named on the homepage and `/services/culturally-responsive-care` confirmed
+      against the actual workforce, or cut
+- [ ] Then, and only then: attach the domain in Vercel and set `SITE_LIVE=true`
 
 ---
 
@@ -177,6 +195,16 @@ checks, and a registered provider doing due diligence will notice.
 - [x] Security headers; SSO-protected deployment
 - [x] Zero axe violations across tested routes
 - [x] GitHub + Vercel wired, auto-deploy on push
+- [x] Placeholder sweep (9 Sep 2026) — six `TODO` strings were rendering as body copy on
+      `/about/our-story`, `/about/quality-and-safety`, `/about/locations`, `/legal/privacy`,
+      `/legal/terms` and `/services/culturally-responsive-care`. Replaced with copy that is
+      true today; the drafting notes moved into code comments
+- [x] Repositioning finished (9 Sep 2026) — the About cluster still opened "We supply nurses
+      and care staff", and the site-wide default description in `app/layout.tsx` was still
+      the original consumer one. The 404 page pointed at three consumer-era routes
+- [x] Accessibility re-verified at 1280px: 0 axe violations; full keyboard traversal of
+      `/contact` with a visible 3px ring on every control and the honeypot correctly skipped;
+      no horizontal scroll or clipped text at 640px (= 1280px at 200% zoom)
 
 ---
 
@@ -184,6 +212,9 @@ checks, and a registered provider doing due diligence will notice.
 
 - **Run axe at 1280px width.** Narrower viewports produce a false positive on the footer —
   see the README.
+- **Focus rings only appear under real `Tab` presses.** The site styles `:focus-visible`,
+  which a scripted `element.focus()` does not trigger — testing that way reports every
+  control as having no focus indicator, and that is a false alarm.
 - **Pages are data, not JSX.** Adding a page means adding a `PageDoc` to `content/pages/`,
   not writing a component.
 - **`RESEND_FROM` has no default** — sending is refused rather than silently failing against

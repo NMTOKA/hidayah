@@ -111,6 +111,9 @@ export const homePage: PageDoc = {
       body:
         "Standard 1 makes diversity your obligation, and it is hardest to evidence for clients whose language or faith your own workforce cannot match. This is the part of our workforce we built deliberately.",
       tone: "gold-tint",
+      /* ⚠️ The languages named in the first point are UNVERIFIED against the
+         current workforce. Same list appears on
+         /services/culturally-responsive-care. Confirm or cut before launch. */
       points: [
         "Workers who speak your clients' languages — Arabic, Turkish, Urdu, Somali, Bengali and more",
         "Gender-matched personal care arranged at allocation, not on request",
