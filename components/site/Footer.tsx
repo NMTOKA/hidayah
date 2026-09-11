@@ -19,6 +19,14 @@ export function Footer() {
                 {site.phone}
               </a>
             </p>
+            <p className="mt-2">
+              <a
+                href={`mailto:${site.email}`}
+                className="font-semibold break-all text-sand-50"
+              >
+                {site.email}
+              </a>
+            </p>
           </div>
 
           {/* Primary sections, split across two columns */}

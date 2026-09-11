@@ -20,10 +20,15 @@ export default function ContactPage() {
       aside={
         <div className="space-y-6">
           <div className="rounded-card border border-sand-200 bg-white p-6">
-            <h2 className="text-xl">Call us</h2>
+            <h2 className="text-xl">Call or email us</h2>
             <p className="mt-3 mb-0">
               <a href={site.phoneHref} className="text-lg font-semibold">
                 {site.phone}
+              </a>
+            </p>
+            <p className="mt-2 mb-0">
+              <a href={`mailto:${site.email}`} className="font-semibold break-all">
+                {site.email}
               </a>
             </p>
             <p className="mt-3 mb-0 text-ink-600">

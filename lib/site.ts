@@ -1,10 +1,10 @@
 /**
  * Site-wide configuration and information architecture.
  *
- * PLACEHOLDERS: email, domain and the stat band are still marked TODO.
- * These must be replaced with real values before launch —
- * publishing invented statistics on an aged care site is both a
- * trust problem and, for registration claims, a compliance one.
+ * Every value here is real and checked. Keep it that way: this site's
+ * readers do due diligence, and an invented figure or an unverified
+ * registration claim on an aged care site is both a trust problem and a
+ * compliance one.
  */
 
 export const site = {
@@ -13,23 +13,26 @@ export const site = {
   tagline: "Guided by care.",
   positioning: "Guidance you can trust, care that respects who you are.",
   /**
-   * TODO: the brand changed to match the ABR record, so this domain no
-   * longer fits. hidayahhealthcare.com.au also returns NXDOMAIN — it was
-   * never registered. Likely wants to be hidayahcareaustralia.com.au.
-   * Update here and in Resend once decided.
+   * Registered with GoDaddy (5 Sep 2026). Canonicals, Open Graph URLs and
+   * the sitemap all derive from this value.
+   *
+   * NOT yet pointed at Vercel: as of 11 Sep 2026 the domain serves a
+   * separate GoDaddy site ("The HCA"). Attaching it here is the launch step
+   * — see docs/ROADMAP.md Phase 6 before doing it.
    */
-  url: "https://hidayahcareaustralia.com.au",
+  url: "https://thehca.com.au",
   phone: "0435 632 118",
   /* E.164 so the link works from overseas and while roaming, which a
      national display format does not. */
   phoneHref: "tel:+61435632118",
   /**
-   * TODO: NOT YET DELIVERABLE. hidayahcareaustralia.com.au returns
-   * NXDOMAIN — the domain is not registered, so mail to this address
-   * bounces. Register the domain and set up a mailbox before relying on
-   * it, or before quoting it to anyone.
+   * Mail for thehca.com.au is on Microsoft 365 (MX verified 11 Sep 2026),
+   * and SPF authorises it via GoDaddy's secureserver.net include, which
+   * chains to spf.protection.outlook.com — so this address both receives
+   * and sends. Not to be confused with RESEND_FROM, the website's own
+   * sending identity, which needs its own Resend domain verification.
    */
-  email: "admin@hidayahcareaustralia.com.au",
+  email: "nazirm@thehca.com.au",
   /** Verified against the ABR: checksum valid, active from 18 Aug 2026. */
   abn: "68 701 505 857",
   /**
