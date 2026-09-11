@@ -46,7 +46,7 @@ export function Header() {
             <p className="m-0">Supporting people across Victoria</p>
             <a
               href={site.phoneHref}
-              className="font-semibold text-sand-50 underline underline-offset-4"
+              className="inline-flex min-h-[var(--tap-min)] items-center font-semibold text-sand-50 underline underline-offset-4"
             >
               Call {site.phone}
             </a>

@@ -1,16 +1,32 @@
 import type { Job } from "@/lib/content/types";
 
 /**
- * Victoria-wide, matching the company's registered location (VIC 3064).
+ * Published vacancies. Empty on purpose.
  *
- * TODO before launch: replace with real vacancies. These are structurally
- * accurate examples so the board, filters and JobPosting structured data
- * can be built and tested — they are not real openings.
+ * `/careers/jobs` renders an honest empty state from this, and
+ * `app/sitemap.ts` and the JobPosting structured data both derive from it,
+ * so nothing advertises a role that does not exist.
  *
- * When Sanity is provisioned this becomes a `job` document type; the
- * shape here matches that schema exactly.
+ * When Sanity is provisioned this becomes a `job` document type; the shape
+ * in `draftJobs` below matches that schema exactly.
  */
-export const jobs: Job[] = [
+export const jobs: Job[] = [];
+
+/**
+ * Example roles — NOT PUBLISHED.
+ *
+ * Held out of `jobs` deliberately. These six were written to build and test
+ * the board, the filters and the JobPosting structured data. They are not
+ * real openings: the reference numbers, pay ranges and posted dates were all
+ * invented, and the site is publicly reachable, so leaving them published
+ * invited real applications for jobs that do not exist — and fed invented
+ * salaries to Google Jobs.
+ *
+ * To publish a real vacancy: copy the closest example into `jobs`, then
+ * replace every field with the real one — especially `salary`, `reference`
+ * and `postedAt` — and drop that slug's redirect from `next.config.ts`.
+ */
+export const draftJobs: Job[] = [
   {
     slug: "registered-nurse-aged-care-melbourne-north",
     title: "Registered Nurse — Aged Care",

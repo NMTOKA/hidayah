@@ -10,6 +10,33 @@ import {
 import { notifyEnquiry, notifyApplication, notifyReferral } from "@/lib/email/send";
 import { site } from "@/lib/site";
 
+/**
+ * What we tell someone after their submission is saved.
+ *
+ * The site is publicly reachable and its forms work, but email is not
+ * configured in production yet (no RESEND_API_KEY / ENQUIRY_TO_EMAIL), so a
+ * submission can land in Postgres with nobody notified. Promising a
+ * two-business-day response in that state would be a promise the system
+ * cannot keep — and for a complaint, one carrying regulatory timeframes.
+ *
+ * So the message follows what actually happened. When the notification went
+ * out, it says so. When it did not, it says the submission is recorded, and
+ * gives the phone number, which always works. This corrects itself the
+ * moment Resend is configured — there is nothing here to remember to undo.
+ *
+ * Unnotified rows:
+ *   SELECT * FROM enquiries WHERE notified_at IS NULL ORDER BY created_at;
+ */
+function outcome(notified: boolean, delivered: string, isComplaint = false): string {
+  if (notified) return delivered;
+  const call = `Please call us on ${site.phone} so someone can pick it up`;
+  return isComplaint
+    ? `Thank you — your complaint is recorded and it will not be lost. ${call}, ` +
+      `or go straight to the Aged Care Quality and Safety Commission on 1800 951 822. ` +
+      `You do not have to come to us first.`
+    : `Thank you — your message is recorded. ${call}, rather than wait for a reply by email.`;
+}
+
 export type FormState = {
   ok: boolean;
   /** Field-level errors, keyed by field name. */
@@ -111,9 +138,12 @@ export async function submitEnquiry(
 
   return {
     ok: true,
-    message:
+    message: outcome(
+      notified,
       "Thank you — we have your message. We aim to respond within two business days. " +
-      "If it is urgent, please call us.",
+        "If it is urgent, please call us.",
+      d.kind === "complaint",
+    ),
   };
 }
 
@@ -176,9 +206,11 @@ export async function submitApplication(
 
   return {
     ok: true,
-    message:
+    message: outcome(
+      notified,
       "Thank you — your registration is with us. Someone from our team will be in touch. " +
-      "You can send your CV later; we will ask for it when we contact you.",
+        "You can send your CV later; we will ask for it when we contact you.",
+    ),
   };
 }
 
@@ -240,8 +272,10 @@ export async function submitReferral(
 
   return {
     ok: true,
-    message:
+    message: outcome(
+      notified,
       "Thank you — we have the referral. We will come back to you within two business days " +
-      "with a clear yes or no on capacity.",
+        "with a clear yes or no on capacity.",
+    ),
   };
 }

@@ -45,7 +45,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {/* Organization structured data — helps Google associate the
-            brand, phone number and service area with the site. */}
+            brand, phone number and service area with the site.
+
+            Everything asserted here must be verified, because this is the
+            form machines trust most. `knowsLanguage` used to list five
+            community languages that have never been confirmed against the
+            actual workforce; it was removed rather than restated as
+            machine-readable fact, and goes back once the list is confirmed
+            (see the flag in content/pages/home.ts). `areaServed` used to say
+            Australia while every page of the site says Victoria. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -56,8 +64,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               url: site.url,
               telephone: site.phoneHref.replace("tel:", ""),
               slogan: site.tagline,
-              areaServed: { "@type": "Country", name: "Australia" },
-              knowsLanguage: ["en", "ar", "tr", "ur", "so", "bn"],
+              areaServed: { "@type": "State", name: "Victoria", containedInPlace: { "@type": "Country", name: "Australia" } },
+              identifier: {
+                "@type": "PropertyValue",
+                name: "ABN",
+                value: site.abn.replace(/\s/g, ""),
+              },
             }),
           }}
         />

@@ -106,8 +106,14 @@ export function EnquiryForm({ defaultKind = "general" }: { defaultKind?: string 
               I agree to Hidayah using the information I have given here to respond to my
               enquiry and, where relevant, to arrange care. This may include health
               information.{" "}
-              <a href="/legal/privacy" className="font-semibold">
+              <a
+                href="/legal/privacy"
+                className="font-semibold"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Read our privacy policy
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               .
             </>

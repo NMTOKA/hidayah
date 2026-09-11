@@ -124,8 +124,12 @@ checks, and a registered provider doing due diligence will notice.
 - [ ] **Languages actually spoken** across the current workforce
       (`content/pages/services.ts`)
 - [ ] **Service areas** — the real regions we can cover, not aspirational ones
-- [ ] **Vacancies** — `content/jobs.ts` holds six structurally accurate examples, not real
-      openings
+- [~] **Vacancies** — **unpublished (11 Sep 2026).** The six examples had invented
+      reference numbers, pay ranges and dates, emitted `JobPosting` structured data, and the
+      board was publicly reachable — so a real worker could apply for a role that does not
+      exist. `jobs` is now empty and the board shows an honest empty state; the examples live
+      in `draftJobs` with restore instructions, and their slugs 307 to `/careers/jobs`.
+      To publish a real role, replace **every** field, especially `salary` and `reference`
 - [x] **Insights** — rewritten for the registered-provider reader (9 Sep 2026). Three of the
       four were addressed to families choosing care and one described Hidayah as an
       "agency"; slugs changed, with redirects. The careers piece stays aimed at workers
@@ -141,10 +145,19 @@ checks, and a registered provider doing due diligence will notice.
       explicit consent (already implemented) plus a compliant APP 1 policy
 - [ ] 🔴 💰 **Terms of use**
 - [x] Feedback & complaints page — written, names both regulators
-- [x] Accessibility statement
-- [ ] **Resend** — API key + `ENQUIRY_TO_EMAIL`. Until set, every submission saves to the
-      database with **nobody notified**. Check with:
+- [x] Accessibility statement — corrected 11 Sep 2026. It claimed accessibility checks ran
+      automatically on every deploy; no CI existed. It now describes what actually runs
+- [x] CI — `.github/workflows/ci.yml` runs typecheck, lint and build on every push and PR to
+      `main`. The accessibility statement depends on this; weaken one, correct the other
+- [ ] 🔴 **Resend** — API key + `ENQUIRY_TO_EMAIL`. Production has **neither** (confirmed
+      11 Sep 2026), so every submission — complaints included — saves to the database with
+      **nobody notified**. Check with:
       `SELECT * FROM enquiries WHERE notified_at IS NULL ORDER BY created_at;`
+  - Interim, **not** a design decision: the form success message now follows what
+    actually happened (`outcome()` in `app/actions/submit.ts`) — it gives the phone number
+    instead of promising a reply when no email went out. This corrects itself once Resend
+    is set. The complaints page is phone-first for the same reason; restore email as an
+    equal channel once the domain resolves
 - [ ] Route complaints to an accountable person via `INBOX_COMPLAINTS`, not a shared inbox
 - [ ] **Sanity** — `npx sanity login && npx sanity init`, then `npm run sanity:seed`.
       Optional; the site runs on file content until then
@@ -166,6 +179,8 @@ checks, and a registered provider doing due diligence will notice.
 - [ ] Phone and email live and monitored
 - [ ] Resend sending, and a test enquiry confirmed received by a human
 - [ ] No placeholder statistics anywhere
+- [ ] **No fabricated content published** — no example vacancies, invented pay, invented
+      people or unverified languages. `jobs` in `content/jobs.ts` holds only real openings
 - [ ] `grep -rn 'TODO' content/` shows hits only inside comments — **never inside a
       `paragraphs` array.** Six of them rendered as visible body copy until 9 Sep 2026,
       because `RichText` prints whatever is in that array
@@ -185,7 +200,7 @@ checks, and a registered provider doing due diligence will notice.
 - [x] ABN verified against the ABR — checksum valid, entity confirmed
 - [x] Renamed to match the ABR record. "Hidayah Health Care Australia" was registered to
       nobody; pairing it with the ABN would have been misleading
-- [x] Next.js 16 + Tailwind v4, block-driven content model, 42 pages
+- [x] Next.js 16 + Tailwind v4, block-driven content model, 36 pages
 - [x] Neon Postgres in `ap-southeast-2` (Sydney) — health information stays onshore
 - [x] Three forms with Zod validation, explicit consent, honeypot, and `notified_at` audit
 - [x] Email layer — templates, per-stream routing, complaint escalation with regulator
@@ -195,6 +210,14 @@ checks, and a registered provider doing due diligence will notice.
 - [x] Security headers; SSO-protected deployment
 - [x] Zero axe violations across tested routes
 - [x] GitHub + Vercel wired, auto-deploy on push
+- [x] Honesty pass (11 Sep 2026) — fabricated vacancies unpublished; Organization JSON-LD
+      corrected (`areaServed` Australia → Victoria, unverified `knowsLanguage` removed, ABN
+      added); `npm run lint` fixed from 4 errors to 0; abandoned "Hidayah Health Care" name
+      removed from `.env.example` and the README; header "Call" link raised from 23px to
+      the 48px tap target the accessibility page promises (the only control that fell short)
+- [x] Consent links on the enquiry and registration forms open the privacy policy in a new
+      tab. They used to navigate away and **discard everything typed**; swapping to `<Link>`
+      did not fix that (the App Router unmounts the form — checked in the browser)
 - [x] Placeholder sweep (9 Sep 2026) — six `TODO` strings were rendering as body copy on
       `/about/our-story`, `/about/quality-and-safety`, `/about/locations`, `/legal/privacy`,
       `/legal/terms` and `/services/culturally-responsive-care`. Replaced with copy that is

@@ -31,8 +31,14 @@ export const legalPages: PageDoc[] = [
         _type: "richText",
         id: "how",
         heading: "How to raise something with us",
+        /* Phone-first, deliberately: the email address is on a domain that
+           does not yet resolve, and email notification is not configured in
+           production, so "email us" would be an instruction to use a channel
+           nobody is watching. Restore email as an equal option once the
+           domain is live and RESEND_API_KEY / INBOX_COMPLAINTS are set. */
         paragraphs: [
-          "You can tell any of our staff, call our office, email us, or use the contact form. You can do it yourself or ask a family member, friend or advocate to do it for you.",
+          "The fastest way is to call us on 0435 632 118 and say that you are making a complaint. You can also tell any of our staff, or use the contact form and choose \u201ca complaint or concern\u201d.",
+          "You can do it yourself, or ask a family member, friend or advocate to do it for you.",
           "You can complain anonymously. It limits what we can tell you afterwards, but we will still investigate.",
           "If you need an interpreter, tell us and we will arrange one at no cost to you. You can also call the Translating and Interpreting Service on 131 450 and ask them to phone us.",
         ],
@@ -88,7 +94,7 @@ export const legalPages: PageDoc[] = [
       {
         _type: "ctaBand",
         heading: "Want to raise something now?",
-        body: "Use the contact form, or call us. Tell us it is a complaint and it will be handled as one.",
+        body: "Call us on 0435 632 118, or use the contact form. Tell us it is a complaint and it will be handled as one.",
       },
     ],
   },
@@ -206,7 +212,7 @@ export const legalPages: PageDoc[] = [
         eyebrow: "What we have built in",
         heading: "How this site is made accessible.",
         body:
-          "We target WCAG 2.2 Level AA, and Level AAA for body text contrast. Accessibility checks run automatically on every change we deploy.",
+          "We target WCAG 2.2 Level AA, and Level AAA for body text contrast. Every change is type-checked, linted and built automatically before it ships, and accessibility is verified by hand \u2014 keyboard, zoom and automated auditing \u2014 before release.",
         points: [
           "Body text at 18px by default, scaling with your own browser settings",
           "Colour contrast verified for every text and background pairing",

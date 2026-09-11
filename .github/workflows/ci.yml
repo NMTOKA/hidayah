@@ -1,0 +1,37 @@
+# Runs on every push and pull request to main.
+#
+# The accessibility statement at /legal/accessibility says every change is
+# type-checked, linted and built automatically before it ships. This is what
+# makes that true — if you remove or weaken this workflow, correct that page
+# in the same commit.
+#
+# Accessibility itself is still verified by hand (keyboard, 200% zoom, axe at
+# 1280px — a narrower viewport gives a known false positive on the footer).
+# Adding axe here needs a server started in CI; worth doing, not yet done, so
+# the page does not claim it.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+        env:
+          # The build must not depend on secrets: content falls back to the
+          # typed files in content/ when Sanity is unset, and email is
+          # best-effort. If this step ever needs a secret, that is a bug.
+          SITE_LIVE: "false"

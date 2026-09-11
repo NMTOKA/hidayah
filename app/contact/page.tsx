@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { FormPageShell } from "@/components/site/FormPageShell";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
@@ -38,9 +39,9 @@ export default function ContactPage() {
               You can also go straight to a regulator without coming to us first.
             </p>
             <p className="mt-3 mb-0">
-              <a href="/legal/feedback-and-complaints" className="font-semibold">
+              <Link href="/legal/feedback-and-complaints" className="font-semibold">
                 How complaints work
-              </a>
+              </Link>
             </p>
           </div>
           <div className="rounded-card bg-gold-100 p-6">
