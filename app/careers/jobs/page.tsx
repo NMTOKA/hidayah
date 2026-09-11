@@ -10,7 +10,7 @@ import { CLASSIFICATIONS, EMPLOYMENT_BASES, AU_STATES } from "@/lib/content/type
 export const metadata: Metadata = {
   title: "Find a job",
   description:
-    "Nursing, aged care, disability support and allied health roles across Australia. Filter by role, employment basis and state.",
+    "Nursing, aged care and disability support roles with Hidayah Care Australia in Victoria. Register with us to hear about roles as they open.",
   alternates: { canonical: "/careers/jobs" },
 };
 
@@ -29,8 +29,13 @@ export default async function JobsPage({ searchParams }: PageProps<"/careers/job
     basis: one(sp.basis),
     state: one(sp.state),
   };
-  const results = filterJobs(await getAllJobs(), active);
+  const all = await getAllJobs();
+  const results = filterJobs(all, active);
   const hasFilters = Object.values(active).some(Boolean);
+  /* Nothing published at all is a different situation from a filter that
+     matched nothing, and it deserves a different answer. Filtering an empty
+     board is also pointless, so the filter form is hidden in that case. */
+  const boardIsEmpty = all.length === 0;
 
   return (
     <>
@@ -41,9 +46,9 @@ export default async function JobsPage({ searchParams }: PageProps<"/careers/job
             <div className="py-14 sm:py-20">
               <h1 className="text-3xl sm:text-4xl">Find a job</h1>
               <p className="prose-measure mt-5 text-lg text-ink-600">
-                Roles across aged care, disability and community settings. If nothing here
-                suits, register with us — plenty of our roles are filled before they are
-                advertised.
+                {boardIsEmpty
+                  ? "We have no vacancies open right now. Register with us and we will contact you when something suits — we would rather hear from you before a role opens than advertise into a rush."
+                  : "Roles across aged care, disability and community settings. If nothing here suits, register with us and we will contact you when something does."}
               </p>
             </div>
           </Container>
@@ -54,6 +59,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/careers/job
             {/* A plain GET form. Filtering happens on the server, so this
                 works with JavaScript disabled and every filtered view has
                 its own shareable URL. */}
+            {!boardIsEmpty && (
             <form method="get" className="rounded-card border border-sand-200 bg-white p-6">
               <h2 className="text-xl">Filter roles</h2>
               <div className="mt-5 grid gap-5 md:grid-cols-3">
@@ -95,14 +101,32 @@ export default async function JobsPage({ searchParams }: PageProps<"/careers/job
                 )}
               </div>
             </form>
+            )}
 
             {/* aria-live so a screen reader hears the count change after
                 the page reloads with new results. */}
-            <p aria-live="polite" className="mt-8 font-semibold text-ink-900">
-              {results.length} {results.length === 1 ? "role" : "roles"} found
-            </p>
+            {!boardIsEmpty && (
+              <p aria-live="polite" className="mt-8 font-semibold text-ink-900">
+                {results.length} {results.length === 1 ? "role" : "roles"} found
+              </p>
+            )}
 
-            {results.length === 0 ? (
+            {boardIsEmpty ? (
+              <div className="rounded-card border border-sand-200 bg-white p-8">
+                <h2 className="text-xl">No vacancies open at the moment</h2>
+                <p className="mt-3 text-ink-600">
+                  Rather than leave old roles up, we take them down when they are filled. If
+                  you are a nurse or support worker in Victoria, register with us — we will
+                  contact you when something suits, and we look at registrations first.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <ButtonLink href="/careers/register">Register with us</ButtonLink>
+                  <ButtonLink href="/careers/why-hidayah" variant="ghost">
+                    What working here is like
+                  </ButtonLink>
+                </div>
+              </div>
+            ) : results.length === 0 ? (
               <div className="mt-6 rounded-card border border-sand-200 bg-white p-8">
                 <h2 className="text-xl">No roles match those filters</h2>
                 <p className="mt-3 text-ink-600">

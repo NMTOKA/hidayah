@@ -57,8 +57,8 @@ export const careerPages: PageDoc[] = [
       },
       {
         _type: "ctaBand",
-        heading: "Nothing quite right today?",
-        body: "Register anyway. Plenty of our roles are filled before they are advertised.",
+        heading: "Nothing advertised right now?",
+        body: "Register anyway. We look at registrations first when a role opens, and we would rather know you before we need you.",
         primaryHref: "/careers/register",
         primaryLabel: "Register with us",
       },

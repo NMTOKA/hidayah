@@ -39,6 +39,16 @@ export function getFrom(): string | null {
 /**
  * Where each enquiry type is routed. Falls back to ENQUIRY_TO_EMAIL so
  * a single inbox works until the team splits them out.
+ *
+ * ⚠️ As of 9 Sep 2026 production has neither RESEND_API_KEY nor
+ * ENQUIRY_TO_EMAIL set, so every submission saves to Postgres and nobody is
+ * emailed. The forms tell people that (see `outcome()` in
+ * app/actions/submit.ts) rather than promising a reply, but the gap is real
+ * and complaints carry regulatory timeframes. Find anything unnotified with:
+ *
+ *   SELECT * FROM enquiries WHERE notified_at IS NULL ORDER BY created_at;
+ *   SELECT * FROM job_applications WHERE notified_at IS NULL ORDER BY created_at;
+ *   SELECT * FROM referrals WHERE notified_at IS NULL ORDER BY created_at;
  */
 export function inboxFor(kind: string): string | null {
   const fallback = process.env.ENQUIRY_TO_EMAIL ?? null;

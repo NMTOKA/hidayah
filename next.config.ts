@@ -78,6 +78,15 @@ const nextConfig: NextConfig = {
       { source: "/about/team", destination: "/about", permanent: false },
       // Consumer referral route makes no sense here.
       { source: "/refer", destination: "/contact", permanent: true },
+      // The six example vacancies were unpublished — they were never real
+      // openings, and the board was publicly reachable. Temporary, because
+      // a role at one of these slugs may genuinely open later.
+      { source: "/careers/jobs/registered-nurse-aged-care-melbourne-north", destination: "/careers/jobs", permanent: false },
+      { source: "/careers/jobs/aged-care-support-worker-melbourne-north", destination: "/careers/jobs", permanent: false },
+      { source: "/careers/jobs/disability-support-worker-sil-geelong", destination: "/careers/jobs", permanent: false },
+      { source: "/careers/jobs/enrolled-nurse-ballarat", destination: "/careers/jobs", permanent: false },
+      { source: "/careers/jobs/occupational-therapist-bendigo", destination: "/careers/jobs", permanent: false },
+      { source: "/careers/jobs/rostering-coordinator-craigieburn", destination: "/careers/jobs", permanent: false },
       // Insights rewritten for the provider audience; slugs changed with them.
       { source: "/insights/support-at-home-what-changed", destination: "/insights/support-at-home-delivery-capacity", permanent: true },
       { source: "/insights/my-aged-care-assessment-what-to-expect", destination: "/insights/overseeing-an-associated-provider", permanent: true },

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { FormPageShell } from "@/components/site/FormPageShell";
 import { RegisterForm } from "@/components/forms/RegisterForm";
@@ -38,9 +39,9 @@ export default async function RegisterPage({
               <li>Say no to a shift without consequences</li>
             </ul>
             <p className="mt-4 mb-0">
-              <a href="/careers/why-hidayah" className="font-semibold">
+              <Link href="/careers/why-hidayah" className="font-semibold">
                 More about working here
-              </a>
+              </Link>
             </p>
           </div>
           <div className="rounded-card bg-gold-100 p-6">

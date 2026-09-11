@@ -122,8 +122,14 @@ export function RegisterForm({
           label={
             <>
               I agree to Hidayah storing and using this information to consider me for work.{" "}
-              <a href="/legal/privacy" className="font-semibold">
+              <a
+                href="/legal/privacy"
+                className="font-semibold"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Read our privacy policy
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               .
             </>
