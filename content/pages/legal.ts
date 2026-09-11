@@ -31,13 +31,13 @@ export const legalPages: PageDoc[] = [
         _type: "richText",
         id: "how",
         heading: "How to raise something with us",
-        /* Phone-first, deliberately: the email address is on a domain that
-           does not yet resolve, and email notification is not configured in
-           production, so "email us" would be an instruction to use a channel
-           nobody is watching. Restore email as an equal option once the
-           domain is live and RESEND_API_KEY / INBOX_COMPLAINTS are set. */
+        /* Phone and direct email come before the contact form, deliberately.
+           The address is a real Microsoft 365 mailbox (live 11 Sep 2026), but
+           the *form* still notifies nobody until RESEND_API_KEY and
+           INBOX_COMPLAINTS are set in production. Once they are, the form can
+           be listed as an equal option. */
         paragraphs: [
-          "The fastest way is to call us on 0435 632 118 and say that you are making a complaint. You can also tell any of our staff, or use the contact form and choose \u201ca complaint or concern\u201d.",
+          "The fastest way is to call us on 0435 632 118 and say that you are making a complaint. You can also email nazirm@thehca.com.au, tell any of our staff, or use the contact form and choose \u201ca complaint or concern\u201d.",
           "You can do it yourself, or ask a family member, friend or advocate to do it for you.",
           "You can complain anonymously. It limits what we can tell you afterwards, but we will still investigate.",
           "If you need an interpreter, tell us and we will arrange one at no cost to you. You can also call the Translating and Interpreting Service on 131 450 and ask them to phone us.",
@@ -94,7 +94,7 @@ export const legalPages: PageDoc[] = [
       {
         _type: "ctaBand",
         heading: "Want to raise something now?",
-        body: "Call us on 0435 632 118, or use the contact form. Tell us it is a complaint and it will be handled as one.",
+        body: "Call us on 0435 632 118, email nazirm@thehca.com.au, or use the contact form. Tell us it is a complaint and it will be handled as one.",
       },
     ],
   },
@@ -219,7 +219,10 @@ export const legalPages: PageDoc[] = [
           "Every function usable with a keyboard alone, with a visible focus indicator",
           "Meaning never carried by colour alone",
           "Headings, lists and landmarks structured for screen readers",
-          "Tap targets at least 48 pixels",
+          /* Measured 11 Sep 2026: buttons, form fields and menu controls are all
+             48px or more; the footer's text links are 19-27px and meet WCAG 2.2
+             target size (2.5.8) through its spacing exception. Say only that. */
+          "Buttons, form fields and menus at least 48 pixels tall, and every link meets the WCAG 2.2 minimum target size",
           "Motion reduced automatically if your device requests it",
           "Text reflows without horizontal scrolling at 200% zoom",
         ],

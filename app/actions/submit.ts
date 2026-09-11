@@ -29,7 +29,7 @@ import { site } from "@/lib/site";
  */
 function outcome(notified: boolean, delivered: string, isComplaint = false): string {
   if (notified) return delivered;
-  const call = `Please call us on ${site.phone} so someone can pick it up`;
+  const call = `Please call us on ${site.phone} or email ${site.email} so someone can pick it up`;
   return isComplaint
     ? `Thank you — your complaint is recorded and it will not be lost. ${call}, ` +
       `or go straight to the Aged Care Quality and Safety Commission on 1800 951 822. ` +

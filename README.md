@@ -243,9 +243,11 @@ immediately but **only delivers to the email address on your own Resend account*
 while it is in use, `ENQUIRY_TO_EMAIL` must be that same address or nothing arrives.
 
 `RESEND_FROM` has no default. If it is unset, sending is refused and logged, rather than
-silently failing against an unverified domain. Once `hidayahcareaustralia.com.au` is
-registered, add it under Resend → Domains, complete the DNS records, then switch
-`RESEND_FROM` to `noreply@hidayahcareaustralia.com.au` and re-run the test.
+silently failing against an unverified domain. `thehca.com.au` is registered and its DNS
+is at GoDaddy: add it under Resend → Domains, add the records Resend gives you in GoDaddy's
+DNS panel (they sit on `resend._domainkey` and a `send.` subdomain, and do not touch the
+Microsoft 365 mail records), then switch `RESEND_FROM` to `noreply@thehca.com.au` and
+re-run the test.
 
 `npm run email:test` also reports routing gaps — a working API key with no
 `ENQUIRY_TO_EMAIL` still means real submissions reach nobody.

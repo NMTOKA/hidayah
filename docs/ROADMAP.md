@@ -70,13 +70,18 @@ Small, cheap, and blocks a surprising amount. The phone number alone surfaces in
 on the site, all from `lib/site.ts`.
 
 - [x] 🔴 **Phone number** — 0435 632 118 (mobile, to start with)
-- [~] 🔴 **Email address** — `admin@hidayahcareaustralia.com.au` is set in `lib/site.ts`,
-      but **not yet deliverable**: the domain returns NXDOMAIN. It is deliberately not
-      displayed anywhere on the site until it works. Register the domain, then a mailbox
-- [ ] 🔴 **Domain** — `hidayahcareaustralia.com.au` is **not registered** (NXDOMAIN
-      as of 8 Sep 2026). The ABN now exists, which is what `.com.au` requires. This one
-      item blocks the email, Resend domain verification, and the live site
-- [~] Update `lib/site.ts`: `phone` ✅, `phoneHref` ✅, `email` ✅ (pending domain), `url`
+- [x] 🔴 **Email address** — `nazirm@thehca.com.au` (11 Sep 2026). Mail is on Microsoft 365:
+      MX verified, and SPF authorises it (GoDaddy's `secureserver.net` include chains to
+      `spf.protection.outlook.com`). Now shown in the footer, on `/contact` and on the
+      complaints page. A role address such as `enquiries@` aliased to it would outlast any
+      one person's mailbox
+- [x] 🔴 **Domain** — `thehca.com.au`, registered with GoDaddy (5 Sep 2026). `site.url` now
+      points at it, so canonicals, Open Graph URLs and the sitemap do too
+- [ ] The domain currently serves a **separate GoDaddy site ("The HCA")**, not this one.
+      Decide what happens to it — attaching the domain to Vercel replaces it
+- [ ] **Resend domain verification** — now unblocked. Add `thehca.com.au` in Resend, add its
+      records in GoDaddy DNS, then set `RESEND_FROM=noreply@thehca.com.au` in Vercel
+- [x] Update `lib/site.ts`: `phone`, `phoneHref`, `email`, `url`
 
 > ⚠️ **Do not attach the domain until [Phase 6](#phase-6--launch-gate) is clear.** Attaching
 > it, and setting `SITE_LIVE=true`, is what makes the site findable. Note the site is
@@ -156,8 +161,8 @@ checks, and a registered provider doing due diligence will notice.
   - Interim, **not** a design decision: the form success message now follows what
     actually happened (`outcome()` in `app/actions/submit.ts`) — it gives the phone number
     instead of promising a reply when no email went out. This corrects itself once Resend
-    is set. The complaints page is phone-first for the same reason; restore email as an
-    equal channel once the domain resolves
+    is set. The complaints page lists phone and direct email before the form for the same
+    reason; the form becomes an equal option once Resend is set
 - [ ] Route complaints to an accountable person via `INBOX_COMPLAINTS`, not a shared inbox
 - [ ] **Sanity** — `npx sanity login && npx sanity init`, then `npm run sanity:seed`.
       Optional; the site runs on file content until then
@@ -214,7 +219,8 @@ checks, and a registered provider doing due diligence will notice.
       corrected (`areaServed` Australia → Victoria, unverified `knowsLanguage` removed, ABN
       added); `npm run lint` fixed from 4 errors to 0; abandoned "Hidayah Health Care" name
       removed from `.env.example` and the README; header "Call" link raised from 23px to
-      the 48px tap target the accessibility page promises (the only control that fell short)
+      48px; the accessibility page's tap-target line narrowed to what was measured — controls
+      are 48px+, footer text links are 19–27px and meet WCAG 2.2 target size by spacing
 - [x] Consent links on the enquiry and registration forms open the privacy policy in a new
       tab. They used to navigate away and **discard everything typed**; swapping to `<Link>`
       did not fix that (the App Router unmounts the form — checked in the browser)
