@@ -3,6 +3,10 @@ import type { PageDoc } from "@/lib/content/types";
 /**
  * Partners cluster — the registered providers we deliver on behalf of.
  *
+ * Published: home care providers only. Domestic assistance is a Support at
+ * Home and CHSP service, so that is who we partner with today. The overview,
+ * residential and disability pages are parked in `draftSectorPages` below.
+ *
  * These are not markets we sell into. Each is a type of
  * registered provider that may subcontract delivery to us as an
  * associated provider under the Aged Care Act 2024.
@@ -20,6 +24,91 @@ import type { PageDoc } from "@/lib/content/types";
  *  - Aged Care Act 2024 and the seven strengthened Quality Standards from 1 Nov 2025
  */
 export const sectorPages: PageDoc[] = [
+  {
+    slug: "sectors/home-care-providers",
+    title: "For home care providers",
+    description:
+      "Domestic assistance for Support at Home and CHSP providers in Melbourne's north. We understand quarterly budgets, price caps and client contributions.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "Support at Home and CHSP providers",
+        heading: "We know what your funding actually allows.",
+        body:
+          "Since November 2025 you have been running quarterly budgets instead of annual ones, under price caps since July, with personal care fully government funded from 1 October 2026. A delivery partner who does not understand that will quote you rates your funding cannot carry.",
+        primary: { href: "/contact", label: "Discuss a partnership" },
+      },
+      {
+        _type: "richText",
+        id: "context",
+        heading: "What changed, and why it affects delivery",
+        paragraphs: [
+          "Support at Home replaced Home Care Packages and the Short-Term Restorative Care Programme on 1 November 2025. Eight classification levels replaced four, so funding tracks assessed need much more closely — and your delivery mix has to follow it more closely too.",
+          "Budgets are released quarterly rather than annually. That shortens the planning horizon: you cannot smooth a delivery shortfall across a year the way you once could, and an unmet quarter is harder to recover from.",
+          "Clinical care is fully government funded, and from 1 October 2026 personal care is too, with no co-contribution. Price caps have applied to every service since 1 July 2026. Together, the question has moved from what you can charge to what you can deliver reliably at a capped rate.",
+          /* Verify against health.gov.au before launch: domestic assistance
+             sits in the everyday living category, which carries the highest
+             client contribution rates under Support at Home. */
+          "Domestic assistance sits in the everyday living category, where clients contribute the most towards the cost. Clients paying more of their own money notice a missed, late or rushed visit — and they tell you, not us.",
+          "We price against that reality rather than a rate card written for a different funding model.",
+        ],
+      },
+      {
+        _type: "featureSplit",
+        id: "supply",
+        eyebrow: "What we deliver",
+        heading: "Domestic assistance, delivered to your clients in their homes.",
+        body:
+          "Under your service agreement with them, and our subcontract with you. Working alone in someone's home is not the same as facility work, and our workers are prepared for it.",
+        tone: "jade-tint",
+        cta: { href: "/services/domestic-assistance", label: "About the service" },
+        points: [
+          "General house cleaning — kitchens, bathrooms, floors and vacuuming",
+          "Laundry, ironing and changing bed linen",
+          "Tidying to keep walkways clear and reduce trip hazards",
+          "Unaccompanied shopping, where it is part of the client's plan",
+          "Changes in a client's wellbeing or home safety reported to you",
+        ],
+      },
+      {
+        _type: "featureSplit",
+        id: "chsp",
+        eyebrow: "CHSP",
+        heading: "Entry-level services, delivered reliably.",
+        body:
+          "CHSP clients typically receive one or two services a week. Low volume per client makes consistency harder to schedule, not easier — and a missed visit is far more visible.",
+        points: [
+          "Cover for regular weekly visits, not just crisis gaps",
+          "The same worker back to the same client wherever possible",
+          "Workers who understand the difference between CHSP and a package",
+          "Honest answers about which suburbs we can cover consistently",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Clients waiting on domestic assistance?",
+        body:
+          "Tell us the suburbs and the number of visits you cannot currently schedule. We will tell you honestly what we can deliver.",
+        primaryLabel: "Discuss a partnership",
+      },
+    ],
+  },
+];
+
+/**
+ * Parked partner pages — NOT PUBLISHED (Sep 2026).
+ *
+ * The residential aged care and disability pages describe personal care,
+ * nursing and SIL delivery that Hidayah does not offer while it launches
+ * with domestic assistance only. The /sectors overview is parked with them,
+ * since a list of one partner type is just a detour.
+ *
+ * To restore: move a page into `sectorPages`, re-add it under "Who we
+ * partner with" in `lib/site.ts` (and the nav item's children), and drop its
+ * redirect from `next.config.ts`. Disability pages also need a decision on
+ * NDIS registration, which is a separate regime from aged care.
+ */
+export const draftSectorPages: PageDoc[] = [
   {
     slug: "sectors",
     title: "Who we partner with",
@@ -142,72 +231,6 @@ export const sectorPages: PageDoc[] = [
         heading: "Carrying delivery gaps you cannot fill?",
         body:
           "Tell us the service type and the site. We will tell you honestly whether we can deliver it consistently.",
-        primaryLabel: "Discuss a partnership",
-      },
-    ],
-  },
-
-  {
-    slug: "sectors/home-care-providers",
-    title: "For home care providers",
-    description:
-      "Delivery capacity for Support at Home and CHSP providers in Victoria. We understand quarterly budgets, price caps and what they do to your margin.",
-    blocks: [
-      {
-        _type: "hero",
-        eyebrow: "Support at Home and CHSP providers",
-        heading: "We know what your funding actually allows.",
-        body:
-          "Since November 2025 you have been running quarterly budgets instead of annual ones, under price caps since July, with personal care fully government funded from 1 October 2026. A delivery partner who does not understand that will quote you rates your funding cannot carry.",
-        primary: { href: "/contact", label: "Discuss a partnership" },
-      },
-      {
-        _type: "richText",
-        id: "context",
-        heading: "What changed, and why it affects delivery",
-        paragraphs: [
-          "Support at Home replaced Home Care Packages and the Short-Term Restorative Care Programme on 1 November 2025. Eight classification levels replaced four, so funding tracks assessed need much more closely — and your delivery mix has to follow it more closely too.",
-          "Budgets are released quarterly rather than annually. That shortens the planning horizon: you cannot smooth a delivery shortfall across a year the way you once could, and an unmet quarter is harder to recover from.",
-          "Clinical care is fully government funded, and from 1 October 2026 personal care is too, with no co-contribution. Price caps have applied to every service since 1 July 2026. Together, the question has moved from what you can charge to what you can deliver reliably at a capped rate.",
-          "We price against that reality rather than a rate card written for a different funding model.",
-        ],
-      },
-      {
-        _type: "featureSplit",
-        id: "supply",
-        eyebrow: "What we deliver",
-        heading: "Services delivered to your clients, in their homes.",
-        body:
-          "Under your service agreement with them, and our subcontract with you. Community delivery is not the same as facility work, and our workers are prepared for it.",
-        tone: "jade-tint",
-        points: [
-          "Personal care and daily living support",
-          "Domestic assistance and meal preparation",
-          "Transport to appointments and community access",
-          "Nursing for clinical care in the home",
-          "Social support and companionship",
-          "Respite so a family carer can have a break",
-        ],
-      },
-      {
-        _type: "featureSplit",
-        id: "chsp",
-        eyebrow: "CHSP",
-        heading: "Entry-level services, delivered reliably.",
-        body:
-          "CHSP clients typically receive one or two services a week. Low volume per client makes consistency harder to schedule, not easier — and a missed visit is far more visible.",
-        points: [
-          "Cover for regular weekly visits, not just crisis gaps",
-          "The same worker back to the same client wherever possible",
-          "Workers who understand the difference between CHSP and a package",
-          "Honest answers about which regions we can cover consistently",
-        ],
-      },
-      {
-        _type: "ctaBand",
-        heading: "Need delivery capacity for your clients?",
-        body:
-          "Tell us your service regions and the gaps you are carrying. We will tell you honestly what we can deliver.",
         primaryLabel: "Discuss a partnership",
       },
     ],

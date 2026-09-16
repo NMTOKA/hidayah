@@ -16,14 +16,14 @@ export const homePage: PageDoc = {
   slug: "",
   title: "Hidayah Care Australia — Guided by care",
   description:
-    "We deliver personal care and nursing on behalf of registered aged care providers across Victoria, as an associated provider under the Aged Care Act 2024.",
+    "We deliver domestic assistance to older people on behalf of registered aged care providers in Melbourne's north, as an associated provider under the Aged Care Act 2024.",
   blocks: [
     {
       _type: "hero",
-      eyebrow: "Associated provider · Victoria",
-      heading: "Capacity you can account for.",
+      eyebrow: "Domestic assistance · Associated provider",
+      heading: "Domestic assistance you can account for.",
       body:
-        "We deliver funded aged care services on your behalf, under a written subcontract, using our own workers under our own supervision. You keep the registration, the funding and the client relationship. We make sure the delivery never becomes a compliance problem for you.",
+        "We deliver domestic assistance to your clients on your behalf, under a written subcontract, using our own workers under our own supervision. You keep the registration, the funding and the client relationship. We make sure the delivery never becomes a compliance problem for you.",
       primary: { href: "/contact", label: "Discuss a partnership" },
       secondary: {
         href: "/services/how-we-work-together",
@@ -40,7 +40,7 @@ export const homePage: PageDoc = {
       stats: [
         {
           value: "Verified at source",
-          label: "AHPRA and screening checks completed before any delivery",
+          label: "Worker screening completed before anyone enters a client's home",
         },
         {
           value: "Same day",
@@ -61,21 +61,21 @@ export const homePage: PageDoc = {
       id: "what",
       heading: "What we deliver",
       intro:
-        "Services on the Aged Care Service List, delivered to your clients in their homes and in residential settings.",
+        "One service, done properly: domestic assistance for older people living in their own homes.",
       cards: [
         {
-          audience: "Direct care",
-          title: "Personal care & daily living",
-          href: "/services/personal-care",
+          audience: "Our service",
+          title: "Domestic assistance",
+          href: "/services/domestic-assistance",
           description:
-            "Showering, dressing, continence support, mobility, meals, domestic assistance and social support.",
+            "Cleaning, laundry, changing linen and keeping the home safe — by a consistent worker who notices when something changes.",
         },
         {
-          audience: "Clinical",
-          title: "Nursing services",
-          href: "/services/nursing",
+          audience: "Who we work with",
+          title: "Home care providers",
+          href: "/sectors/home-care-providers",
           description:
-            "Wound care, medication management, assessment and escalation, delivered by our Registered and Enrolled Nurses.",
+            "Support at Home and CHSP providers with clients waiting on domestic assistance.",
         },
         {
           audience: "Where we differ",
@@ -109,18 +109,18 @@ export const homePage: PageDoc = {
       eyebrow: "Where we are genuinely different",
       heading: "Your CALD clients, properly supported.",
       body:
-        "Standard 1 makes diversity your obligation, and it is hardest to evidence for clients whose language or faith your own workforce cannot match. This is the part of our workforce we built deliberately.",
+        "Standard 1 makes diversity your obligation, and it is hardest to evidence for clients whose language or faith your own workforce cannot match. Letting someone into your home every week is personal. This is the part of our service we built deliberately.",
       tone: "gold-tint",
       /* ⚠️ The languages named in the first point are UNVERIFIED against the
          current workforce. Same list appears on
          /services/culturally-responsive-care. Confirm or cut before launch. */
       points: [
         "Workers who speak your clients' languages — Arabic, Turkish, Urdu, Somali, Bengali and more",
-        "Gender-matched personal care arranged at allocation, not on request",
-        "Halal food handling understood, including why separate utensils matter",
-        "Workers who can support prayer and observance without being told how",
-        "Care adjusted for Ramadan — meal, medication and energy patterns change",
-        "Culturally aware support at end of life, where families are most exposed",
+        "A worker of the gender the household prefers, arranged at allocation",
+        "Halal kitchens respected, including separate utensils and cleaning cloths",
+        "Shoes off at the door, and household customs followed without being asked",
+        "Prayer spaces and religious objects handled with care, or left alone",
+        "Visits scheduled around prayer times and Ramadan",
       ],
       cta: {
         href: "/services/culturally-responsive-care",
@@ -135,7 +135,7 @@ export const homePage: PageDoc = {
       steps: [
         {
           title: "Scope conversation",
-          body: "Which services, which regions, what volume, and any client needs that should shape who delivers them.",
+          body: "Which suburbs, how many visits, and any client needs that should shape who delivers them.",
         },
         {
           title: "An honest capacity answer",
@@ -153,9 +153,9 @@ export const homePage: PageDoc = {
     },
     {
       _type: "ctaBand",
-      heading: "Considering subcontracting some delivery?",
+      heading: "Clients waiting on domestic assistance?",
       body:
-        "Tell us the service type, the region and the volume. We will tell you honestly what we can deliver — including when the answer is no.",
+        "Tell us the suburbs and the number of visits. We will tell you honestly what we can deliver — including when the answer is no.",
       primaryLabel: "Discuss a partnership",
     },
   ],

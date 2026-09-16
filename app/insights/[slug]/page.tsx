@@ -95,7 +95,7 @@ export default async function PostPage({ params }: PageProps<"/insights/[slug]">
               <a href="https://www.myagedcare.gov.au" className="font-semibold">
                 myagedcare.gov.au
               </a>{" "}
-              or call us to talk about your own circumstances.
+              or email us to talk about your own circumstances.
             </p>
           </Container>
         </Section>

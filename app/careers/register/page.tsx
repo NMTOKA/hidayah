@@ -7,7 +7,7 @@ import { getJob } from "@/lib/content/jobs";
 export const metadata: Metadata = {
   title: "Register with us",
   description:
-    "Register your interest in nursing, aged care, disability support and allied health work with Hidayah. You do not need your CV to start.",
+    "Register your interest in domestic assistance work with Hidayah, or in nursing and care roles as we grow. You do not need your CV to start.",
   alternates: { canonical: "/careers/register" },
 };
 

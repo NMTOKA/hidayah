@@ -74,8 +74,14 @@ const nextConfig: NextConfig = {
       { source: "/staffing/credentialing", destination: "/services/compliance", permanent: true },
       { source: "/staffing/culturally-matched-staff", destination: "/services/culturally-responsive-care", permanent: true },
       { source: "/for-providers/clinical-governance", destination: "/services/compliance", permanent: true },
-      // Team page unpublished until there are real people to name.
-      { source: "/about/team", destination: "/about", permanent: false },
+      // Launched with domestic assistance only (Sep 2026). Temporary, because
+      // personal care, nursing and these partner types are planned once the
+      // business expands — see draftServicePages and draftSectorPages.
+      { source: "/services/personal-care", destination: "/services/domestic-assistance", permanent: false },
+      { source: "/services/nursing", destination: "/services", permanent: false },
+      { source: "/sectors", destination: "/sectors/home-care-providers", permanent: false },
+      { source: "/sectors/residential-aged-care", destination: "/services", permanent: false },
+      { source: "/sectors/disability-providers", destination: "/services", permanent: false },
       // Consumer referral route makes no sense here.
       { source: "/refer", destination: "/contact", permanent: true },
       // The six example vacancies were unpublished — they were never real

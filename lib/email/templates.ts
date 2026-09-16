@@ -196,7 +196,7 @@ ${
       )
     : ""
 }
-${paragraph(`If it is urgent, please call us on ${site.phone}.`)}
+${paragraph(`If it is urgent, please email us at ${site.email}.`)}
 <p style="margin:20px 0 0;padding:14px;background:#FBF1DC;border-radius:8px;font-size:14px">
 If someone is at immediate risk, call <strong>000</strong>.</p>`;
   return {
@@ -212,7 +212,7 @@ export function applicationConfirmation(firstName: string) {
 ${paragraph(`Hello ${firstName},`)}
 ${paragraph("Thanks for registering with us. Someone from our team will be in touch.")}
 ${paragraph("You do not need to send anything yet — we will ask for your CV and compliance documents when we contact you.")}
-${paragraph(`If you have questions in the meantime, call us on ${site.phone}.`)}`;
+${paragraph(`If you have questions in the meantime, email us at ${site.email}.`)}`;
   return { subject: "Your registration with Hidayah", html: shell("Registration received", body) };
 }
 

@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact us",
   description:
-    "Talk to Hidayah Care Australia about subcontracting aged care or disability service delivery, or about working with us. Free, no-obligation conversation.",
+    "Talk to Hidayah Care Australia about subcontracting domestic assistance for your aged care clients, or about working with us. Free, no-obligation conversation.",
   alternates: { canonical: "/contact" },
 };
 
@@ -20,21 +20,14 @@ export default function ContactPage() {
       aside={
         <div className="space-y-6">
           <div className="rounded-card border border-sand-200 bg-white p-6">
-            <h2 className="text-xl">Call or email us</h2>
+            <h2 className="text-xl">Email us</h2>
             <p className="mt-3 mb-0">
-              <a href={site.phoneHref} className="text-lg font-semibold">
-                {site.phone}
-              </a>
-            </p>
-            <p className="mt-2 mb-0">
-              <a href={`mailto:${site.email}`} className="font-semibold break-all">
+              <a href={site.emailHref} className="text-lg font-semibold break-all">
                 {site.email}
               </a>
             </p>
             <p className="mt-3 mb-0 text-ink-600">
-              If you need an interpreter, tell us and we will arrange one at no cost. You
-              can also call the Translating and Interpreting Service on 131 450 and ask
-              them to phone us.
+              If you need an interpreter, tell us and we will arrange one at no cost.
             </p>
           </div>
           <div className="rounded-card border border-sand-200 bg-white p-6">

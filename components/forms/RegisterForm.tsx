@@ -8,6 +8,7 @@ import { TextField, TextArea, SelectField, CheckboxField, Honeypot } from "./Fie
 const initial: FormState = { ok: false };
 
 const PROFESSIONS = [
+  "Domestic assistance / cleaning",
   "Registered Nurse",
   "Enrolled Nurse",
   "Assistant in Nursing",

@@ -69,8 +69,13 @@ to this ABN, so pairing it with the ABN in the footer would have been misleading
 renamed to match the ABR record. Do not reintroduce "Health" without first registering
 that business name with ASIC.
 
-Service area is **Victoria** — metropolitan Melbourne plus Geelong, Ballarat and Bendigo.
-Earlier drafts claimed national coverage; that has been removed.
+Service is **domestic assistance only**, and the service area is **Melbourne's north**
+(based in Roxburgh Park). Earlier drafts claimed national, then Victoria-wide, coverage and
+advertised personal care and nursing; those pages are parked in `draftServicePages` and
+`draftSectorPages` until the business expands. The director is Thien Basiroh.
+
+There is **no phone number** on the site. `enquire@thehca.com.au` is the only published
+contact channel.
 
 ## Running locally
 
@@ -287,7 +292,7 @@ referred, not a full identity, until that person has consented and become a clie
 
 Search for `TODO`:
 
-- `lib/site.ts` — phone number, email, **ABN** (required in the footer)
+- `lib/site.ts` — email, **ABN** (required in the footer)
 - `content/pages/home.ts` — the stat band renders `—`. Real figures only.
 - `content/pages/about.ts` — founding story, named team, real locations
 - `content/pages/legal.ts` — privacy policy and terms need a lawyer, not a template

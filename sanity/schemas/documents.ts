@@ -168,8 +168,9 @@ export const siteSettings = defineType({
   type: "document",
   // A singleton — the Studio structure below exposes exactly one of these.
   fields: [
-    defineField({ name: "phone", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "email", type: "string" }),
+    // No phone number is published (Sep 2026) — email is the contact channel.
+    defineField({ name: "phone", type: "string" }),
+    defineField({ name: "email", type: "string", validation: (r) => r.required() }),
     defineField({
       name: "abn",
       title: "ABN",

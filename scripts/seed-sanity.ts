@@ -99,7 +99,6 @@ async function main() {
     {
       _id: "siteSettings",
       _type: "siteSettings",
-      phone: site.phone,
       email: site.email,
       abn: site.abn,
       tagline: site.tagline,

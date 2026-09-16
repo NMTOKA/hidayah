@@ -5,7 +5,7 @@ export const careerPages: PageDoc[] = [
     slug: "careers",
     title: "Careers",
     description:
-      "Nursing, aged care and disability support shifts across Victoria. Paid weekly, rostered fairly, and matched to where you actually want to work.",
+      "Domestic assistance work with older people in Melbourne's north. Paid weekly, rostered fairly, and matched to where you actually want to work.",
     blocks: [
       {
         _type: "hero",
@@ -44,15 +44,13 @@ export const careerPages: PageDoc[] = [
         id: "who",
         eyebrow: "Who we hire",
         heading: "Roles we recruit for.",
-        body: "Shifts and roster lines across Victorian aged care, disability and community settings.",
+        body: "We deliver domestic assistance to older people in their own homes in Melbourne's north, so that is who we hire for now. If you are a nurse or care worker, register anyway — we plan to add more services.",
         tone: "jade-tint",
         points: [
-          "Registered Nurses and Enrolled Nurses",
-          "Assistants in Nursing and personal care workers",
-          "Disability support workers",
-          "Home care and community support workers",
-          "Allied health professionals and assistants",
-          "Corporate, rostering and clinical management roles",
+          "Domestic assistance workers — cleaning, laundry and household tasks",
+          "People who speak a community language as well as English",
+          "Workers who live in or near Melbourne's northern suburbs",
+          "People who take pride in doing a job properly in someone's home",
         ],
       },
       {
@@ -107,7 +105,7 @@ export const careerPages: PageDoc[] = [
           "Prayer time and prayer space respected during shifts",
           "Rostering that accommodates Ramadan and religious observances",
           "Community languages treated as a professional skill",
-          "Gender preferences for personal care work respected in allocation",
+          "Gender preferences respected when visits are allocated",
           "Cultural safety training for every worker, not only new starters",
         ],
       },

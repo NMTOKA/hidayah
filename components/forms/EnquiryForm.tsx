@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { submitEnquiry, type FormState } from "@/app/actions/submit";
-import { ENQUIRY_KINDS } from "@/lib/validation/forms";
+import { OFFERED_ENQUIRY_KINDS } from "@/lib/validation/forms";
 import { TextField, TextArea, SelectField, CheckboxField, Honeypot } from "./Field";
 
 const initial: FormState = { ok: false };
@@ -43,7 +43,7 @@ export function EnquiryForm({ defaultKind = "general" }: { defaultKind?: string 
         name="kind"
         label="What is this about?"
         defaultValue={defaultKind}
-        options={ENQUIRY_KINDS.map((k) => ({ value: k.value, label: k.label }))}
+        options={OFFERED_ENQUIRY_KINDS.map((k) => ({ value: k.value, label: k.label }))}
         error={e.kind}
         required
       />
