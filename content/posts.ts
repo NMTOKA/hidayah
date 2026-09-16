@@ -21,7 +21,8 @@ export type Post = {
  *  - Support at Home replaced Home Care Packages and STRC on 1 Nov 2025
  *  - Eight classification levels; budgets released quarterly
  *  - Clinical care fully government funded
- *  - Price caps on every service from 1 July 2026
+ *  - Price caps were due 1 July 2026 but were deferred in May 2026 with no
+ *    new date (Aged Care Insite, May 2026). Re-check before relying on it.
  *  - Personal care fully funded, no co-contribution, from 1 Oct 2026
  *  - Aged Care Act 2024 and the seven strengthened Quality Standards from
  *    1 Nov 2025
@@ -32,7 +33,7 @@ export const posts: Post[] = [
     slug: "support-at-home-delivery-capacity",
     title: "Support at Home has made delivery capacity the constraint",
     description:
-      "Eight levels, quarterly budgets and capped prices changed what providers can charge. What they can reliably deliver at that price is now the harder problem.",
+      "Eight levels, quarterly budgets and scrutiny of prices changed what providers can charge. What they can reliably deliver at that price is now the harder problem.",
     publishedAt: "2026-09-02",
     readingMinutes: 6,
     category: "Aged care",
@@ -40,10 +41,10 @@ export const posts: Post[] = [
       "For most of the last decade, the difficult question in home care was commercial: what can we charge, and how do we structure fees so the package covers the service. Since November 2025 that question has largely been answered for you, and a harder one has taken its place.",
       "Support at Home replaced Home Care Packages and the Short-Term Restorative Care Programme on 1 November 2025, alongside the Aged Care Act 2024. Four package levels became eight classification levels, so funding now tracks assessed need much more closely — which means your delivery mix has to track it more closely too. A client whose classification reflects a specific pattern of need is a client whose service schedule has to actually match that pattern.",
       "Budgets are released quarterly rather than annually. This was deliberate, and it removed a shock absorber you may not have noticed you were relying on. Under the old system a delivery shortfall in one month could be quietly recovered later in the year. A quarter is not long enough to do that, so an unmet quarter tends to stay unmet.",
-      "Clinical care is fully government funded. From 1 October 2026 personal care is too, with no co-contribution at all. And since 1 July 2026 price caps have applied to every Support at Home service, limiting what may be charged for a given service.",
-      "Put those together and the commercial lever has moved. You are no longer competing on what you charge; you are competing on whether you can deliver reliably at a capped rate, in the regions where your clients actually live, at the times they actually need someone.",
+      "Clinical care is fully government funded. From 1 October 2026 personal care is too, with no co-contribution at all. Price caps on Support at Home services were due to start on 1 July 2026, but in May 2026 the government deferred them, with no new date. Providers set their own prices for now, and the pricing authority publishes advice on efficient prices — but caps may still be introduced, and prices are being watched closely.",
+      "Put those together and the commercial lever has moved. You are no longer competing mainly on what you charge; you are competing on whether you can deliver reliably at a price you can defend, in the regions where your clients actually live, at the times they actually need someone.",
       "That is a workforce question, and it is why more providers are looking at subcontracted delivery than were two years ago. A region with three clients does not justify a permanent roster. A service type you deliver twice a week does not justify building a team around it. Overnight cover in a regional town is where good rosters go to fail.",
-      "The trap is engaging a delivery partner whose rate card was written for the old funding model. If a subcontractor quotes you a rate that assumes you can pass costs through to the client, they have not read the reforms, and the quote will not survive the price cap.",
+      "The trap is engaging a delivery partner whose rate card was written for the old funding model. If a subcontractor quotes you a rate that assumes you can pass costs through to the client, they have not read the reforms, and the quote will not survive scrutiny of your prices — or price caps when they arrive.",
       "The other trap is worse and quieter: a partner who accepts scope they cannot consistently deliver. An unfilled service is a problem you can see and manage. A service that is filled unreliably, by a different worker each time, is a continuity failure that shows up in your quality data and your complaints, months after you signed.",
       "Ask a prospective delivery partner what they will not take on. A partner who says no to something is telling you their capacity assessment is real. One who accepts everything is telling you the opposite.",
     ],

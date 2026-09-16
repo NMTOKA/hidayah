@@ -19,7 +19,9 @@ import type { PageDoc } from "@/lib/content/types";
  *  - Support at Home replaced Home Care Packages and STRC on 1 Nov 2025
  *  - Eight classification levels; quarterly budgets, not annual
  *  - Clinical care fully government funded
- *  - Price caps on every service from 1 July 2026
+ *  - Price caps were due 1 July 2026 but were deferred in May 2026 with no
+ *    new date (Aged Care Insite, May 2026). Providers set their own prices;
+ *    IHACPA publishes advisory pricing only. Re-check before relying on it.
  *  - Personal care fully government funded, no co-contribution, from 1 Oct 2026
  *  - Aged Care Act 2024 and the seven strengthened Quality Standards from 1 Nov 2025
  */
@@ -28,14 +30,14 @@ export const sectorPages: PageDoc[] = [
     slug: "sectors/home-care-providers",
     title: "For home care providers",
     description:
-      "Domestic assistance for Support at Home and CHSP providers in Melbourne's north. We understand quarterly budgets, price caps and client contributions.",
+      "Domestic assistance for Support at Home and CHSP providers in Melbourne's north. We understand quarterly budgets, pricing pressure and client contributions.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "Support at Home and CHSP providers",
         heading: "We know what your funding actually allows.",
         body:
-          "Since November 2025 you have been running quarterly budgets instead of annual ones, under price caps since July, with personal care fully government funded from 1 October 2026. A delivery partner who does not understand that will quote you rates your funding cannot carry.",
+          "Since November 2025 you have been running quarterly budgets instead of annual ones, with personal care fully government funded from 1 October 2026 and price caps deferred rather than gone. A delivery partner who does not understand that will quote you rates your funding cannot carry.",
         primary: { href: "/contact", label: "Discuss a partnership" },
       },
       {
@@ -45,7 +47,7 @@ export const sectorPages: PageDoc[] = [
         paragraphs: [
           "Support at Home replaced Home Care Packages and the Short-Term Restorative Care Programme on 1 November 2025. Eight classification levels replaced four, so funding tracks assessed need much more closely — and your delivery mix has to follow it more closely too.",
           "Budgets are released quarterly rather than annually. That shortens the planning horizon: you cannot smooth a delivery shortfall across a year the way you once could, and an unmet quarter is harder to recover from.",
-          "Clinical care is fully government funded, and from 1 October 2026 personal care is too, with no co-contribution. Price caps have applied to every service since 1 July 2026. Together, the question has moved from what you can charge to what you can deliver reliably at a capped rate.",
+          "Clinical care is fully government funded, and from 1 October 2026 personal care is too, with no co-contribution. Price caps were due on 1 July 2026 but were deferred in May 2026, and no new date has been set — so you set your own prices for now, under close scrutiny, and caps may still be introduced. The question has moved from what you can charge to what you can deliver reliably at a price you can defend.",
           /* Verify against health.gov.au before launch: domestic assistance
              sits in the everyday living category, which carries the highest
              client contribution rates under Support at Home. */
