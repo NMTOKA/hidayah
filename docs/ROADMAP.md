@@ -134,6 +134,9 @@ residential aged care and disability delivery.
 - [x] Residential and disability options hidden from the contact form (the enum values
       stay, for the database and older submissions)
 - [ ] Confirm the exact suburbs or council areas we cover, and put them on `/about/locations`
+- [x] Corrected the price caps claim (16 Sep 2026). The site said caps had applied to every
+      Support at Home service since 1 July 2026; they were deferred in May 2026 with no new
+      date. Fixed on `/sectors/home-care-providers` and in the Support at Home insight
 - [ ] Verify the everyday-living client contribution claim on `/sectors/home-care-providers`
       against health.gov.au
 - [ ] Confirm the domestic assistance scope list against the Aged Care Service List and each

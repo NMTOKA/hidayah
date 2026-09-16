@@ -2,9 +2,9 @@ import { Container, Section } from "@/components/ui/Container";
 
 /**
  * Pricing transparency is the clearest gap in the market — no major
- * competitor publishes it. Government price caps have applied to every
- * Support at Home service since 1 July 2026, which makes publishing
- * feasible in a way it was not under Home Care Packages.
+ * competitor publishes it. Support at Home price caps were due on 1 July
+ * 2026 but were deferred in May 2026 with no new date, so providers still
+ * set their own prices; check the current position before publishing any.
  */
 export function PricingTable({
   heading,
