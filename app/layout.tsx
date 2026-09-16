@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     template: "%s | Hidayah Care Australia",
   },
   description:
-    "An associated provider under the Aged Care Act 2024. We deliver funded aged care " +
-    "and disability services on behalf of registered providers across Victoria — " +
-    "personal care, nursing and culturally responsive care, under written subcontract.",
+    "An associated provider under the Aged Care Act 2024. We deliver domestic assistance " +
+    "to older people on behalf of registered aged care providers in Melbourne's north, " +
+    "under written subcontract.",
   openGraph: {
     type: "website",
     locale: "en_AU",
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {/* Organization structured data — helps Google associate the
-            brand, phone number and service area with the site.
+            brand, contact email and service area with the site.
 
             Everything asserted here must be verified, because this is the
             form machines trust most. `knowsLanguage` used to list five
@@ -53,18 +53,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             actual workforce; it was removed rather than restated as
             machine-readable fact, and goes back once the list is confirmed
             (see the flag in content/pages/home.ts). `areaServed` used to say
-            Australia while every page of the site says Victoria. */}
+            Australia, then Victoria; it now matches the pages, which say
+            Melbourne's north. There is no telephone: the site publishes
+            email only. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": ["Organization", "MedicalBusiness"],
+              "@type": ["Organization", "LocalBusiness"],
               name: site.name,
               url: site.url,
-              telephone: site.phoneHref.replace("tel:", ""),
+              email: site.email,
               slogan: site.tagline,
-              areaServed: { "@type": "State", name: "Victoria", containedInPlace: { "@type": "Country", name: "Australia" } },
+              areaServed: { "@type": "City", name: "Melbourne", containedInPlace: { "@type": "State", name: "Victoria" } },
               identifier: {
                 "@type": "PropertyValue",
                 name: "ABN",

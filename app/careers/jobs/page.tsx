@@ -10,7 +10,7 @@ import { CLASSIFICATIONS, EMPLOYMENT_BASES, AU_STATES } from "@/lib/content/type
 export const metadata: Metadata = {
   title: "Find a job",
   description:
-    "Nursing, aged care and disability support roles with Hidayah Care Australia in Victoria. Register with us to hear about roles as they open.",
+    "Domestic assistance roles with Hidayah Care Australia in Melbourne's north. Register with us to hear about roles as they open.",
   alternates: { canonical: "/careers/jobs" },
 };
 
@@ -116,7 +116,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/careers/job
                 <h2 className="text-xl">No vacancies open at the moment</h2>
                 <p className="mt-3 text-ink-600">
                   Rather than leave old roles up, we take them down when they are filled. If
-                  you are a nurse or support worker in Victoria, register with us — we will
+                  you would like to do domestic assistance work in Melbourne&apos;s north, register with us — we will
                   contact you when something suits, and we look at registrations first.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">

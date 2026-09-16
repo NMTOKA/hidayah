@@ -43,9 +43,9 @@ export function Hero({
             )}
           </div>
           <p className="mt-6 mb-0 text-ink-600">
-            Prefer to talk it through?{" "}
-            <a href={site.phoneHref} className="font-semibold">
-              Call {site.phone}
+            Prefer to write to us directly?{" "}
+            <a href={site.emailHref} className="font-semibold break-all">
+              Email {site.email}
             </a>
           </p>
         </div>

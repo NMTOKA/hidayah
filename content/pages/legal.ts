@@ -31,16 +31,16 @@ export const legalPages: PageDoc[] = [
         _type: "richText",
         id: "how",
         heading: "How to raise something with us",
-        /* Phone and direct email come before the contact form, deliberately.
-           The address is a real Microsoft 365 mailbox (live 11 Sep 2026), but
-           the *form* still notifies nobody until RESEND_API_KEY and
-           INBOX_COMPLAINTS are set in production. Once they are, the form can
-           be listed as an equal option. */
+        /* Direct email comes before the contact form, deliberately. The
+           address is a Microsoft 365 mailbox, but the *form* still notifies
+           nobody until RESEND_API_KEY and INBOX_COMPLAINTS are set in
+           production. Once they are, the form can be listed as an equal
+           option. There is no phone number (removed 16 Sep 2026). */
         paragraphs: [
-          "The fastest way is to call us on 0435 632 118 and say that you are making a complaint. You can also email nazirm@thehca.com.au, tell any of our staff, or use the contact form and choose \u201ca complaint or concern\u201d.",
+          "The fastest way is to email us at enquire@thehca.com.au and say that you are making a complaint. You can also tell any of our staff, or use the contact form and choose \u201ca complaint or concern\u201d.",
           "You can do it yourself, or ask a family member, friend or advocate to do it for you.",
           "You can complain anonymously. It limits what we can tell you afterwards, but we will still investigate.",
-          "If you need an interpreter, tell us and we will arrange one at no cost to you. You can also call the Translating and Interpreting Service on 131 450 and ask them to phone us.",
+          "If you need an interpreter, tell us and we will arrange one at no cost to you.",
         ],
       },
       {
@@ -94,7 +94,7 @@ export const legalPages: PageDoc[] = [
       {
         _type: "ctaBand",
         heading: "Want to raise something now?",
-        body: "Call us on 0435 632 118, email nazirm@thehca.com.au, or use the contact form. Tell us it is a complaint and it will be handled as one.",
+        body: "Email us at enquire@thehca.com.au, or use the contact form. Tell us it is a complaint and it will be handled as one.",
       },
     ],
   },

@@ -21,18 +21,20 @@ export const site = {
    * — see docs/ROADMAP.md Phase 6 before doing it.
    */
   url: "https://thehca.com.au",
-  phone: "0435 632 118",
-  /* E.164 so the link works from overseas and while roaming, which a
-     national display format does not. */
-  phoneHref: "tel:+61435632118",
   /**
+   * The only published contact channel. There is deliberately no phone
+   * number on the site (removed 16 Sep 2026), so every "call us" became
+   * "email us" — including the fallback message when a form notification
+   * could not be sent. Do not remove this without adding another channel.
+   *
    * Mail for thehca.com.au is on Microsoft 365 (MX verified 11 Sep 2026),
    * and SPF authorises it via GoDaddy's secureserver.net include, which
-   * chains to spf.protection.outlook.com — so this address both receives
-   * and sends. Not to be confused with RESEND_FROM, the website's own
-   * sending identity, which needs its own Resend domain verification.
+   * chains to spf.protection.outlook.com. A role address rather than a
+   * person's, so it outlasts any one mailbox. Not to be confused with
+   * RESEND_FROM, the website's own sending identity.
    */
-  email: "nazirm@thehca.com.au",
+  email: "enquire@thehca.com.au",
+  emailHref: "mailto:enquire@thehca.com.au",
   /** Verified against the ABR: checksum valid, active from 18 Aug 2026. */
   abn: "68 701 505 857",
   /**
@@ -72,7 +74,7 @@ export const site = {
   labourHireApplies: null as boolean | null,
   /** Accurate today, and the thing providers actually need to know. */
   associatedProviderStatement:
-    "An associated provider under the Aged Care Act 2024. We deliver funded aged care services on behalf of registered providers.",
+    "An associated provider under the Aged Care Act 2024. We deliver domestic assistance on behalf of registered aged care providers.",
 } as const;
 
 export type NavItem = {
@@ -93,14 +95,9 @@ export const nav: NavItem[] = [
         description: "The subcontract relationship, and who carries what",
       },
       {
-        label: "Personal care & daily living",
-        href: "/services/personal-care",
-        description: "Direct care delivered to your clients",
-      },
-      {
-        label: "Nursing services",
-        href: "/services/nursing",
-        description: "Clinical care by our Registered and Enrolled Nurses",
+        label: "Domestic assistance",
+        href: "/services/domestic-assistance",
+        description: "Cleaning, laundry and a safe home for your clients",
       },
       {
         label: "Culturally responsive care",
@@ -114,15 +111,10 @@ export const nav: NavItem[] = [
       },
     ],
   },
-  {
-    label: "Who we partner with",
-    href: "/sectors",
-    children: [
-      { label: "Residential aged care", href: "/sectors/residential-aged-care" },
-      { label: "Home care providers", href: "/sectors/home-care-providers" },
-      { label: "Disability providers", href: "/sectors/disability-providers" },
-    ],
-  },
+  /* One partner type while we deliver domestic assistance only, so this
+     links straight to it. Residential and disability pages are parked in
+     `draftSectorPages` (content/pages/sectors.ts). */
+  { label: "Who we partner with", href: "/sectors/home-care-providers" },
   {
     label: "Careers",
     href: "/careers",
@@ -136,6 +128,7 @@ export const nav: NavItem[] = [
     label: "About",
     href: "/about",
     children: [
+      { label: "Our team", href: "/about/team" },
       { label: "Our story", href: "/about/our-story" },
       { label: "Quality & governance", href: "/about/quality-and-safety" },
       { label: "Where we work", href: "/about/locations" },

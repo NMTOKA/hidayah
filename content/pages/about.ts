@@ -8,9 +8,9 @@ import type { PageDoc } from "@/lib/content/types";
  * with and who is accountable" — not "why should my mother choose you".
  *
  * Still outstanding, and deliberately absent rather than invented: the real
- * founding story (see the comment on /about/our-story), named leadership
- * including whoever holds clinical governance (see `draftAboutPages`), the
- * office address, and the confirmed service regions. None of these are
+ * founding story (see the comment on /about/our-story), Thien's background
+ * and qualifications (see /about/team), the office address, and the exact
+ * suburbs we cover. None of these are
  * placeholders on the page — where a fact is missing the copy either omits
  * it or says it is confirmed on request.
  */
@@ -19,14 +19,14 @@ export const aboutPages: PageDoc[] = [
     slug: "about",
     title: "About Hidayah",
     description:
-      "Hidayah Care Australia is an associated provider under the Aged Care Act 2024, delivering funded aged care and disability services on behalf of registered providers across Victoria.",
+      "Hidayah Care Australia is an associated provider under the Aged Care Act 2024, delivering domestic assistance on behalf of registered aged care providers in Melbourne's north.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "About us",
         heading: "Hidayah means guidance.",
         body:
-          "We are an associated provider under the Aged Care Act 2024. We deliver funded aged care services on behalf of registered providers, under a written subcontract, using our own workers under our own supervision. The provider keeps the registration, the funding and the relationship with the older person. Our job is to make the delivery something they can account for.",
+          "We are an associated provider under the Aged Care Act 2024, based in Roxburgh Park. We deliver domestic assistance to older people on behalf of registered providers, under a written subcontract, using our own workers under our own supervision. The provider keeps the registration, the funding and the relationship with the older person. Our job is to make the delivery something they can account for.",
         primary: { href: "/contact", label: "Discuss a partnership" },
         secondary: {
           href: "/services/how-we-work-together",
@@ -38,15 +38,67 @@ export const aboutPages: PageDoc[] = [
         id: "about-nav",
         heading: "More about us",
         cards: [
+          { title: "Our team", href: "/about/team", description: "Who is accountable for the services we deliver." },
           { title: "Our story", href: "/about/our-story", description: "Why Hidayah exists and what we set out to do differently." },
           { title: "Quality & governance", href: "/about/quality-and-safety", description: "How we are governed and held to account." },
-          { title: "Where we work", href: "/about/locations", description: "The Victorian regions we currently deliver in." },
+          { title: "Where we work", href: "/about/locations", description: "The suburbs we currently deliver in." },
         ],
       },
       {
         _type: "ctaBand",
         heading: "Want to talk to someone?",
         body: "Whether you are weighing up subcontracting delivery, or looking for work with us — start with a conversation.",
+      },
+    ],
+  },
+
+  {
+    slug: "about/team",
+    title: "Our team",
+    description: "The people accountable for the services Hidayah Care Australia delivers on behalf of registered aged care providers.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "Our team",
+        heading: "The people accountable for delivery.",
+        body:
+          "A provider subcontracting delivery to us should be able to see who is accountable for it before signing anything.",
+        primary: { href: "/contact", label: "Discuss a partnership" },
+      },
+      {
+        /* Name and role confirmed by the business (Sep 2026). Still to add,
+           and not to be invented: Thien's background and qualifications, and
+           a real photograph or none at all. Anyone else added here needs the
+           same — full name, role, background, qualifications. */
+        _type: "featureSplit",
+        id: "director",
+        eyebrow: "Director",
+        heading: "Thien Basiroh",
+        body:
+          "Thien leads Hidayah Care Australia and is accountable for the services we deliver on behalf of registered providers. Providers considering a partnership speak with Thien first.",
+        points: [
+          "The written agreement with each registered provider",
+          "Worker screening and training before anyone delivers a service",
+          "Incident reporting to the providers we work with",
+          "The evidence providers need to demonstrate oversight of us",
+        ],
+      },
+      {
+        /* Revisit before nursing or any other clinical service is restored
+           from `draftServicePages` — that needs a named clinical governance
+           lead on this page first. */
+        _type: "richText",
+        id: "clinical",
+        heading: "Clinical governance",
+        tone: "jade-tint",
+        paragraphs: [
+          "We deliver domestic assistance, which is not a clinical service, and we do not currently employ nurses. If we add clinical services, this page will name the person who holds clinical governance responsibility before we deliver any of them.",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Want to speak to Thien directly?",
+        body: "Tell us about your organisation and the clients you need support for, and Thien will be in touch.",
       },
     ],
   },
@@ -98,7 +150,7 @@ export const aboutPages: PageDoc[] = [
       {
         _type: "ctaBand",
         heading: "Want to work with us?",
-        body: "Whether you are a registered provider considering subcontracting delivery, or a nurse or support worker looking for work — start with a conversation.",
+        body: "Whether you are a registered provider considering subcontracting delivery, or a worker looking for work in aged care — start with a conversation.",
       },
     ],
   },
@@ -107,7 +159,7 @@ export const aboutPages: PageDoc[] = [
     slug: "about/quality-and-safety",
     title: "Quality and safety",
     description:
-      "How Hidayah is governed as an associated provider, our obligations under the Aged Care Act 2024 and the NDIS Code of Conduct, and how to raise a concern.",
+      "How Hidayah is governed as an associated provider, our obligations under the Aged Care Act 2024, and how to raise a concern.",
     blocks: [
       {
         _type: "hero",
@@ -141,7 +193,6 @@ export const aboutPages: PageDoc[] = [
         points: [
           "The strengthened Aged Care Quality Standards, including governance, clinical care, food and nutrition, dementia and diversity",
           "The Aged Care Code of Conduct",
-          "The NDIS Practice Standards and the NDIS Code of Conduct",
           "The Aged Care Rules 2025, including service agreement requirements",
           "Privacy Act 1988 and the Australian Privacy Principles",
         ],
@@ -153,7 +204,7 @@ export const aboutPages: PageDoc[] = [
         tone: "gold-tint",
         paragraphs: [
           "Tell us first if you are comfortable doing so — we would rather hear it and fix it. But you are not required to.",
-          "For aged care, contact the Aged Care Quality and Safety Commission on 1800 951 822. For NDIS services, contact the NDIS Quality and Safeguards Commission on 1800 035 544.",
+          "Contact the Aged Care Quality and Safety Commission on 1800 951 822.",
           "Raising a complaint will never affect the care you receive from us. See our feedback and complaints page for the full process.",
         ],
       },
@@ -171,82 +222,38 @@ export const aboutPages: PageDoc[] = [
   {
     slug: "about/locations",
     title: "Locations",
-    description: "The Victorian regions where Hidayah Care Australia currently delivers aged care and disability services on behalf of registered providers.",
+    description: "Where Hidayah Care Australia currently delivers domestic assistance on behalf of registered aged care providers: Melbourne's north.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "Where we work",
         heading: "Where we can currently deliver.",
         body:
-          "We work across Victoria — metropolitan Melbourne and regional centres. Rather than claim coverage we cannot staff, we will tell you honestly what we can deliver consistently in a given area.",
+          "We are based in Roxburgh Park and starting close to home, in Melbourne's north. Rather than claim coverage we cannot staff, we will tell you honestly what we can deliver consistently in a given suburb.",
         primary: { href: "/contact", label: "Check your area" },
       },
       {
-        /* Two things still to add here, neither of them invented in the
-           meantime: the registered office address, and the confirmed region
-           list. Each region should eventually get its own page — location
+        /* Still to add, neither invented in the meantime: the registered
+           office address, and the confirmed suburbs or council areas we cover.
+           Geelong, Ballarat and Bendigo were removed in Sep 2026 — they were
+           aspirational, not places a new domestic assistance service based in
+           Roxburgh Park can reliably reach. Each region should eventually get its own page — location
            landing pages are the bulk of a care provider's organic search
            traffic and the highest-return content to add after launch. */
         _type: "richText",
         id: "locations",
         heading: "Our service areas",
         paragraphs: [
-          "Hidayah Care Australia is based in Melbourne's north and delivers across Victoria — metropolitan Melbourne and regional centres including Geelong, Ballarat and Bendigo.",
-          "Coverage genuinely varies by service type and by suburb, so we confirm it against your actual requirement rather than publishing a map. Delivering personal care in a metropolitan suburb is not the same proposition as consistent overnight cover in a regional town.",
-          "Tell us the service, the region and the pattern, and we will give you a straight answer at the first conversation — including when the answer is that we cannot deliver it consistently yet.",
+          "Hidayah Care Australia is based in Roxburgh Park and delivers domestic assistance in Melbourne's northern suburbs. We will widen that as our workforce grows, not before.",
+          "Coverage genuinely varies by suburb, so we confirm it against your actual clients rather than publishing a map. A weekly visit is only worth promising if the same worker can reliably get there every week.",
+          "Tell us the suburbs and the number of visits, and we will give you a straight answer at the first conversation — including when the answer is that we cannot deliver it consistently yet.",
         ],
       },
       {
         _type: "ctaBand",
         heading: "Not sure if we cover your area?",
-        body: "Tell us the region and the service. We will give you a straight answer.",
+        body: "Tell us the suburbs. We will give you a straight answer.",
       },
     ],
   },
-];
-
-/**
- * Team page — NOT PUBLISHED.
- *
- * Held out of `aboutPages` deliberately. A page that says "our team" and
- * then names nobody reads worse to a prospective partner than no page at
- * all, and a clinical governance lead is not something to invent.
- *
- * To restore: add real bios below, spread `draftAboutPages` into
- * `aboutPages`, re-add the nav entry in `lib/site.ts`, put the card back
- * in the about overview, and drop the /about/team redirect from
- * `next.config.ts`.
- *
- * Needed per person: full name, role, background, qualifications, and
- * who holds clinical governance responsibility.
- */
-export const draftAboutPages: PageDoc[] = [
-{
-    slug: "about/team",
-    title: "Our team",
-    description: "The people responsible for care delivery, clinical oversight and governance at Hidayah Care Australia.",
-    blocks: [
-      {
-        _type: "hero",
-        eyebrow: "Our team",
-        heading: "The people accountable for delivery.",
-        body:
-          "A provider subcontracting delivery to us should be able to see who is accountable for it, and who holds clinical governance, before signing anything.",
-      },
-      {
-        _type: "richText",
-        id: "team",
-        heading: "Leadership",
-        paragraphs: [
-          "TODO — replace with real named team members: role, background, qualifications and a photograph. At minimum this page should name whoever holds clinical governance responsibility.",
-          "Stock photography is worse than no photograph. Providers can tell.",
-        ],
-      },
-      {
-        _type: "ctaBand",
-        heading: "Want to speak to someone directly?",
-        body: "Ask for the person accountable for your service and we will put you through.",
-      },
-    ],
-  }
 ];

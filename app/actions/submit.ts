@@ -21,7 +21,7 @@ import { site } from "@/lib/site";
  *
  * So the message follows what actually happened. When the notification went
  * out, it says so. When it did not, it says the submission is recorded, and
- * gives the phone number, which always works. This corrects itself the
+ * gives the email address, which goes straight to a monitored mailbox. This corrects itself the
  * moment Resend is configured — there is nothing here to remember to undo.
  *
  * Unnotified rows:
@@ -29,12 +29,12 @@ import { site } from "@/lib/site";
  */
 function outcome(notified: boolean, delivered: string, isComplaint = false): string {
   if (notified) return delivered;
-  const call = `Please call us on ${site.phone} or email ${site.email} so someone can pick it up`;
+  const call = `Please also email us at ${site.email} so someone can pick it up`;
   return isComplaint
     ? `Thank you — your complaint is recorded and it will not be lost. ${call}, ` +
       `or go straight to the Aged Care Quality and Safety Commission on 1800 951 822. ` +
       `You do not have to come to us first.`
-    : `Thank you — your message is recorded. ${call}, rather than wait for a reply by email.`;
+    : `Thank you — your message is recorded. ${call}, rather than wait for a reply.`;
 }
 
 export type FormState = {
@@ -56,7 +56,7 @@ function fieldErrors(issues: { path: PropertyKey[]; message: string }[]) {
 }
 
 const FAILED =
-  `Something went wrong saving your message. Please call us on ${site.phone} ` +
+  `Something went wrong saving your message. Please email us at ${site.email} ` +
   `so this does not get lost.`;
 
 /**
@@ -141,7 +141,7 @@ export async function submitEnquiry(
     message: outcome(
       notified,
       "Thank you — we have your message. We aim to respond within two business days. " +
-        "If it is urgent, please call us.",
+        `If it is urgent, please email us at ${site.email}.`,
       d.kind === "complaint",
     ),
   };

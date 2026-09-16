@@ -152,8 +152,8 @@ export default async function JobPage({ params }: PageProps<"/careers/jobs/[slug
                 </div>
                 <p className="mt-4 mb-0 text-sm text-ink-600">
                   Questions before applying?{" "}
-                  <a href={site.phoneHref} className="font-semibold">
-                    Call {site.phone}
+                  <a href={site.emailHref} className="font-semibold break-all">
+                    Email {site.email}
                   </a>
                 </p>
               </aside>

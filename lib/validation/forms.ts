@@ -24,6 +24,15 @@ export const ENQUIRY_KINDS = [
   { value: "general", label: "Something else" },
 ] as const;
 
+/* What the contact form offers today. Residential and disability delivery
+   are not services we offer while we deliver domestic assistance only, so
+   they are hidden from the form but stay valid values — the enum, email
+   routing and older submissions all still use them. */
+const NOT_OFFERED: readonly string[] = ["aged_care", "disability_ndis"];
+export const OFFERED_ENQUIRY_KINDS = ENQUIRY_KINDS.filter(
+  (k) => !NOT_OFFERED.includes(k.value),
+);
+
 export const enquirySchema = z
   .object({
     kind: z.enum(ENQUIRY_KINDS.map((k) => k.value) as [string, ...string[]]),

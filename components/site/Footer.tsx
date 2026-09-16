@@ -13,15 +13,7 @@ export function Footer() {
             <p className="mt-5 max-w-xs text-jade-100">{site.positioning}</p>
             <p className="mt-5">
               <a
-                href={site.phoneHref}
-                className="text-lg font-semibold text-sand-50"
-              >
-                {site.phone}
-              </a>
-            </p>
-            <p className="mt-2">
-              <a
-                href={`mailto:${site.email}`}
+                href={site.emailHref}
                 className="font-semibold break-all text-sand-50"
               >
                 {site.email}

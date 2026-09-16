@@ -20,7 +20,7 @@ export default function NotFound() {
               {[
                 ["What we deliver", "/services"],
                 ["How the arrangement works", "/services/how-we-work-together"],
-                ["Who we partner with", "/sectors"],
+                ["Who we partner with", "/sectors/home-care-providers"],
                 ["Find a job", "/careers/jobs"],
                 ["Contact us", "/contact"],
               ].map(([label, href]) => (
@@ -34,10 +34,10 @@ export default function NotFound() {
             <div className="mt-10 flex flex-wrap gap-3">
               <ButtonLink href="/">Go to the homepage</ButtonLink>
               <a
-                href={site.phoneHref}
+                href={site.emailHref}
                 className="inline-flex min-h-[var(--tap-min)] items-center justify-center rounded-button border border-jade-700 px-6 py-3 font-semibold text-jade-700 no-underline hover:bg-jade-100"
               >
-                Call {site.phone}
+                Email {site.email}
               </a>
             </div>
           </Container>

@@ -38,17 +38,17 @@ export function Header() {
       ref={headerRef}
       className="sticky top-0 z-50 border-b border-sand-200 bg-sand-50"
     >
-      {/* Utility bar — phone number is the single most-used control on
-          an aged care site. It stays visible at every breakpoint. */}
+      {/* Utility bar — the direct contact route stays visible at every
+          breakpoint. Email, because the site publishes no phone number. */}
       <div className="bg-jade-900 text-sand-50">
         <Container width="wide">
           <div className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-            <p className="m-0">Supporting people across Victoria</p>
+            <p className="m-0">Domestic assistance in Melbourne&apos;s north</p>
             <a
-              href={site.phoneHref}
+              href={site.emailHref}
               className="inline-flex min-h-[var(--tap-min)] items-center font-semibold text-sand-50 underline underline-offset-4"
             >
-              Call {site.phone}
+              Email {site.email}
             </a>
           </div>
         </Container>

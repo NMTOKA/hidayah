@@ -30,17 +30,17 @@ export function CtaBand({
               </p>
             )}
           </div>
-          {/* Dual CTA: one soft (book), one hard (phone). Copied from
-              HCA — it is the single most effective pattern on their site. */}
+          {/* Dual CTA: the form, and a direct email for people who would
+              rather not fill one in. There is no phone number to offer. */}
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <ButtonLink href={primaryHref} variant="secondary" size="lg">
               {primaryLabel}
             </ButtonLink>
             <a
-              href={site.phoneHref}
+              href={site.emailHref}
               className="inline-flex min-h-[3.5rem] items-center justify-center rounded-button border border-sand-50 px-8 py-4 text-lg font-semibold text-sand-50 no-underline hover:bg-white/10"
             >
-              Call {site.phone}
+              Email us
             </a>
           </div>
         </div>

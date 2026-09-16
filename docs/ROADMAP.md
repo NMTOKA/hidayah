@@ -10,7 +10,9 @@
 | **Legal entity** | Hidayah Care Australia Pty Ltd |
 | **ABN** | 68 701 505 857 — active 18 Aug 2026, GST registered |
 | **Registered business name** | Hidayah Care Australia Aged Care & Disability Support |
-| **Location / service area** | VIC 3064 · Victoria-wide |
+| **Director** | Thien Basiroh |
+| **Service** | Domestic assistance only, for now — personal care and nursing are parked until we expand |
+| **Location / service area** | Roxburgh Park, VIC 3064 · Melbourne's north |
 | **Website** | Built, 42 pages, deployed to Vercel production — **publicly reachable**, see below |
 | **Repo** | `NMTOKA/hidayah` (private) → auto-deploys `main` to Vercel production |
 
@@ -69,19 +71,21 @@ arrangements usually look like the latter.
 Small, cheap, and blocks a surprising amount. The phone number alone surfaces in ~20 places
 on the site, all from `lib/site.ts`.
 
-- [x] 🔴 **Phone number** — 0435 632 118 (mobile, to start with)
-- [x] 🔴 **Email address** — `nazirm@thehca.com.au` (11 Sep 2026). Mail is on Microsoft 365:
-      MX verified, and SPF authorises it (GoDaddy's `secureserver.net` include chains to
-      `spf.protection.outlook.com`). Now shown in the footer, on `/contact` and on the
-      complaints page. A role address such as `enquiries@` aliased to it would outlast any
-      one person's mailbox
+- [x] **Phone number** — **removed from the site (16 Sep 2026)**, at the business's request.
+      Email is now the only published contact channel, so every "call us" became "email
+      us" — including the form fallback message and the complaints page
+- [~] 🔴 **Email address** — `enquire@thehca.com.au` (16 Sep 2026), replacing
+      `nazirm@thehca.com.au`. The domain's mail is on Microsoft 365 (MX and SPF verified
+      11 Sep 2026), but **confirm the `enquire@` mailbox or alias actually exists and
+      someone reads it** — send a test message from an outside address. It is now the only
+      way to reach the business from the site, complaints included
 - [x] 🔴 **Domain** — `thehca.com.au`, registered with GoDaddy (5 Sep 2026). `site.url` now
       points at it, so canonicals, Open Graph URLs and the sitemap do too
 - [ ] The domain currently serves a **separate GoDaddy site ("The HCA")**, not this one.
       Decide what happens to it — attaching the domain to Vercel replaces it
 - [ ] **Resend domain verification** — now unblocked. Add `thehca.com.au` in Resend, add its
       records in GoDaddy DNS, then set `RESEND_FROM=noreply@thehca.com.au` in Vercel
-- [x] Update `lib/site.ts`: `phone`, `phoneHref`, `email`, `url`
+- [x] Update `lib/site.ts`: `email`, `emailHref`, `url` (`phone` removed)
 
 > ⚠️ **Do not attach the domain until [Phase 6](#phase-6--launch-gate) is clear.** Attaching
 > it, and setting `SITE_LIVE=true`, is what makes the site findable. Note the site is
@@ -109,6 +113,35 @@ Corrected the site from "staffing agency" to "associated provider". See
 
 ---
 
+## Phase 3b — Domestic assistance focus ✅ complete (16 Sep 2026)
+
+The business is launching with **domestic assistance only**, shaped by the partnership
+email Thien sends to registered providers. The site had been advertising personal care,
+nursing (with Registered and Enrolled Nurses and AHPRA monitoring that do not exist yet),
+residential aged care and disability delivery.
+
+- [x] New page `/services/domestic-assistance`; homepage, `/services`, careers and
+      metadata rewritten around it
+- [x] Personal care and nursing parked in `draftServicePages` (`content/pages/services.ts`),
+      with restore instructions; their URLs 307 rather than 404
+- [x] Residential aged care, disability and the `/sectors` overview parked in
+      `draftSectorPages`; "Who we partner with" goes straight to home care providers
+- [x] Culturally responsive care rewritten for work inside someone's home — halal
+      kitchens, shoes at the door, prayer spaces, visit timing — rather than personal care
+- [x] Service area narrowed from Victoria-wide to Melbourne's north. Geelong, Ballarat and
+      Bendigo removed
+- [x] NDIS standards and NDIS Commission contact removed from `/about/quality-and-safety`
+- [x] Residential and disability options hidden from the contact form (the enum values
+      stay, for the database and older submissions)
+- [ ] Confirm the exact suburbs or council areas we cover, and put them on `/about/locations`
+- [ ] Verify the everyday-living client contribution claim on `/sectors/home-care-providers`
+      against health.gov.au
+- [ ] Confirm the domestic assistance scope list against the Aged Care Service List and each
+      partner's service definitions before it goes into an agreement
+- [ ] **Before restoring nursing:** a named clinical governance lead on `/about/team`
+
+---
+
 ## Phase 4 — Real content
 
 Everything here is currently a placeholder. **Do not invent any of it** — this audience
@@ -117,13 +150,10 @@ checks, and a registered provider doing due diligence will notice.
 - [x] **Stat band** — replaced with process commitments rather than figures. A company
       registered in Aug 2026 has no headcount worth publishing, and a thin number a
       partner can check is worse than none. Revisit only when a figure genuinely helps
-- [~] **Team page** — **unpublished for now.** Removed from the nav and sitemap;
-      `/about/team` 307s to `/about`. The content is preserved in `draftAboutPages`
-      (`content/pages/about.ts`) with restore instructions.
-      To publish, supply per person: full name, role, background, qualifications, and
-      **who holds clinical governance responsibility**. Real photographs or none.
-      ⚠️ A provider subcontracting clinical delivery will ask who is accountable for
-      clinical governance. Worth having an answer independent of the website
+- [~] **Team page** — **published (16 Sep 2026)** naming Thien Basiroh, Director, with her
+      agreement. It says plainly that we deliver no clinical services, so there is no
+      clinical governance lead to name yet. Still to add: Thien's background and
+      qualifications, and a real photograph or none
 - [ ] **Founding story** (`about/our-story`) — specific and personal. A generic version is
       worse than none
 - [ ] **Languages actually spoken** across the current workforce
@@ -181,7 +211,7 @@ checks, and a registered provider doing due diligence will notice.
 - [ ] Subcontract template reviewed
 - [ ] Privacy policy and terms published, lawyer-reviewed
 - [ ] ABN in the footer *(already done)*
-- [ ] Phone and email live and monitored
+- [ ] `enquire@thehca.com.au` live and monitored — it is the only contact channel
 - [ ] Resend sending, and a test enquiry confirmed received by a human
 - [ ] No placeholder statistics anywhere
 - [ ] **No fabricated content published** — no example vacancies, invented pay, invented
@@ -189,11 +219,13 @@ checks, and a registered provider doing due diligence will notice.
 - [ ] `grep -rn 'TODO' content/` shows hits only inside comments — **never inside a
       `paragraphs` array.** Six of them rendered as visible body copy until 9 Sep 2026,
       because `RichText` prints whatever is in that array
-- [ ] Team page names a real person
+- [x] Team page names a real person — Thien Basiroh
 - [ ] No claim of registration or licensing we do not hold
 - [ ] Accessibility pass: keyboard, VoiceOver/NVDA, 200% zoom, older Android device
 - [ ] Languages named on the homepage and `/services/culturally-responsive-care` confirmed
       against the actual workforce, or cut
+- [ ] No service advertised that we do not deliver — domestic assistance only until that
+      changes
 - [ ] Then, and only then: attach the domain in Vercel and set `SITE_LIVE=true`
 
 ---

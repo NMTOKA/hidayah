@@ -30,9 +30,9 @@ export function FormPageShell({
               <h1 className="mt-3 text-3xl sm:text-4xl">{heading}</h1>
               <p className="prose-measure mt-5 text-lg text-ink-600">{intro}</p>
               <p className="mt-5 mb-0 text-ink-600">
-                Would rather talk?{" "}
-                <a href={site.phoneHref} className="font-semibold">
-                  Call {site.phone}
+                Would rather email?{" "}
+                <a href={site.emailHref} className="font-semibold break-all">
+                  {site.email}
                 </a>
               </p>
             </div>
