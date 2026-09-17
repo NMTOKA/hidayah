@@ -1,409 +1,223 @@
-> **Status: original approved plan, kept for reference.**
+# Hidayah Care Australia — Business and Website Plan
+
+> **Status: current plan, rewritten 17 September 2026.**
 >
-> This is the plan as approved before implementation began. It holds the
-> Healthcare Australia research, the regulatory context, the brand rationale
-> and — most importantly — the **pre-launch compliance checklist in §6**,
-> which is still fully outstanding.
+> This replaces the original plan written before the build, which set out to copy
+> Healthcare Australia across four streams (aged care, NDIS, staffing and a job
+> board). The business has since narrowed to one service delivered to one kind of
+> customer. The original is in git history (`57473dc`) if you need its research.
 >
-> For the *current* state of the codebase, read [`README.md`](../README.md).
-> Where the two disagree, the README is right.
->
-> **What changed during the build:**
-> - Shipped on **Next.js 16**, not 15 (create-next-app default moved).
-> - Phases 0–7 are done. Phase 8 (launch readiness) is not.
-> - Sanity is fully built but needs a project created via browser login.
-> - Resend is fully built but needs an API key. Until then every
->   submission saves with nobody notified.
-> - Added beyond the plan: security headers, a `notified_at` audit column,
->   and file-content fallback so a CMS outage cannot take the site down.
+> - Build tasks and launch progress: [`ROADMAP.md`](ROADMAP.md)
+> - How the code works: [`README.md`](../README.md)
+> - Business documents (contracts, SOPs, policies, business plan, financial model):
+>   the shared **Hidayah Documents** folder on the directors' Desktop (iCloud). All are
+>   drafts that a lawyer has not yet reviewed.
 
 ---
 
-# Hidayah Health Care Australia — Brand, Website & Platform Plan
+## 1. The business
 
-## Context
+**Hidayah Care Australia Pty Ltd** · ABN 68 701 505 857 · Roxburgh Park, VIC 3064
+**Directors:** Thien Basiroh and Nazir Mtoka, with equal powers. Either may sign for
+the company (confirm with a directors' resolution — see §8).
 
-Hidayah Health Care Australia is a new aged care organisation with no existing digital
-presence (`/Users/naz/Desktop/Projects/Hidayah` is empty). The goal is to replicate the
-business model of Healthcare Australia (HCA, healthcareaustralia.com.au) — Australia's
-largest healthcare workforce and care provider — across four revenue streams, and to
-launch a website that supports all of them.
+Hidayah is an **associated provider** under the Aged Care Act 2024. It delivers
+**domestic assistance** — cleaning, laundry, changing linen, washing up, clearing trip
+hazards and unaccompanied shopping — to older people in their own homes, **on behalf of
+registered aged care providers**, in **Melbourne's north**.
 
-This plan covers brand identity (logo, palette, typography), technical architecture,
-information architecture, content model, and a phased build.
-
-### What HCA actually does (research findings)
-
-I mapped all 228 pages via `sitemap_index.xml`. HCA runs **two businesses on one site**:
-
-| Stream | Audience | Evidence |
-|---|---|---|
-| **Care delivery (B2C)** | Older people + families | `/homecare/`, `/fully-managed-homecare/`, `/self-managed-homecare/`, `/chsp-page/`, `/community-care/` |
-| **Workforce supply (B2B)** | Facility operators, government | `/clients/aged-care-clients/`, `/our-services/workforce/`, `/our-services/additional/government-solutions/` |
-| **Jobseeker funnel** | Nurses, carers, doctors, AHPs | `/find-a-job/` (8 role verticals), `/registration/`, ~40 location landing pages |
-| **Education / RTO** | Individuals + employers | `/our-services/education/registered-training/` (Cert III, Cert IV, Diploma) |
-
-**Their tech stack** (measured, not assumed): WordPress on Apache/2.4.58 (Ubuntu), custom
-theme `hca-2020`, WPForms + form-abandonment tracking, Google Tag Manager (duracelltomi),
-Yoast SEO, W3 Total Cache, CloudFront CDN. Fonts: Quicksand, Roboto, Open Sans, Caveat.
-Six separate login portals (eHCA, Deputy, Zanda, EmployEase, Online Learning, HCA Connect)
-— a symptom of bolted-on systems, and something to avoid.
-
-**Patterns worth copying:**
-- A **stat band** high on the homepage (35,000 people in care daily · 120,000 professionals
-  · 50+ years · 28 offices). Cheap, powerful trust signal.
-- Every service page follows the same skeleton: *Hero → What is it? → What's included →
-  Why choose us (4 icons) → How it works (3–4 numbered steps) → Latest insights → CTA*.
-  This is a page-builder pattern, and it is why they can run 228 pages cheaply.
-- **Dual CTA discipline**: every page has one soft CTA ("Book consultation") and one hard
-  CTA ("Enquire now" / phone number).
-- A **career-advice hub** with one page per role (`/insights/career-advice/registered-nurse/`
-  etc.) — pure SEO capture for jobseekers.
-- **Location landing pages** per city/region — the bulk of their organic search footprint.
-- Lead magnet: downloadable Salary Guide in exchange for an email.
-
-**Patterns worth improving on:**
-- No pricing transparency anywhere — a real trust gap you can exploit, especially now that
-  Support at Home price caps (1 July 2026) make published pricing feasible.
-- Six fragmented portals; slow WordPress; generic corporate-blue visual language.
-- Thin eligibility/assessment guidance — families arrive confused about My Aged Care and
-  leave no less confused.
-
-### Regulatory context (as of September 2026)
-
-This is not background — it dictates page content and legal exposure:
-
-- The **Aged Care Act 2024** commenced **1 November 2025**, supported by the Aged Care
-  Rules 2025. It replaced the Aged Care Act 1997.
-- **Support at Home** replaced Home Care Packages and STRC on **1 November 2025**.
-  Eight classification levels (~$10,731 to ~$78,106/yr) replace the old four package
-  levels. Quarterly budgets, not annual. Clinical care is fully government-funded.
-- **From 1 July 2026**: government price caps apply to every Support at Home service.
-- **From 1 October 2026**: personal care becomes fully government-funded, zero
-  co-contribution. *This is three weeks away — the site must be written for it.*
-- **Strengthened Quality Standards** (7 standards) apply from 1 Nov 2025 and explicitly
-  cover **diversity**, dementia, food and nutrition, governance and clinical care.
-- CHSP continues as the entry-level program.
-
-### Decisions taken
-
-- **Four streams at launch**: aged care (B2C), NDIS/disability, workforce supply (B2B),
-  and a jobseeker funnel. No RTO/education stream in phase 1.
-- **Lean launch, built to grow**: ~26 real pages, with HCA's full IA designed in so
-  phase 2 expansion is additive, not a rebuild.
-- **Next.js + headless CMS**, so non-technical staff edit content without touching code.
-- **Full brand design from scratch.**
-- **Culturally responsive care is the core differentiator**, positioned as a signature
-  strength while remaining explicitly open to all backgrounds.
-
----
-
-## 1. Brand
-
-### Name and meaning
-
-*Hidayah* (هداية) — Arabic for **guidance**, being shown the right path. This is the
-strategic core of the brand, and it maps unusually well onto the actual product: families
-navigating My Aged Care, Support at Home classifications and NDIS plans are lost, and the
-job is to guide them. The brand line follows from the name, not from a whiteboard.
-
-**Positioning statement:** *Guidance you can trust, care that respects who you are.*
-
-**Tagline candidates** (pick one at kickoff):
-- "Guided by care." — short, works as a lockup with the mark
-- "Care that knows you."
-- "The right path, together."
-
-### Logo
-
-**Primary concept — the Guiding Star.** An eight-point geometric star (*khatam*), the
-foundational motif of Islamic geometric art, constructed from two overlapping squares.
-Drawn with open, rounded strokes rather than solid fill, so it simultaneously reads as:
-a **compass rose** (guidance), a **star** (light, direction), and — because the strokes
-meet at a soft centre — a **bloom or gathering of hands** (care).
-
-Why this works: it carries authentic cultural heritage for the communities you serve,
-while a non-Muslim family reads only a warm, competent compass. It is not a crescent, not
-a mosque silhouette, not a religious symbol — it welcomes everyone, and it resonates with
-those who recognise it. It also has real practical virtues: radially symmetrical (perfect
-as an app icon and favicon), legible at 16px, and it works in a single flat colour.
-
-**Construction:** 8-point star on a 24×24 grid, 2.5-unit stroke weight, 4-unit corner
-radius on the outer points, generous open counters. Optional inner negative-space
-octagon to add depth at large sizes.
-
-**Lockups to produce:**
-- Horizontal: mark + "Hidayah" (semibold) + "Health Care Australia" (regular, smaller,
-  set on a second line)
-- Stacked: mark above wordmark — for square placements and social avatars
-- Mark only: favicon, app icon, uniform embroidery, vehicle decal
-- Reversed (white on Jade) and single-colour black/white for faxed forms and print
-
-**Alternative concept if the star is rejected:** *The Open Path* — two asymmetric arcs
-forming both a pathway curving to the horizon and a pair of sheltering hands. Softer and
-more secular, but more generic and closer to what every other provider uses.
-
-### Colour palette
-
-Deliberately avoids the cold corporate blue that HCA and nearly every Australian aged care
-provider defaults to. Green carries health, growth and calm — and is culturally resonant.
-Gold carries light, guidance, warmth and dignity.
-
-| Token | Hex | Role |
-|---|---|---|
-| `jade-900` | `#0A3B34` | Deepest brand green — footers, dark sections |
-| `jade-700` | `#0F5C52` | **Primary.** Buttons, links, headings |
-| `jade-500` | `#1A8574` | Hover states, illustrations |
-| `jade-100` | `#DCEDE8` | Tinted section backgrounds |
-| `gold-600` | `#B8860F` | **Accent.** Used sparingly — highlights, active states |
-| `gold-400` | `#D9A441` | Decorative, iconography, the star mark |
-| `gold-100` | `#FBF1DC` | Warm callout backgrounds |
-| `ink-900` | `#14211E` | Body text (13.1:1 on sand-50) |
-| `ink-600` | `#4A5A55` | Secondary text (5.9:1 — AA at all sizes) |
-| `sand-50` | `#FAF7F2` | Page background — warm, not clinical white |
-| `sand-200` | `#EDE6DA` | Borders, dividers, card edges |
-| `clay-500` | `#C4643F` | Rare human warmth accent in imagery/illustration |
-
-Semantic colours (success/warning/error/info) derive from these hues rather than shipping
-default Tailwind red and green, so error states still look like the brand.
-
-**Contrast is a hard requirement, not a nice-to-have.** The primary audience is people
-over 75 and their adult children, often reading on a phone in poor light. Every
-foreground/background pairing is validated to **WCAG 2.2 AA minimum, AAA for body text**.
-Colour is never the sole carrier of meaning.
-
-### Typography
-
-| Role | Typeface | Rationale |
-|---|---|---|
-| Headings | **Fraunces** (variable) | Warm humanist serif with a *softness* axis. Distinctive and human where competitors are cold and generic. Set at low optical size for warmth. |
-| Body / UI | **Public Sans** (variable) | The typeface of the Australian Government Design System. Signals civic trust, was designed for accessibility, and has excellent numerals for phone numbers and fee tables. |
-| Arabic script | **IBM Plex Sans Arabic** | For bilingual content in phase 2. Pairs cleanly with Public Sans. |
-
-*Safer fallback if Fraunces reads as too editorial for a clinical audience:*
-**Source Serif 4** for headings. Decide by comparing both on the homepage hero.
-
-**Type scale:** base **18px**, not 16px — non-negotiable for this audience. 1.25 modular
-ratio. Body line-height 1.65. Line length capped at 68 characters. Minimum type size
-anywhere on the site is 16px, including footers and legal text.
-
-### Voice
-
-Plain English, Grade 8 reading level, second person. Short sentences. No "solutions",
-no "leverage", no "holistic care journey". Say *"We'll help you work out what you're
-entitled to"*, not *"We facilitate funding optimisation"*. Every page answers three
-questions in order: **What is this? Am I eligible? What happens next?**
-
----
-
-## 2. Technical architecture
-
-| Layer | Choice | Rationale |
-|---|---|---|
-| Framework | **Next.js 15**, App Router, React Server Components, TypeScript strict | Best-in-class SEO (critical — this is an organic-search business), fast, huge talent pool in Australia for future maintenance |
-| Styling | **Tailwind CSS v4** with design tokens as CSS custom properties | Tokens defined once in `@theme`, consumed by both Tailwind and the CMS preview |
-| CMS | **Sanity** (hosted, embedded Studio at `/studio`) | Real-time visual editing, generous free tier, no database to operate, structured content that fits the page-builder pattern HCA proved works |
-| Database | **Neon Postgres**, `ap-southeast-2` (Sydney) | Form submissions and job applications contain sensitive health information — Australian data residency matters here. Provisioned via the Neon MCP already available in this session. |
-| File storage | **Neon storage buckets** (or Vercel Blob) | CV/resume uploads, presigned URLs, never public |
-| Email | **Resend** with React Email templates | Enquiry routing to the right inbox, plus confirmation emails to the sender |
-| Hosting | **Vercel**, Sydney region | Zero-config Next.js, preview deploys per branch, edge caching |
-| Analytics | **GA4 via GTM** + **Vercel Analytics** | Matches what HCA runs; GTM lets marketing add tags without deploys |
-| Forms | Next.js **Server Actions** + Zod validation + Cloudflare Turnstile | No client-side secrets, progressive enhancement, works without JS |
-| Testing | **Vitest** (unit), **Playwright** (E2E), **axe-core** (a11y in CI) | Accessibility failures break the build, not just the audit |
-
-**Why not WordPress** (what HCA runs): it works for them, but it would mean configuring a
-CMS rather than building an asset you own, and their own site demonstrates the cost —
-slow, plugin-dependent, and six disconnected portals. Next.js + Sanity gives non-technical
-staff the same editing freedom with far better performance and SEO.
-
-### Repository structure
-
-```
-/Users/naz/Desktop/Projects/Hidayah
-├── app/
-│   ├── (site)/                    # public site, shared layout
-│   │   ├── page.tsx               # homepage
-│   │   ├── aged-care/…
-│   │   ├── disability-ndis/…
-│   │   ├── for-providers/…
-│   │   ├── careers/
-│   │   │   ├── jobs/[slug]/       # job detail
-│   │   │   └── register/          # candidate registration
-│   │   ├── about/…
-│   │   ├── insights/[slug]/
-│   │   └── legal/…
-│   ├── studio/[[...tool]]/        # embedded Sanity Studio
-│   ├── api/                       # revalidation webhook, CV upload
-│   └── actions/                   # server actions: enquiry, application, referral
-├── components/
-│   ├── ui/                        # primitives: Button, Field, Accordion…
-│   ├── blocks/                    # page-builder sections (see §4)
-│   └── forms/
-├── sanity/
-│   ├── schemas/                   # documents + block types
-│   └── lib/                       # client, queries, image URL builder
-├── lib/
-│   ├── db/                        # Drizzle schema + Neon client
-│   ├── email/
-│   └── validation/                # shared Zod schemas
-├── styles/tokens.css              # the palette + type scale, single source of truth
-└── brand/                         # logo SVGs, favicon set, brand guide PDF
-```
-
----
-
-## 3. Information architecture
-
-26 pages at launch. HCA's full structure is designed in, so phase 2 additions slot into
-existing routes rather than forcing a restructure.
-
-**Primary navigation**
-
-1. **Aged Care** — Overview · Support at Home · CHSP · Private Care · **Culturally Responsive Care**
-2. **Disability & NDIS** — Overview · For Participants · For Coordinators & Plan Managers
-3. **For Providers** — Overview · Aged Care Facilities · Disability & Community · Clinical Governance
-4. **Careers** — Find a Job (board) · Register With Us · Why Work With Hidayah
-5. **About** — Our Story · Quality & Safety · Our Team · Locations
-6. **Insights** — blog index + posts
-7. **Contact**
-
-**Persistent header:** phone number (tap-to-call on mobile), "Book a free consultation"
-as the primary button. **Footer:** ABN/ACN, registration statements, quick links, the four
-legal pages, acknowledgement of country.
-
-**Legal & compliance pages:** Privacy Policy · Terms of Use · **Feedback & Complaints**
-(a regulatory obligation under the Aged Care Act 2024, not optional) · Accessibility
-Statement.
-
-**Utility routes:** `/refer` (refer a client — GPs, hospital discharge planners, and My
-Aged Care assessors are a major referral channel), `/refer-a-worker`, `/sitemap.xml`,
-`/robots.txt`.
-
-### The differentiating page
-
-`/aged-care/culturally-responsive-care/` is the page no competitor has done well, and it
-maps directly onto Strengthened Quality Standard requirements for diversity. It should
-cover concretely — not abstractly — halal meal preparation, prayer time and direction
-accommodation, gender-matched personal care, bilingual support workers with named
-languages, Ramadan and Eid care planning, culturally-aware end-of-life and palliative
-support, and family involvement in care decisions. Concrete beats warm words: a family
-choosing a provider is scanning for whether you actually understand their life.
-
-This page will also be the strongest organic-search asset on the site, because the search
-demand exists and essentially nobody is serving it.
-
----
-
-## 4. Content model (Sanity schemas)
-
-**Documents:** `page` · `service` · `job` · `officeLocation` · `teamMember` · `post` ·
-`testimonial` · `faq` · `siteSettings` · `navigation` · `redirect`
-
-**Page-builder blocks** — this is what lets HCA run 228 pages cheaply, and it is the single
-most important architectural decision here. Every service page composes from:
-
-`hero` · `statBand` · `serviceGrid` · `stepProcess` · `featureSplit` · `iconFeatures` ·
-`testimonialSet` · `faqAccordion` · `ctaBand` · `richText` · `logoStrip` · `pricingTable` ·
-`jobListingFeed` · `insightFeed` · `contactForm`
-
-**`job` schema fields:** title, slug, classification (nursing / aged care / disability /
-allied health / corporate), employment basis (casual / part-time / full-time / contract),
-state, suburb, salary range, description (portable text), requirements, closing date,
-external reference, `featured` flag, published-at.
-
-The job board filters on classification, employment basis, state and recency — matching
-HCA's filter set, which is proven and familiar to jobseekers.
-
-**Form submissions never live in the CMS.** They go to Neon Postgres (Sydney) via Drizzle:
-`enquiries`, `job_applications`, `referrals`. Health information is *sensitive information*
-under the Privacy Act 1988 and must not sit in a marketing tool.
-
----
-
-## 5. Build phases
-
-| Phase | Deliverable |
+| | |
 |---|---|
-| **0 — Brand** | Logo SVG set (4 lockups + favicon set), `styles/tokens.css`, type scale, a one-page brand guide. Contrast-validated before anything is coded. |
-| **1 — Foundation** | Next.js + TypeScript + Tailwind v4 scaffold, Sanity project + embedded Studio, Neon Sydney database + Drizzle schema, Vercel deploy with preview branches |
-| **2 — Design system** | `components/ui` primitives with accessible defaults, all 15 page-builder blocks, header/footer, a Storybook-style `/kitchen-sink` route for review |
-| **3 — Core pages** | Homepage (with stat band), About cluster, Contact, four legal pages |
-| **4 — Service pages** | Aged Care ×5 (including Culturally Responsive Care), NDIS ×3, For Providers ×4 |
-| **5 — Careers** | Job board with filters, job detail pages, candidate registration with CV upload, application pipeline into Postgres, JobPosting structured data |
-| **6 — Forms & routing** | Enquiry, consultation booking, referral forms — server actions, Zod validation, Turnstile, Resend routing by enquiry type, confirmation emails |
-| **7 — Insights & SEO** | Blog index + posts, metadata, Open Graph images, sitemap, robots, JSON-LD (`Organization`, `LocalBusiness`, `MedicalBusiness`, `FAQPage`, `JobPosting`) |
-| **8 — Launch readiness** | Accessibility audit, Lighthouse, analytics, compliance review (§6), 404/500 pages, DNS |
+| Customer | Registered providers delivering Support at Home or CHSP |
+| People served | The provider's older clients |
+| Who delivers | Hidayah's own permanent part-time employees, under the SCHADS Award |
+| Who holds the client, funding and registration | The registered provider |
+| Not offered yet | Personal care, nursing, NDIS services |
+
+It is **not** a registered provider and **not** a staffing agency. Whether Victorian
+labour hire licensing applies is still unconfirmed and is the first launch gate (§8).
 
 ---
 
-## 6. Compliance — verify before launch
+## 2. Why this can work
 
-You indicated Hidayah holds aged care registration, NDIS registration, delivers private
-care, and supplies staff. Because the site will make public claims tied to those, each
-needs confirming against the actual registration record before the page goes live:
-
-- [ ] **Aged Care Act 2024 registration** — confirm registration category and that it
-      covers every service the site advertises. Do not publish "registered provider"
-      language until confirmed. Providers must also hold compliant service agreements
-      under the Aged Care Rules 2025.
-- [ ] **NDIS Commission registration** — confirm registration groups. NDIS advertising is
-      governed by the NDIS Code of Conduct; claims must be accurate and non-misleading.
-- [ ] **Feedback & Complaints page** — required; must name the Aged Care Quality and Safety
-      Commission and the NDIS Commission as external escalation paths.
-- [ ] **Privacy Policy** — must satisfy APP 1, cover collection of *sensitive* health
-      information, name overseas disclosure (Vercel/Sanity/Resend), and state Australian
-      data residency for submissions.
-- [ ] **Collection notice** on every form that gathers health or personal information,
-      with explicit consent for sensitive information.
-- [ ] **ABN/ACN** displayed in the footer.
-- [ ] **WCAG 2.2 AA** verified — a genuine legal exposure under the Disability
-      Discrimination Act 1992, and a reputational one for a disability services provider.
-- [ ] **Pricing claims** aligned to Support at Home caps (1 July 2026) and the
-      1 October 2026 removal of personal care co-contributions.
-- [ ] No testimonial published without written consent; no client photograph without a
-      signed release.
-
-I am not a lawyer, and this list is a build checklist rather than legal advice — the
-registration and privacy items should be confirmed with your compliance adviser.
+- **Demand:** 106,977 people were approved and waiting for a Support at Home place on
+  10 August 2026, and 98,606 were waiting for an assessment.
+- **Workforce:** providers can't recruit enough workers. A partner that brings its own
+  screened, trained and supervised workers, with the evidence to prove it, takes work
+  off their hands.
+- **Transition:** CHSP moves into Support at Home from 1 July 2027, and many Victorian
+  councils have left home care. Clients in the north are changing providers.
+- **Culture:** Hume and Whittlesea are among Victoria's most culturally diverse areas.
+  Workers matched on language, faith and gender preference help providers meet the
+  diversity requirement in the strengthened Quality Standards.
+- **Pricing:** Support at Home price caps were due 1 July 2026 but were **deferred in
+  May 2026** with no new date. Providers set their own prices; the national median for
+  general house cleaning is about $110 an hour.
 
 ---
 
-## 7. Verification
+## 3. Commercial model
 
-**Automated (CI on every PR):**
-- `pnpm typecheck` · `pnpm lint` · `pnpm test` (Vitest)
-- `pnpm test:e2e` — Playwright: navigate every top-level route, submit each form with a
-  test payload, exercise job-board filters, complete a candidate registration
-- `axe-core` against all 26 routes — **any violation fails the build**
-- Lighthouse CI budget: Performance ≥ 90, Accessibility = 100, SEO ≥ 95 on mobile
+Hidayah charges providers an hourly rate for each hour delivered.
 
-**Manual before launch:**
-- Keyboard-only pass through the entire site, including the job board and every form
-- VoiceOver (macOS/iOS) and NVDA (Windows) on the homepage, a service page, and the
-  registration form
-- 200% browser zoom and 320px viewport — no horizontal scroll, nothing clipped
-- Real-device check on an older Android phone, not just a simulator
-- Send one enquiry per type; confirm routing to the correct inbox, the confirmation email,
-  and the Postgres row
-- Upload a CV; confirm it is stored privately and is not publicly reachable by URL
-- `prefers-reduced-motion` and forced-colours (Windows High Contrast) rendering
-- Verify the site renders with JavaScript disabled — forms must still submit
+**The rate decides whether the business works.** After the home care wage increase of
+about 15% from 1 October 2026, a billable hour costs about **$75** in wages, on-costs
+and travel (assuming 78% of paid hours are billable).
 
-**Post-launch:** submit `sitemap.xml` to Google Search Console, validate JSON-LD in the
-Rich Results Test, confirm `JobPosting` markup is indexed for Google Jobs, and set up
-uptime monitoring.
+| Rate to providers | Kept per hour | Billable hours per week to cover overheads |
+|---|---|---|
+| $78 | $3 | Not realistic |
+| $80 | $5 | 81 |
+| **$88 (target)** | **$13** | **32 — about 2 workers** |
+| $95 | $20 | 21 |
+
+**Base case at $88, with no Director pay:** first profitable month May 2027; year 1
+revenue $238,000 at roughly break-even; year 2 revenue $871,000 and about $104,000
+profit; 7 workers by October 2027 and 13 by October 2028; about $51,000 of cash needed
+at the lowest point (plan for $60,000–70,000), mostly because workers are paid weekly
+and providers pay after 30 days.
+
+Every figure is an assumption in **HCA-BP-02 Start-up and Growth Model** and should be
+tested — especially the rate, the Award classification and the insurance costs.
 
 ---
 
-## Open items for kickoff
+## 4. Customers and workers
 
-1. **Domain** — `hidayahhealthcare.com.au` availability and eligibility (`.com.au`
-   requires an ABN). Register before phase 1.
-2. **Tagline** — choose from the three candidates in §1.
-3. **Heading typeface** — Fraunces vs Source Serif 4, decided on the real homepage hero.
-4. **Real content** — the site needs your actual stat band numbers (people supported,
-   staff, years, locations), team bios, service areas, and at least three testimonials.
-   These cannot be invented; placeholder stats must not ship.
-5. **Phone number and inbox routing** — a 1300 number and per-stream email addresses.
-6. **Photography** — stock imagery is the fastest way to look like every other provider.
-   Budget a half-day shoot with real staff and consenting clients before launch.
+**Winning providers** (business plan §4): target providers with waiting clients in the
+north, providers taking on clients as CHSP changes, and multicultural providers. Contact
+10 a week, hold a short first conversation, send the governance pack, and offer a small
+pilot (2–5 clients in one cluster of suburbs, reviewed after 4 weeks). Aim for 60
+contacted, 15 conversations, 2 pilots and 10–15 clients in the first 90 days of selling.
+
+**Finding workers** (business plan §5): permanent part-time work close to home, paid
+weekly, travel and training paid, prayer times respected, and a path to a Certificate
+III. Recruit through the website, referrals, community networks, TAFE and employment
+services. Keep a ready pool of pre-screened candidates and **hire in step with
+confirmed clients**, because guaranteed hours cost money whether or not there is work.
+
+---
+
+## 5. Growth stages
+
+| Stage | Target timing | What happens | Move on when |
+|---|---|---|---|
+| 0. Launch-ready | Now – Dec 2026 | Launch gates; platform trials; outreach; worker pool | Every gate done and a pilot agreed |
+| 1. Prove it | Jan – Jun 2027 | 1–2 providers; up to 3 workers; 10–50 billable hours a week | Positive pilot reviews; above 32 billable hours a week |
+| 2. Build | Jul 2027 – Jun 2028 | 3–5 providers; 7–10 workers; CHSP transition clients | Profitable 3 months running; cash recovering |
+| 3. Expand services | From mid-2028 | Personal care, then nursing | Gates below |
+
+**Before personal care:** Certificate III workers, extra training, updated insurance,
+agreements and procedures, and 6 months of profitable trading.
+**Before nursing:** a named clinical governance lead on `/about/team`, a clinical
+governance framework, AHPRA checks, clinical indemnity cover and legal advice. The
+nursing and personal care pages are already written and parked in
+`content/pages/services.ts` (`draftServicePages`).
+
+---
+
+## 6. Operations
+
+| Area | Choice | Status |
+|---|---|---|
+| Care management | CareMaster or ShiftCare — trial both | To choose |
+| Accounting and payroll | Xero with payroll | To set up |
+| Email and documents | Microsoft 365 (`thehca.com.au`); shared iCloud folder for drafts | Partly done |
+| E-signature | DocuSign — templates for the provider agreement and employment contract | Account on trial until 17 Oct 2026 |
+| Website | Next.js on Vercel, Neon Postgres in Sydney (§7) | Built; launch-gated |
+
+**Document set** (in the Hidayah Documents folder):
+
+| ID | Document |
+|---|---|
+| HCA-00 | Start Today Checklist |
+| HCA-BP-01 / BP-02 | Business plan; start-up and growth model |
+| HCA-C01 | Associated Provider Services Agreement (plus DocuSign version) |
+| HCA-C02 | Employment Contract — Permanent Part-Time Domestic Assistance Worker (plus DocuSign version) |
+| HCA-SOP-01 – 06 | Onboarding and screening; incidents; visits; referrals; complaints; privacy and records |
+| HCA-POL-01 / 02 | Workplace grievances; gifts, benefits and conflicts of interest |
+| — | Worker induction presentation |
+
+---
+
+## 7. Website
+
+The site exists to make a registered provider comfortable engaging Hidayah — which
+mostly means showing that the compliance risk they carry for our workers is managed.
+
+**Stack:** Next.js 16 (App Router) and TypeScript · Tailwind CSS v4 with tokens in
+`styles/tokens.css` · content as typed files in `content/`, with Sanity built but not
+yet switched on · Neon Postgres in Sydney for form submissions · Resend for email (needs
+an API key) · Vercel in Sydney · CI runs typecheck, lint and build on every push to
+`main`.
+
+**Pages:** homepage; Services (domestic assistance, how we work together, compliance,
+culturally responsive care); Who we partner with (home care providers); Careers; About
+(team, story, quality and governance, locations); Insights; Contact; four legal pages.
+
+**Rules that matter here:**
+- **Never advertise what Hidayah can't deliver.** Parked pages stay parked until the
+  service is real.
+- **Never invent** people, figures, vacancies or languages. Unverified claims are
+  flagged in code comments.
+- **Contact is email only** — `enquire@thehca.com.au`. No phone number is published.
+- **Regulatory facts must be current and sourced.** The price caps claim was wrong for
+  two months before it was caught.
+- The production URL is publicly reachable but not indexed. Attaching `thehca.com.au`
+  and setting `SITE_LIVE=true` is the final launch step, not before.
+
+### Brand
+
+- **Name:** *Hidayah* (هداية), Arabic for guidance. **Tagline:** "Guided by care."
+- **Mark:** the Guiding Star — two interlaced squares (*khatam*), jade and gold. Reads as
+  a compass rose and a star; not a religious symbol.
+- **Palette:** jade (`#0F5C52` primary, `#0A3B34` dark), gold (`#D9A441` decorative only,
+  `#6B4C06` for accent text), sand (`#FAF7F2` background), ink (`#14211E` text). Every
+  text pairing is contrast-checked; gold-400 is never used for text.
+- **Type:** Fraunces for headings, Public Sans for everything else. 18px base, 14px floor.
+- **Voice:** plain English, short sentences, specific rather than reassuring. Say what we
+  won't do as clearly as what we will.
+- **Legal names:** "Hidayah Care Australia" in prose, "Hidayah Care Australia Pty Ltd"
+  beside the ABN. Never "Hidayah Health Care" — that name isn't registered.
+
+---
+
+## 8. Launch gates
+
+Nothing is delivered to a client until every item is done. Progress is tracked in
+`ROADMAP.md` and the Start Today Checklist.
+
+- [ ] Labour Hire Authority (1300 545 200) confirms whether a licence is needed, and one is
+      obtained if so
+- [ ] Public liability, professional indemnity and WorkSafe Victoria cover in place
+- [ ] PAYG withholding registration with the ATO
+- [ ] A lawyer has reviewed the contracts, SOPs and policies
+- [ ] Directors' resolution confirming either director may sign contracts
+- [ ] Privacy policy and website terms published, lawyer-reviewed
+- [ ] Care management platform chosen and set up; Xero and payroll set up with the correct
+      SCHADS classification
+- [ ] `enquire@thehca.com.au` working and Resend configured, so enquiries reach a person
+- [ ] Funding in place
+- [ ] First workers cleared for delivery under HCA-SOP-01
+- [ ] First provider agreement signed, and the provider has notified the Aged Care Quality
+      and Safety Commission of the arrangement
+
+**Before the domain goes live:** all of the above, no placeholder or unverified content
+published, and a manual accessibility pass (keyboard, screen reader, 200% zoom, an older
+Android phone).
+
+---
+
+## 9. Open decisions
+
+1. Thien's mobile number, for incident contact in the SOPs, deck and agreement.
+2. Funding amount, and when each director starts drawing pay.
+3. Gift limit for workers (policy suggests $30).
+4. Who handles a grievance about a director — the other director or an external HR adviser.
+5. After-hours backup contact for incidents.
+6. The exact suburbs or council areas covered.
+7. Which languages workers actually speak — the five named on the site are unverified.
+
+*The compliance content in this plan and the documents it refers to is a careful reading
+of public guidance, not legal advice.*

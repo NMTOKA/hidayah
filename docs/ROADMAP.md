@@ -96,7 +96,7 @@ on the site, all from `lib/site.ts`.
 ## Phase 3 — Site repositioning ✅ complete
 
 Corrected the site from "staffing agency" to "associated provider". See
-`docs/PLAN.md` for why the framing changed.
+`docs/PLAN.md` for the current business model.
 
 - [x] Restructure from consumer care provider to B2B
 - [x] `/staffing/*` → `/services/*`, with redirects
