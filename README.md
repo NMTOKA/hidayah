@@ -6,8 +6,8 @@ providers across Victoria.
 
 **Tagline:** Guided by care.
 
-The original approved plan — research, regulatory context, and the
-**pre-launch compliance checklist** — is at [`docs/PLAN.md`](docs/PLAN.md).
+The business and website plan — the model, pricing, growth stages, brand and
+**launch gates** — is at [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Progress tracker
 
