@@ -10,7 +10,34 @@ import { nav, site } from "@/lib/site";
 export function Header() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileTop, setMobileTop] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
+
+  /* The mobile menu is a fixed panel from the bottom of the header to the
+     bottom of the screen, scrolling on its own. It used to sit inside the
+     sticky header, so once the menu was taller than the screen its lower
+     items were unreachable and a swipe scrolled the page behind instead.
+     While it is open the page underneath is locked, and the panel's top is
+     re-measured on resize because the utility bar wraps on narrow screens. */
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function place() {
+      if (headerRef.current) setMobileTop(headerRef.current.getBoundingClientRect().bottom);
+    }
+    function onResize() {
+      if (window.matchMedia("(min-width: 80rem)").matches) setMobileOpen(false);
+      else place();
+    }
+    place();
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    window.addEventListener("resize", onResize);
+    return () => {
+      root.style.overflow = previous;
+      window.removeEventListener("resize", onResize);
+    };
+  }, [mobileOpen]);
 
   // Escape closes any open menu, and clicking outside closes desktop dropdowns.
   useEffect(() => {
@@ -147,12 +174,14 @@ export function Header() {
       </Container>
 
       {/* Mobile navigation — plain nested list, no custom widget.
-          Works with a screen reader and with JS disabled after hydration. */}
+          Works with a screen reader and with JS disabled after hydration.
+          Fixed and independently scrollable — see the effect above. */}
       {mobileOpen && (
         <nav
           id="mobile-nav"
           aria-label="Main (mobile)"
-          className="border-t border-sand-200 xl:hidden"
+          style={{ top: mobileTop }}
+          className="fixed inset-x-0 bottom-0 overflow-y-auto overscroll-contain border-t border-sand-200 bg-sand-50 xl:hidden"
         >
           <Container>
             <ul className="m-0 list-none p-0 py-4">
