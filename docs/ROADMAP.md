@@ -171,6 +171,12 @@ checks, and a registered provider doing due diligence will notice.
 - [x] **Insights** — rewritten for the registered-provider reader (9 Sep 2026). Three of the
       four were addressed to families choosing care and one described Hidayah as an
       "agency"; slugs changed, with redirects. The careers piece stays aimed at workers
+- [ ] **Torres Strait Islander flag** — the footer Acknowledgement of Country (added 18 Sep 2026)
+      shows the Aboriginal flag only. Its copyright is held by the Commonwealth and it may be
+      used on websites without permission. The Torres Strait Islander flag's copyright is held
+      by the Torres Strait Island Regional Council, which requires permission to reproduce it
+      (info@tsirc.qld.gov.au, credit to designer Bernard Namok). Once granted, add official
+      artwork beside `components/site/AboriginalFlag.tsx`
 - [ ] Photography — budget a half-day with real staff. Stock imagery is the fastest way to
       look like every other provider
 

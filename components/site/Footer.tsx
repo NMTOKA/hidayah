@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
+import { AboriginalFlag } from "@/components/site/AboriginalFlag";
 import { nav, legalNav, utilityNav, site } from "@/lib/site";
 
 export function Footer() {
@@ -70,12 +71,22 @@ export function Footer() {
         </div>
 
         {/* Acknowledgement of Country — standard practice for an
-            Australian care provider, and expected by government clients. */}
+            Australian care provider, and expected by government clients.
+            Wording supplied by the directors (18 Sep 2026). The flag has a
+            faint outline so its black half stays distinct on jade-900. */}
         <div className="border-t border-white/15 py-8">
-          <p className="prose-measure text-sm text-jade-100">
-            Hidayah Care Australia acknowledges the Traditional Custodians of the lands
-            on which we work and live, and pays respect to Elders past and present. We welcome
-            people of every faith, culture, language, ability, gender and sexuality.
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+            <AboriginalFlag className="h-10 w-auto shrink-0 rounded-sm ring-1 ring-white/30" />
+            <p className="prose-measure m-0 text-sm text-jade-100">
+              Hidayah Care Australia acknowledges the Traditional Owners of Country
+              throughout Australia, and their continuing connection to land, sea and
+              community. We pay our respects to them and their cultures, and to Elders
+              both past and present.
+            </p>
+          </div>
+          <p className="prose-measure mt-4 text-sm text-jade-100">
+            We welcome people of every faith, culture, language, ability, gender and
+            sexuality.
           </p>
           {/* States the associated provider relationship, which is accurate
               today. Licensing status is deliberately omitted until the
