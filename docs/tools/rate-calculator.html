@@ -1,0 +1,500 @@
+<title>Care Hour Economics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+
+<style>
+  :root {
+    --jade-900:#0A3B34; --jade-700:#0F5C52; --jade-500:#1A8574; --jade-100:#DCEDE8;
+    --gold-800:#6B4C06; --gold-700:#755206; --gold-400:#D9A441; --gold-100:#FBF1DC;
+    --ink-900:#14211E; --ink-600:#4A5A55;
+    --ground:#FAF7F2; --surface:#FFFFFF; --line:#EDE6DA;
+    --clay:#984424; --good:#1F6B4A;
+    --shadow: 0 1px 2px rgb(20 33 30 / .05), 0 4px 12px rgb(20 33 30 / .06);
+    --display:'Fraunces','Source Serif 4',Georgia,serif;
+    --body:'Public Sans',system-ui,-apple-system,sans-serif;
+    color-scheme: light;
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --jade-900:#DCEDE8; --jade-700:#7FC9B8; --jade-500:#1A8574; --jade-100:#123A34;
+      --gold-800:#EBC46A; --gold-700:#E0B75A; --gold-100:#2B2410;
+      --ink-900:#ECF1EF; --ink-600:#A9B8B3;
+      --ground:#0D1614; --surface:#151F1C; --line:#28352F;
+      --clay:#E89273; --good:#6FBF93;
+      --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 14px rgb(0 0 0 / .35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --jade-900:#DCEDE8; --jade-700:#7FC9B8; --jade-500:#1A8574; --jade-100:#123A34;
+    --gold-800:#EBC46A; --gold-700:#E0B75A; --gold-100:#2B2410;
+    --ink-900:#ECF1EF; --ink-600:#A9B8B3;
+    --ground:#0D1614; --surface:#151F1C; --line:#28352F;
+    --clay:#E89273; --good:#6FBF93;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 14px rgb(0 0 0 / .35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--ground); color: var(--ink-900);
+    font-family: var(--body); font-size: 17px; line-height: 1.6;
+    margin: 0; padding: 0 20px 80px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  header.top { padding: 40px 0 28px; border-bottom: 2px solid var(--line); margin-bottom: 28px; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold-800); margin: 0 0 10px;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4.5vw, 46px);
+    line-height: 1.1; margin: 0 0 12px; text-wrap: balance; color: var(--jade-900);
+  }
+  .sub { margin: 0; color: var(--ink-600); max-width: 62ch; font-size: 17px; }
+
+  h2 {
+    font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.2;
+    margin: 0 0 4px; color: var(--jade-900); text-wrap: balance;
+  }
+  h3 {
+    font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-600); margin: 26px 0 12px;
+  }
+  h3:first-of-type { margin-top: 0; }
+  .note { font-size: 14px; color: var(--ink-600); margin: 0 0 18px; }
+
+  .grid { display: grid; grid-template-columns: minmax(0,1fr) 400px; gap: 26px; align-items: start; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 24px;
+  }
+  .card + .card { margin-top: 22px; }
+
+  /* ---- inputs ---- */
+  .row { display: grid; grid-template-columns: 1fr 112px; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .row label { font-size: 15px; font-weight: 500; }
+  .row .hint { display: block; font-size: 13px; color: var(--ink-600); font-weight: 400; }
+  input[type="number"] {
+    width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; font-size: 16px;
+    font-variant-numeric: tabular-nums; text-align: right;
+    background: var(--ground); color: var(--ink-900);
+    border: 1px solid var(--line); border-radius: 7px;
+  }
+  input[type="number"]:focus-visible, button:focus-visible, .seg button:focus-visible {
+    outline: 3px solid var(--jade-500); outline-offset: 2px;
+  }
+  .seg { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .seg button {
+    flex: 1 1 auto; min-height: 44px; padding: 8px 14px; font: inherit; font-size: 15px; font-weight: 600;
+    background: var(--ground); color: var(--ink-900);
+    border: 1px solid var(--line); border-radius: 7px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--jade-700); border-color: var(--jade-700); color: var(--ground);
+  }
+  :root[data-theme="dark"] .seg button[aria-pressed="true"],
+  :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { color: #0D1614; }
+
+  /* ---- results ---- */
+  .results { position: sticky; top: 18px; }
+  .headline {
+    background: var(--jade-900); border-radius: 12px; padding: 22px 24px; margin-bottom: 0;
+  }
+  .headline .lab { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--gold-400); margin: 0; }
+  .headline .big {
+    font-family: var(--display); font-size: 52px; font-weight: 600; line-height: 1;
+    margin: 8px 0 2px; color: #FAF7F2; font-variant-numeric: tabular-nums;
+  }
+  .headline .cap { font-size: 14px; color: #DCEDE8; margin: 0; }
+  :root[data-theme="dark"] .headline, :root:not([data-theme="light"]) .headline { background: #08201C; }
+
+  .stack { margin: 0; padding: 0; list-style: none; }
+  .stack li {
+    display: flex; justify-content: space-between; gap: 14px;
+    padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px;
+  }
+  .stack li:last-child { border-bottom: 0; }
+  .stack .v { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .stack li.total { border-top: 2px solid var(--jade-700); border-bottom: 0; margin-top: 4px; padding-top: 12px; font-weight: 700; }
+  .stack li.sub2 { color: var(--ink-600); font-size: 14px; }
+
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 460px; }
+  th, td { text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; font-variant-numeric: normal; }
+  thead th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-600); font-weight: 700; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.em { font-weight: 700; color: var(--jade-900); }
+  .delta-up { color: var(--clay); font-weight: 600; }
+  .delta-down { color: var(--good); font-weight: 600; }
+
+  .flag {
+    background: var(--gold-100); border-left: 4px solid var(--gold-400);
+    padding: 14px 18px; border-radius: 0 8px 8px 0; font-size: 15px; margin: 0 0 22px;
+  }
+  .flag strong { color: var(--gold-800); }
+
+  pre.card-out {
+    background: var(--ground); border: 1px solid var(--line); border-radius: 8px;
+    padding: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; margin: 0 0 14px;
+    color: var(--ink-900);
+  }
+  button.copy {
+    min-height: 44px; padding: 10px 20px; font: inherit; font-weight: 600; font-size: 15px;
+    background: var(--jade-700); color: var(--ground); border: 0; border-radius: 7px; cursor: pointer;
+  }
+  :root[data-theme="dark"] button.copy, :root:not([data-theme="light"]) button.copy { color: #0D1614; }
+
+  footer.foot { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-600); }
+  footer.foot a { color: var(--jade-700); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Hidayah Care Australia · internal</p>
+    <h1>What an hour of care really costs</h1>
+    <p class="sub">
+      Change any input and every number below moves. Built on SCHADS Award costs, paid travel
+      time and realistic utilisation — so a rate you quote is a rate you can still deliver on
+      in twelve months.
+    </p>
+  </header>
+
+  <p class="flag">
+    <strong>Check the award rate before you quote.</strong> Rates change every July and depend on the
+    work performed, not the job title. Confirm the classification against the Fair Work Pay and
+    Conditions Tool. Defaults here are indicative for 2026–27 only.
+  </p>
+
+  <div class="grid">
+    <div>
+      <section class="card">
+        <h2>The worker</h2>
+        <p class="note">The base wage, and everything the law adds to it.</p>
+
+        <h3>Engagement</h3>
+        <div class="seg" role="group" aria-label="Engagement type">
+          <button type="button" data-eng="casual" aria-pressed="true">Casual <span aria-hidden="true">+25%</span></button>
+          <button type="button" data-eng="perm" aria-pressed="false">Permanent part-time</button>
+        </div>
+
+        <h3>Classification — Home Care Employee</h3>
+        <div class="seg" role="group" aria-label="Classification preset">
+          <button type="button" data-base="32.61" aria-pressed="true">L1 · $32.61</button>
+          <button type="button" data-base="36.22" aria-pressed="false">L2 · $36.22</button>
+          <button type="button" data-base="40.49" aria-pressed="false">L3 · $40.49</button>
+        </div>
+        <div class="row">
+          <label for="base">Base hourly rate
+            <span class="hint">Permanent, ordinary time, before loading</span></label>
+          <input type="number" id="base" value="32.61" step="0.01" min="0">
+        </div>
+
+        <h3>Statutory on-costs</h3>
+        <div class="row">
+          <label for="super">Superannuation <span class="hint">%</span></label>
+          <input type="number" id="super" value="12" step="0.1" min="0">
+        </div>
+        <div class="row">
+          <label for="wc">Workers compensation <span class="hint">% — get a real WorkSafe quote</span></label>
+          <input type="number" id="wc" value="2.5" step="0.1" min="0">
+        </div>
+        <div class="row">
+          <label for="pt">Payroll tax <span class="hint">% — 0 below the $1m Victorian threshold</span></label>
+          <input type="number" id="pt" value="0" step="0.05" min="0">
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>The work</h2>
+        <p class="note">Where the margin is actually won or lost.</p>
+        <div class="row">
+          <label for="util">Utilisation <span class="hint">% of paid hours that are billable</span></label>
+          <input type="number" id="util" value="88" step="1" min="20" max="100">
+        </div>
+        <div class="row">
+          <label for="visit">Visit length <span class="hint">hours — travel is spread across this</span></label>
+          <input type="number" id="visit" value="2" step="0.25" min="0.25">
+        </div>
+        <div class="row">
+          <label for="km">Distance between clients <span class="hint">km</span></label>
+          <input type="number" id="km" value="8" step="1" min="0">
+        </div>
+        <div class="row">
+          <label for="kmrate">Vehicle allowance <span class="hint">$ per km</span></label>
+          <input type="number" id="kmrate" value="0.99" step="0.01" min="0">
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>The business</h2>
+        <p class="note">Overhead per hour falls as volume rises. That is the argument for winning volume.</p>
+        <div class="row">
+          <label for="oh">Overhead <span class="hint">$ per billable hour</span></label>
+          <input type="number" id="oh" value="6" step="0.5" min="0">
+        </div>
+        <div class="row">
+          <label for="fixed">Annual fixed costs <span class="hint">$ — for the break-even below</span></label>
+          <input type="number" id="fixed" value="30000" step="1000" min="0">
+        </div>
+        <div class="row">
+          <label for="margin">Target margin <span class="hint">%</span></label>
+          <input type="number" id="margin" value="12" step="0.5" min="0">
+        </div>
+      </section>
+    </div>
+
+    <div class="results">
+      <div class="headline">
+        <p class="lab">Quote, weekday, ex GST</p>
+        <p class="big" id="out-quote">$0.00</p>
+        <p class="cap" id="out-gst">$0.00 including GST</p>
+      </div>
+      <section class="card" style="margin-top:14px">
+        <h3 style="margin-top:0">Cost per billable hour</h3>
+        <ul class="stack" id="out-stack"></ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:22px">
+    <h2>Rate card by day</h2>
+    <p class="note">
+      Award penalties apply to the wage, not to travel or overhead — so a Sunday rate is not
+      simply double. Quote one flat rate across seven days and weekday work subsidises the weekend.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Day</th><th>Penalty</th><th>Cost / hr</th><th>Quote ex GST</th><th>Inc GST</th></tr></thead>
+        <tbody id="out-days"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What if one thing changes</h2>
+    <p class="note">Each row changes a single input against your weekday quote above.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Scenario</th><th>Cost / hr</th><th>Change</th><th>Quote ex GST</th></tr></thead>
+        <tbody id="out-sens"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Break-even</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+        <tbody id="out-be"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin:16px 0 0">
+      One full-time worker delivers roughly 1,450 billable hours a year — 1,664 worked hours at
+      87% utilisation, after leave and public holidays.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Rate card to send</h2>
+    <p class="note">Paste into the email. Check every line before it goes.</p>
+    <pre class="card-out" id="out-text"></pre>
+    <button class="copy" type="button" id="copy">Copy rate card</button>
+    <span id="copied" hidden style="margin-left:12px;color:var(--good);font-weight:600">Copied</span>
+  </section>
+
+  <footer class="foot">
+    Assumptions and sources in <strong>docs/BUSINESS-MODEL.md</strong>. Permanent staff carry a
+    1.19× factor for annual leave, public holidays and personal leave; casuals carry the 25%
+    loading instead. GST applies — a subcontracted supply to a registered provider is generally
+    not GST-free (ATO). Verify award rates before quoting.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var LEAVE = 1.187;           // paid hours ÷ worked hours, permanent
+  var CASUAL_LOAD = 1.25;
+  var DAYS = [
+    ['Monday – Friday', 1.0, 'Ordinary'],
+    ['Saturday', 1.5, '150%'],
+    ['Sunday', 2.0, '200%'],
+    ['Public holiday', 2.5, '250%']
+  ];
+  var eng = 'casual';
+  var ids = ['base','super','wc','pt','util','visit','km','kmrate','oh','fixed','margin'];
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+  var money = function (n) {
+    return '$' + (isFinite(n) ? n : 0).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+
+  function model(o) {
+    var base = o.base * (eng === 'casual' ? CASUAL_LOAD : 1);
+    var wage = base * o.dayMult;
+    var onCost = wage * ((o.sup + o.wc + o.pt) / 100);
+    var leave = eng === 'perm' ? (wage + onCost) * (LEAVE - 1) : 0;
+    var paidHourCost = wage + onCost + leave;
+    var util = Math.max(o.util, 1) / 100;
+    var perBillable = paidHourCost / util;
+    var idle = perBillable - paidHourCost;
+    var travel = o.visit > 0 ? (o.km * o.kmrate) / o.visit : 0;
+    var cost = perBillable + travel + o.oh;
+    var quote = cost * (1 + o.margin / 100);
+    return {
+      wage: wage, onCost: onCost, leave: leave, idle: idle, travel: travel,
+      oh: o.oh, cost: cost, quote: quote, gst: quote * 1.1, marginDollars: quote - cost
+    };
+  }
+
+  function inputs(over) {
+    var o = {
+      base: num('base'), sup: num('super'), wc: num('wc'), pt: num('pt'),
+      util: num('util'), visit: num('visit'), km: num('km'), kmrate: num('kmrate'),
+      oh: num('oh'), margin: num('margin'), dayMult: 1
+    };
+    if (over) { for (var k in over) { o[k] = over[k]; } }
+    return o;
+  }
+
+  function render() {
+    var o = inputs();
+    var r = model(o);
+
+    $('out-quote').textContent = money(r.quote);
+    $('out-gst').textContent = money(r.gst) + ' including GST';
+
+    var rows = [
+      ['Wage — ' + (eng === 'casual' ? 'casual, incl. 25% loading' : 'permanent, ordinary time'), r.wage, ''],
+      ['Super, workers comp, payroll tax', r.onCost, ''],
+      ['Leave and public holidays', r.leave, eng === 'perm' ? '' : 'sub2'],
+      ['Paid time that is not billable', r.idle, ''],
+      ['Vehicle allowance', r.travel, ''],
+      ['Overhead', r.oh, ''],
+      ['Cost per billable hour', r.cost, 'total'],
+      ['Margin at ' + o.margin + '%', r.marginDollars, 'sub2']
+    ];
+    $('out-stack').innerHTML = rows.map(function (row) {
+      if (row[0] === 'Leave and public holidays' && eng !== 'perm') {
+        return '<li class="sub2"><span>Leave and public holidays</span><span class="v">n/a — casual</span></li>';
+      }
+      return '<li class="' + row[2] + '"><span>' + row[0] + '</span><span class="v">' + money(row[1]) + '</span></li>';
+    }).join('');
+
+    $('out-days').innerHTML = DAYS.map(function (d) {
+      var x = model(inputs({ dayMult: d[1] }));
+      return '<tr><td>' + d[0] + '</td><td>' + d[2] + '</td><td>' + money(x.cost) +
+        '</td><td class="em">' + money(x.quote) + '</td><td>' + money(x.gst) + '</td></tr>';
+    }).join('');
+
+    var baseCost = r.cost;
+    var scenarios = [
+      ['1-hour visits instead of ' + o.visit + 'h', { visit: 1 }],
+      ['3-hour visits', { visit: 3 }],
+      ['Utilisation drops to 70%', { util: 70 }],
+      ['Utilisation reaches 92%', { util: 92 }],
+      ['Double the distance between clients', { km: o.km * 2 }],
+      ['Volume halves overhead per hour', { oh: o.oh / 2 }]
+    ];
+    $('out-sens').innerHTML = scenarios.map(function (s) {
+      var x = model(inputs(s[1]));
+      var d = x.cost - baseCost;
+      var cls = d > 0.005 ? 'delta-up' : (d < -0.005 ? 'delta-down' : '');
+      var sign = d > 0 ? '+' : (d < 0 ? '−' : '');
+      return '<tr><td>' + s[0] + '</td><td>' + money(x.cost) + '</td><td class="' + cls + '">' +
+        (Math.abs(d) < 0.005 ? '—' : sign + money(Math.abs(d)).replace('$', '$')) +
+        '</td><td class="em">' + money(x.quote) + '</td></tr>';
+    }).join('');
+
+    var fixed = num('fixed');
+    var perHr = r.marginDollars;
+    var hours = perHr > 0 ? fixed / perHr : Infinity;
+    $('out-be').innerHTML = [
+      ['Margin per billable hour', money(perHr)],
+      ['Billable hours to cover fixed costs', isFinite(hours) ? Math.ceil(hours).toLocaleString('en-AU') + ' hours' : 'never at this margin'],
+      ['That is, per week', isFinite(hours) ? Math.ceil(hours / 48).toLocaleString('en-AU') + ' hours (48 working weeks)' : '—'],
+      ['Full-time workers needed, fully booked', isFinite(hours) ? (hours / 1450).toFixed(1) : '—'],
+      ['Revenue at that volume, ex GST', isFinite(hours) ? money(hours * r.quote) : '—']
+    ].map(function (x) {
+      return '<tr><td>' + x[0] + '</td><td class="em">' + x[1] + '</td></tr>';
+    }).join('');
+
+    var d1 = model(inputs({ dayMult: 1 })), d2 = model(inputs({ dayMult: 1.5 })),
+        d3 = model(inputs({ dayMult: 2 })), d4 = model(inputs({ dayMult: 2.5 }));
+    $('out-text').textContent =
+      'HIDAYAH CARE AUSTRALIA — INDICATIVE RATES\n' +
+      'ABN 68 701 505 857 · all rates EXCLUDE GST; GST applies\n' +
+      '\n' +
+      'Monday to Friday      ' + money(d1.quote) + ' per hour\n' +
+      'Saturday              ' + money(d2.quote) + ' per hour\n' +
+      'Sunday                ' + money(d3.quote) + ' per hour\n' +
+      'Public holidays       ' + money(d4.quote) + ' per hour\n' +
+      '\n' +
+      'Terms\n' +
+      '· Minimum booking ' + o.visit + ' hours\n' +
+      '· Travel included within the agreed service area; charged beyond it\n' +
+      '· Cancellations inside 24 hours are billable — our staff are still paid\n' +
+      '· Rates reviewed each July in line with the SCHADS Award increase\n' +
+      '· Payment terms 14 days\n' +
+      '\n' +
+      'Quoted ' + new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }) +
+      '. Valid 30 days.';
+
+    try { localStorage.setItem('hidayah-rates', JSON.stringify({ eng: eng, v: ids.map(num) })); } catch (e) {}
+  }
+
+  try {
+    var saved = JSON.parse(localStorage.getItem('hidayah-rates') || 'null');
+    if (saved && saved.v && saved.v.length === ids.length) {
+      eng = saved.eng === 'perm' ? 'perm' : 'casual';
+      ids.forEach(function (id, i) { $(id).value = saved.v[i]; });
+      document.querySelectorAll('[data-eng]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.eng === eng));
+      });
+    }
+  } catch (e) {}
+
+  ids.forEach(function (id) { $(id).addEventListener('input', render); });
+
+  document.querySelectorAll('[data-eng]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      eng = b.dataset.eng;
+      document.querySelectorAll('[data-eng]').forEach(function (x) {
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-base]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('base').value = b.dataset.base;
+      document.querySelectorAll('[data-base]').forEach(function (x) {
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      render();
+    });
+  });
+
+  $('copy').addEventListener('click', function () {
+    var t = $('out-text').textContent;
+    var done = function () {
+      var c = $('copied'); c.hidden = false;
+      setTimeout(function () { c.hidden = true; }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, done);
+    } else { done(); }
+  });
+
+  render();
+})();
+</script>
