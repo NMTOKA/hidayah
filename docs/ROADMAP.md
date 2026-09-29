@@ -17,6 +17,10 @@
 | **Repo** | `NMTOKA/hidayah` (private) → auto-deploys `main` to Vercel production |
 
 **Current phase:** pre-launch. The site is complete enough to launch; the business is not.
+As at 29 Sep 2026 there are **no workers engaged, no insurance bound and no provider
+partnerships**, so Hidayah cannot yet deliver an hour of care. The economics, the standard
+commercial terms and the path to a first shift are in `docs/BUSINESS-MODEL.md`; provider
+due-diligence answers are in `docs/PARTNER-FAQ.md`.
 
 > ⚠️ **The production deployment is public.** `https://hidayah-jade.vercel.app` returns 200 to
 > anyone — this Vercel plan cannot apply Vercel Authentication to production, so the
@@ -57,7 +61,12 @@ arrangements usually look like the latter.
       licence line from the footer
 - [ ] Confirm which services we deliver appear on the **Aged Care Service List** — the
       associated provider definition only bites for services on that list
-- [ ] 💰 Professional indemnity and public liability insurance appropriate to care delivery
+- [ ] 🔴 💰 **Professional indemnity and public liability insurance**, plus WorkSafe Victoria
+      workers compensation registration before anyone is employed. **Nothing can be delivered
+      until this is bound** — a first provider approach arrived 29 Sep 2026 and could not be
+      answered with a capacity offer because of it. Fastest item on the critical path: a
+      broker can usually bind in 2–5 business days. See `docs/BUSINESS-MODEL.md`,
+      "From zero to the first shift"
 - [ ] 💰 Legal review of a **subcontract template** for registered provider agreements —
       scope, worker screening, Code of Conduct, incident reporting, indemnities
 

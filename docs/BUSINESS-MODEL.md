@@ -288,6 +288,111 @@ Three things to do about it:
 
 ---
 
+## From zero to the first shift
+
+As at **29 September 2026**: no workers engaged, no insurance bound, no provider partnerships.
+Hidayah cannot currently deliver an hour of care. This is the critical path to being able to
+say yes — ordered by dependency, not by preference.
+
+### The order matters
+
+```
+Insurance quotes  ─┐
+WorkCover register ├─→  Recruit  →  Screen & induct  →  First shift
+Volume indication ─┘     (1–2 wks)     (2–4 wks)
+   (from provider)
+```
+
+**Nothing starts before insurance is at least quoted**, and **no shift happens before it is
+bound**. Delivering care in someone's home uninsured is not a risk to be managed; it is the
+one thing that can end the company and follow the directors personally.
+
+### 1. Insurance — days, not weeks
+
+| Cover | Typical requirement | Indicative annual cost |
+|---|---|---|
+| Public liability | $10m–$20m | $1,500 – $3,500 |
+| Professional indemnity | $5m–$10m | $800 – $2,500 |
+| WorkSafe VIC workers compensation | mandatory once employing | ~2.5% of wages |
+
+> ⚠️ Ranges only, for budgeting. **Get three broker quotes** — aged care and disability is a
+> specialist class and a general broker will either overprice it or write the wrong policy.
+> Use a broker who has placed community care before, and tell them you are an associated
+> provider subcontracting to registered providers. The policy wording matters more than the
+> premium.
+
+A broker can usually bind cover in **2–5 business days**. This is the fastest item on the list
+and the one that unblocks everything else — start it today.
+
+**WorkCover registration** is separate and mandatory in Victoria once you employ and expect
+rateable remuneration above the registration threshold. Register before the first shift, not
+after. Confirm the current threshold and timeframe with WorkSafe directly.
+
+### 2. Recruitment — 1–2 weeks to offer, and easier with a contract in hand
+
+The chicken-and-egg: you recruit better against real demand, and you win demand by having
+workers. The way out is to **ask the provider for an indication of suburbs, service types and
+weekly hours**, then recruit against it. That is exactly what the reply in
+`PARTNER-FAQ.md` asks for.
+
+Recruit **casuals first**. No guaranteed hours means no idle-time risk while volume is
+uncertain, and you convert the good ones to permanent part-time the moment a provider commits
+to recurring volume. Two to three workers is enough to start — one primary and one backup per
+client, which is what you are promising.
+
+Budget per worker before they earn anything: police or NDIS screening check, induction time
+(paid), training, PPE — roughly **$150–$250** plus paid induction hours.
+
+### 3. Screening — the long pole, 2–4 weeks
+
+| Check | Typical turnaround |
+|---|---|
+| National police check (VIC) | 1–10 business days |
+| NDIS Worker Screening Check | up to 4 weeks, sometimes longer |
+| Reference checks, right to work, qualifications | days |
+
+**This is what sets the start date.** A worker without a verified check must not attend — under
+the Aged Care Act 2024 your workers count as the provider's workers, so a screening gap is
+their compliance failure as much as yours. Never let a start date pressure you past this.
+
+Confirm current turnaround times before promising a date, and promise a date you can beat.
+
+### 4. Working capital — the part that is easy to forget
+
+You pay staff weekly or fortnightly; a provider pays on 14–30 day terms. Before the first
+invoice clears you are funding wages out of your own pocket.
+
+At 40 hours a week and roughly $50/hour of wage cost, a 30-day gap is about **$8,600** of
+working capital for one modest contract — and it grows as you grow. Hold at least **two pay
+cycles** in reserve before committing to volume.
+
+### Realistic timeline
+
+| Week | What happens |
+|---|---|
+| 0 | Send the honest reply. Start insurance quotes the same day |
+| 1 | Insurance bound, certificates issued. WorkCover registered. Advertise roles |
+| 2–3 | Interview, reference, make offers. Lodge screening checks |
+| 3–5 | Screening returns. Induct and train. Confirm start date with the provider |
+| 5–6 | First shift, small: one or two clients, one suburb |
+| 10 | Four-week review with the provider. Scale or stop |
+
+**3–6 weeks** is honest. Say that, then beat it.
+
+### What this opportunity is actually worth
+
+Do not take it for the money — the first contract is about **covering overhead** and earning a
+reference. Two workers delivering 40 billable hours a week at a $7.50/hour margin is roughly
+**$15,000 a year** of contribution. That will not pay anybody a salary. What it buys is a
+provider who will take a reference call, which is the thing standing between you and the
+second contract, and the third.
+
+Price it to be sustainable, not to win. A rate you cannot deliver on for twelve months is
+worse than no contract, because failing mid-contract is how a small provider becomes
+unreferenceable.
+
+---
+
 ## What is still unknown
 
 These change the numbers and none of them can be resolved from a desk:

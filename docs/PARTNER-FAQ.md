@@ -162,93 +162,156 @@ Naming the Commission yourself signals you know the obligation is theirs and you
 compromise it.
 
 ---
-
 ## Part 2 — The reply
 
-Subject: **Hidayah Care Australia — information for partnership assessment (ABN 68 701 505 857)**
+> **Read this first.** As at 29 September 2026 Hidayah has **no workers engaged, no insurance
+> bound, and no existing provider partnerships**. That means Hidayah **cannot currently
+> deliver a single hour of care**, and the reply below is written for that reality.
+>
+> Do not send a reply that implies capacity. The risk is not losing this opportunity — it is
+> winning it, being unable to staff a visit, and leaving an older person without care while
+> uninsured. In a market this small that ends the company's reputation before it has one.
+>
+> The version further down (**"Once you can deliver"**) is the one to send when insurance is
+> bound and workers are screened.
+
+### The honest reply — send this one now
+
+It is short on purpose. It answers everything that is verifiable today, is candid about what
+is not, and ends with a question that converts the weakness into the next step.
+
+Subject: **Hidayah Care Australia — response to your information request (ABN 68 701 505 857)**
 
 > Dear [NAME],
 >
-> Thank you for the detailed questions — they make it easy to give you a straight answer.
+> Thank you for the detailed questions. Rather than send you a document that reads well and
+> does not survive checking, I want to be straight with you about where we are.
 >
-> **1. Company background.** Hidayah Care Australia Pty Ltd, ABN 68 701 505 857, registered
-> for GST. We are an associated provider under the Aged Care Act 2024: we deliver funded aged
-> care services on behalf of registered providers under written subcontract, using our own
-> workers under our own supervision. We hold no registration of our own and do not claim to —
-> you would keep the registration, the funding and the client relationship.
+> **Hidayah Care Australia Pty Ltd is a new company** — ABN 68 701 505 857, registered for
+> GST, trading as an associated provider under the Aged Care Act 2024. We are currently
+> establishing our workforce and placing our insurances. That means I cannot today give you a
+> worker count, a certificate of currency, or a reference from an existing provider, and I am
+> not going to pretend otherwise.
 >
-> We are a **new company** — [OPERATING SINCE] — and I would rather tell you that directly.
-> Practically it means you would have genuine available capacity and direct access to me
-> rather than an account manager. It does not mean untrained or uninsured: every worker is
-> screened and credentialed before a first shift and I can evidence that for any worker at any
-> time. [IF NO PARTNERSHIPS: You would be our first provider partnership, which is exactly why
-> I would suggest starting small — see the end of this email.]
+> What I can tell you now:
 >
-> **2. Service coverage.** We deliver across [SUBURBS/REGION], within approximately [X] km of
-> [BASE SUBURB]. Work outside that area is possible by arrangement and priced separately. We
-> would rather tell you honestly that a suburb is outside reliable coverage than accept a
-> referral and miss visits.
+> **Our model.** We deliver funded aged care services on behalf of registered providers under
+> written subcontract, using our own workers under our own supervision. You would keep the
+> registration, the funding and the client relationship. We hold no registration of our own
+> and will never claim to. Under the Aged Care Act 2024 our workers would be treated as your
+> workers, so every one of them is screened and credentialed before a first shift and we can
+> evidence that for any worker at any time — that obligation sits with you, and we take it
+> seriously on your behalf.
 >
-> **3. Pricing.** Our rates are quoted **excluding GST, and GST applies** — a subcontracted
-> supply to a registered provider is generally not GST-free, though it should be neutral for
-> you as an input tax credit.
+> **Coverage.** We are based in Melbourne's north. We intend to deliver in a tight cluster of
+> suburbs rather than claim a coverage area we cannot staff consistently — travel between
+> clients is paid working time and a spread-out run is how subcontractors end up missing
+> visits.
 >
-> Rather than quote a blind hourly rate, I would prefer to give you a written rate card you
-> can hold for twelve months. If you can tell me the service types, the suburbs and the likely
-> weekly hours, you will have it within two business days. Our standard commercial terms are:
+> **Pricing.** Rates are quoted excluding GST, and GST applies — a subcontracted supply to a
+> registered provider is generally not GST-free, though it should be neutral for you as an
+> input tax credit. Our standard terms would be: minimum 2-hour booking; separate Saturday,
+> Sunday and public holiday rates reflecting award penalty rates; travel included within the
+> agreed service area; cancellations inside 24 hours billable; rates reviewed each July with
+> the SCHADS Award; payment terms 14 days.
 >
-> - Minimum booking: 2 hours
-> - Separate rates for Saturday, Sunday and public holidays, reflecting award penalty rates
-> - Travel included within the service area; charged separately beyond it
-> - Cancellations with less than 24 hours' notice are billable — our staff are still paid
-> - Rates reviewed annually each July, in line with the SCHADS Award increase
-> - Payment terms: 14 days
+> **Insurance.** Public liability, professional indemnity and WorkSafe Victoria workers
+> compensation are being placed now. I will send certificates of currency the moment they
+> issue, and we will not accept a shift before they are in place.
 >
-> **4. Workforce and capacity.** We currently have [N] workers available, covering
-> [AVAILABILITY]. We could take on approximately **[N] service hours per week** immediately —
-> that is what we can staff comfortably, not our theoretical maximum. Notice to commence is
-> [1–2 WEEKS] for matching and screening verification.
+> **What would help me most.** Recruiting well means recruiting against real demand rather
+> than a guess. If you can give me an indication — the suburbs, the service types and the
+> likely weekly hours you would want covered — I will recruit and screen specifically for
+> that, and come back to you with a firm start date, named workers and their credentials,
+> and a written rate card. Realistically that is **[3–6 WEEKS]** from the point I know what
+> you need.
 >
-> On absence cover: every client has a named primary worker and a named backup who has already
-> met them. If the primary is unavailable the backup attends. If neither can, you hear from me
-> **before** the visit window opens, not after.
+> If your need is immediate, I would understand entirely, and I would still welcome the
+> conversation for when your next gap appears. If it is not immediate, I would suggest we
+> start small when we do start — one or two clients in a single suburb for four weeks,
+> reviewed against whatever measures matter to you.
 >
-> **5. Worker capabilities.** Our workers hold [QUALIFICATIONS], with [SCREENING CHECKS]
-> verified before a first shift and tracked to expiry. All complete Aged Care Code of Conduct
-> training, manual handling, infection control and food safety, and are trained to recognise
-> and report a change in a client's condition. Languages other than English currently spoken
-> across our team: **[LANGUAGES]**.
->
-> I can provide a compliance summary for any worker on request, in a form you can put in front
-> of an assessor.
->
-> **6. Insurance.** [Public liability $Xm, professional indemnity $Xm, and workers compensation
-> through WorkSafe Victoria. Certificates of currency are attached.] / [Cover is being placed
-> now and certificates will follow by DATE.]
->
-> **7. Service delivery.** For domestic assistance our workers use the client's own cleaning
-> products and equipment — it avoids problems with preferences, allergies and cross-property
-> hygiene. Our workers carry their own PPE and cloths. If you would prefer we supply products,
-> we can price that.
->
-> Every visit is recorded: worker, start and finish time, tasks completed and anything of note.
-> Those records are available to you directly. Incidents are reported to you the same day with
-> a written report within 24 hours, into your incident management process. Complaints come to
-> you, and we tell clients they may also go to the Aged Care Quality and Safety Commission
-> directly — we would never make that difficult.
->
-> **A suggestion.** Rather than ask you to take a new supplier on trust, I would propose
-> starting with **one or two clients in a single suburb for four weeks**, reviewed at the end
-> against whatever measures matter to you — visit reliability, client feedback, record quality.
-> If it works, we scale. If it does not, you have risked very little.
->
-> I have attached [COMPANY PROFILE / CERTIFICATES]. I am happy to talk any time this week — my
-> direct number is 0435 632 118.
+> Either way, thank you for setting out clearly what you need from a delivery partner. It is
+> a more useful brief than most.
 >
 > Kind regards,
 > [NAME]
 > [ROLE], Hidayah Care Australia Pty Ltd
 > ABN 68 701 505 857 · 0435 632 118 · nazirm@thehca.com.au
+
+**Why it is built this way**
+
+- **Candour is the only asset you have that a bigger competitor does not.** A provider's real
+  fear is a subcontractor who over-promises. Saying "I am not going to pretend otherwise" in
+  the first paragraph does more for credibility than three pages of capability claims.
+- **It answers six of their seven questions properly.** Model, coverage, pricing, GST, terms
+  and compliance posture are all real answers. Only workforce and insurance are pending, and
+  both have dates.
+- **It ends with an ask that helps them.** Providers know recruitment follows demand. Being
+  asked for a volume indication is normal; it also tells you whether this is a real
+  opportunity or a form letter.
+- **It gives them an easy exit** — which, counter-intuitively, makes a reply more likely. A
+  provider who does not have to let you down gently will usually answer.
+
+**Before you send it:** fill in `[NAME]`, `[ROLE]` and `[3–6 WEEKS]`. Pick a lead time you can
+hold and then beat, and start the insurance the same day you send this — the sentence about
+certificates has to be true.
+
+### Once you can deliver — the full version
+
+Send this when insurance is bound and at least two workers are screened and inducted. Keep
+every commercial term from the short reply; they do not change.
+
+Subject: **Hidayah Care Australia — capacity available from [DATE] (ABN 68 701 505 857)**
+
+> Dear [NAME],
+>
+> Following my earlier email — we are now in a position to deliver, and I wanted to come back
+> to you with the specifics you asked for.
+>
+> **1. Company background.** Hidayah Care Australia Pty Ltd, ABN 68 701 505 857, registered
+> for GST. An associated provider under the Aged Care Act 2024: we deliver funded services on
+> behalf of registered providers under written subcontract, using our own workers under our
+> own supervision. You would be our first provider partnership, which means genuine available
+> capacity and direct access to me rather than an account manager.
+>
+> **2. Service coverage.** [SUBURBS], within approximately [X] km of [BASE SUBURB]. Outside
+> that area by arrangement and priced separately.
+>
+> **3. Pricing.** Rate card attached. All rates exclude GST; GST applies. Minimum 2-hour
+> booking; separate weekend and public holiday rates reflecting award penalties; travel
+> included within the service area; cancellations inside 24 hours billable; rates reviewed
+> each July in line with the SCHADS Award; payment terms 14 days.
+>
+> **4. Workforce and capacity.** [N] workers, available [AVAILABILITY]. We can take
+> **[N] service hours per week** from [DATE] — that is what we can staff comfortably, not our
+> theoretical maximum. Every client has a named primary worker and a named backup who has met
+> them; if neither can attend you hear from me before the visit window opens, not after.
+>
+> **5. Worker capabilities.** [QUALIFICATIONS], with [SCREENING CHECKS] verified before a
+> first shift and tracked to expiry. All complete Aged Care Code of Conduct training, manual
+> handling, infection control and food safety, and are trained to recognise and report a
+> change in a client's condition. Languages other than English currently spoken: [LANGUAGES].
+> I can provide a compliance summary for any worker on request, in a form you can put in front
+> of an assessor.
+>
+> **6. Insurance.** Public liability $[X]m, professional indemnity $[X]m, and workers
+> compensation through WorkSafe Victoria. Certificates of currency attached.
+>
+> **7. Service delivery.** For domestic assistance our workers use the client's own products
+> and equipment — it avoids problems with preferences, allergies and cross-property hygiene —
+> and carry their own PPE and cloths. We can price supplying products if you prefer. Every
+> visit is recorded: worker, start and finish, tasks completed, anything of note, available to
+> you directly. Incidents reach you the same day with a written report inside 24 hours, into
+> your incident process. Complaints come to you, and we tell clients they may go to the Aged
+> Care Quality and Safety Commission directly.
+>
+> **Starting small.** One or two clients in a single suburb for four weeks, reviewed at the end
+> against visit reliability, client feedback and record quality. If it works we scale; if it
+> does not, you have risked very little.
+>
+> Kind regards,
+> [NAME]
 
 ---
 
