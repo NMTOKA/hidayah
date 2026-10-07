@@ -267,8 +267,10 @@ to us, and self- or plan-managed participants who come to us directly (`/ndis/fo
 - [ ] Accessibility pass: keyboard, VoiceOver/NVDA, 200% zoom, older Android device
 - [ ] Languages named on the homepage and `/services/culturally-responsive-care` confirmed
       against the actual workforce, or cut
-- [ ] No service advertised that we do not deliver — domestic assistance only until that
-      changes
+- [ ] No service advertised that we do not deliver. As of 7 Oct 2026 that means domestic
+      assistance / household tasks, personal care and community access — and **not**
+      supported independent living, nursing, residential delivery, SDA, behaviour support
+      or anything involving restrictive practices
 - [ ] Then, and only then: attach the domain in Vercel and set `SITE_LIVE=true`
 
 ---
@@ -280,7 +282,7 @@ to us, and self- or plan-managed participants who come to us directly (`/ndis/fo
 - [x] ABN verified against the ABR — checksum valid, entity confirmed
 - [x] Renamed to match the ABR record. "Hidayah Health Care Australia" was registered to
       nobody; pairing it with the ABN would have been misleading
-- [x] Next.js 16 + Tailwind v4, block-driven content model, 36 pages
+- [x] Next.js 16 + Tailwind v4, block-driven content model, 38 pages
 - [x] Neon Postgres in `ap-southeast-2` (Sydney) — health information stays onshore
 - [x] Three forms with Zod validation, explicit consent, honeypot, and `notified_at` audit
 - [x] Email layer — templates, per-stream routing, complaint escalation with regulator
