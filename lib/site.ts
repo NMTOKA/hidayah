@@ -74,7 +74,28 @@ export const site = {
   labourHireApplies: null as boolean | null,
   /** Accurate today, and the thing providers actually need to know. */
   associatedProviderStatement:
-    "An associated provider under the Aged Care Act 2024. We deliver domestic assistance on behalf of registered aged care providers.",
+    "An associated provider under the Aged Care Act 2024. We deliver aged care services on behalf of registered providers, and NDIS supports for participants and the providers who engage us.",
+  /**
+   * NDIS registration with the Quality and Safeguards Commission.
+   *
+   * "applied" until the Commission grants it. Never state or imply
+   * registration before then — a provider checking the register will find
+   * nothing, and it is the fastest way to lose a partnership.
+   *
+   * ⚠️ Registration is NOT optional for every support. Since 1 July 2026
+   * supported independent living requires registration regardless of how a
+   * participant's plan is managed, and the transition pathway covers only
+   * providers already delivering SIL before that date — which cannot
+   * include us (ABN active 18 Aug 2026). So no SIL until this is granted;
+   * the page is written and parked in `draftServicePages`.
+   *
+   * Until then we work with self- and plan-managed participants on supports
+   * that do not require registration, and as a subcontractor to registered
+   * providers.
+   */
+  ndisRegistration: "applied" as "applied" | "registered" | null,
+  /** Set once granted. Null while `ndisRegistration` is "applied". */
+  ndisRegistrationNumber: null as string | null,
 } as const;
 
 export type NavItem = {
@@ -90,19 +111,29 @@ export const nav: NavItem[] = [
     href: "/services",
     children: [
       {
-        label: "How we work together",
-        href: "/services/how-we-work-together",
-        description: "The subcontract relationship, and who carries what",
+        label: "Domestic assistance & household tasks",
+        href: "/services/domestic-assistance",
+        description: "Cleaning, laundry and a safe home — aged care and NDIS",
       },
       {
-        label: "Domestic assistance",
-        href: "/services/domestic-assistance",
-        description: "Cleaning, laundry and a safe home for your clients",
+        label: "Personal care",
+        href: "/services/personal-care",
+        description: "Showering, dressing, mobility and daily living support",
+      },
+      {
+        label: "Community access & social support",
+        href: "/services/community-access",
+        description: "Appointments, shopping and getting out of the house",
       },
       {
         label: "Culturally responsive care",
         href: "/services/culturally-responsive-care",
-        description: "Matched to your clients' language, faith and preferences",
+        description: "Matched to language, faith and gender preferences",
+      },
+      {
+        label: "How we work together",
+        href: "/services/how-we-work-together",
+        description: "The subcontract relationship, and who carries what",
       },
       {
         label: "How we evidence compliance",
@@ -111,10 +142,31 @@ export const nav: NavItem[] = [
       },
     ],
   },
-  /* One partner type while we deliver domestic assistance only, so this
-     links straight to it. Residential and disability pages are parked in
-     `draftSectorPages` (content/pages/sectors.ts). */
-  { label: "Who we partner with", href: "/sectors/home-care-providers" },
+  /* Two audiences now. Providers who subcontract to us, and NDIS
+     participants who come to us directly — they need different pages and
+     a different voice, so they get separate entries rather than one page
+     trying to address both. */
+  {
+    label: "Partners",
+    href: "/sectors",
+    children: [
+      {
+        label: "Home care providers",
+        href: "/sectors/home-care-providers",
+        description: "Support at Home and CHSP delivery capacity",
+      },
+      {
+        label: "Disability providers",
+        href: "/sectors/disability-providers",
+        description: "NDIS providers subcontracting support delivery",
+      },
+    ],
+  },
+  {
+    label: "For participants",
+    href: "/ndis/for-participants",
+    description: "NDIS participants and families — come to us directly",
+  },
   {
     label: "Careers",
     href: "/careers",

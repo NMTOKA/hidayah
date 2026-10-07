@@ -16,14 +16,14 @@ export const homePage: PageDoc = {
   slug: "",
   title: "Hidayah Care Australia — Guided by care",
   description:
-    "We deliver domestic assistance to older people on behalf of registered aged care providers in Melbourne's north, as an associated provider under the Aged Care Act 2024.",
+    "We deliver domestic assistance, personal care and community access on behalf of registered aged care and NDIS providers in Melbourne's north — and directly for self- and plan-managed NDIS participants.",
   blocks: [
     {
       _type: "hero",
-      eyebrow: "Domestic assistance · Associated provider",
-      heading: "Domestic assistance you can account for.",
+      eyebrow: "Aged care & NDIS · Melbourne's north",
+      heading: "Support you can account for.",
       body:
-        "We deliver domestic assistance to your clients on your behalf, under a written subcontract, using our own workers under our own supervision. You keep the registration, the funding and the client relationship. We make sure the delivery never becomes a compliance problem for you.",
+        "We deliver aged care services and NDIS supports on your behalf, under a written subcontract, using our own workers under our own supervision. You keep the registration, the funding and the client relationship. We make sure the delivery never becomes a compliance problem for you.",
       primary: { href: "/contact", label: "Discuss a partnership" },
       secondary: {
         href: "/services/how-we-work-together",
@@ -61,21 +61,28 @@ export const homePage: PageDoc = {
       id: "what",
       heading: "What we deliver",
       intro:
-        "One service, done properly: domestic assistance for older people living in their own homes.",
+        "Three supports, in people's own homes and communities. The same workers and the same standard whether the funding comes through aged care or the NDIS.",
       cards: [
         {
-          audience: "Our service",
-          title: "Domestic assistance",
+          audience: "Aged care & NDIS",
+          title: "Domestic assistance & household tasks",
           href: "/services/domestic-assistance",
           description:
             "Cleaning, laundry, changing linen and keeping the home safe — by a consistent worker who notices when something changes.",
         },
         {
-          audience: "Who we work with",
-          title: "Home care providers",
-          href: "/sectors/home-care-providers",
+          audience: "Aged care & NDIS",
+          title: "Personal care",
+          href: "/services/personal-care",
           description:
-            "Support at Home and CHSP providers with clients waiting on domestic assistance.",
+            "Showering, dressing, grooming and mobility support — gender-matched from the start, so nobody has to ask.",
+        },
+        {
+          audience: "Aged care & NDIS",
+          title: "Community access",
+          href: "/services/community-access",
+          description:
+            "Appointments, shopping and social participation — the things people stop doing when getting there gets hard.",
         },
         {
           audience: "Where we differ",
@@ -152,10 +159,20 @@ export const homePage: PageDoc = {
       ],
     },
     {
+      _type: "richText",
+      id: "participants",
+      heading: "An NDIS participant, or a family member?",
+      tone: "jade-tint",
+      paragraphs: [
+        "Most of this site is written for the organisations who subcontract delivery to us. If you are a participant or a family member, you do not need any of that.",
+        "If your plan is self-managed or plan-managed you can come to us directly. Call us on 0435 632 118 and tell us what is hard at the moment, or read the page written for you.",
+      ],
+    },
+    {
       _type: "ctaBand",
-      heading: "Clients waiting on domestic assistance?",
+      heading: "Clients or participants waiting on support?",
       body:
-        "Tell us the suburbs and the number of visits. We will tell you honestly what we can deliver — including when the answer is no.",
+        "Tell us the suburbs and the pattern. We will tell you honestly what we can deliver — including when the answer is no.",
       primaryLabel: "Discuss a partnership",
     },
   ],

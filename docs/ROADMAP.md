@@ -220,6 +220,31 @@ checks, and a registered provider doing due diligence will notice.
 
 ---
 
+## Phase 2b — NDIS (added 7 Oct 2026)
+
+We now deliver both aged care and NDIS supports. Two audiences: providers who subcontract
+to us, and self- or plan-managed participants who come to us directly (`/ndis/for-participants`).
+
+- [x] Site restructured for both streams — services, partners hub, disability providers page,
+      participant page, homepage, nav, footer, contact form, governance page
+- [x] Live services: domestic assistance / household tasks, personal care, community access
+- [~] 🔴 **NDIS registration** — application lodged with the Quality and Safeguards
+      Commission, not granted. `site.ndisRegistration` is `"applied"`. Set it to
+      `"registered"` with the number once granted, and update `/about/quality-and-safety`
+- [ ] 🔴 **No supported independent living until registration is granted.** Since
+      1 July 2026 SIL requires registration regardless of plan management (registration
+      group 0138), and the transition pathway covers only providers delivering SIL before
+      that date — our ABN starts 18 Aug 2026, so it cannot apply. The page is written and
+      parked in `draftServicePages`; `/services/supported-independent-living` redirects
+- [ ] Confirm **motor insurance covers carrying clients** before any community access
+      transport. A standard policy generally does not
+- [ ] NDIS Worker Screening Checks and Worker Orientation Module for every worker
+- [ ] Confirm pricing against the **NDIS Pricing Arrangements and Price Limits** — the
+      participant page states we charge within them
+- [ ] A named **clinical governance lead** before personal care volume grows
+
+---
+
 ## Phase 6 — Launch gate
 
 **Every line must be true before the domain is attached.** Attaching it publishes the site.

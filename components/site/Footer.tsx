@@ -96,6 +96,14 @@ export function Footer() {
             {site.labourHireLicence
               ? ` Victorian labour hire licence ${site.labourHireLicence}.`
               : ""}
+            {/* Never imply registration we do not hold — a provider checking
+                the NDIS register will find nothing. Says "applied" until the
+                Commission grants it; see `site.ndisRegistration`. */}
+            {site.ndisRegistration === "registered" && site.ndisRegistrationNumber
+              ? ` NDIS provider registration ${site.ndisRegistrationNumber}.`
+              : site.ndisRegistration === "applied"
+                ? " Our NDIS provider registration application is with the NDIS Quality and Safeguards Commission."
+                : ""}
           </p>
           <p className="mt-4 text-sm text-jade-100">
             {/* The ABN is shown against the registered legal entity, not the

@@ -159,7 +159,7 @@ export const aboutPages: PageDoc[] = [
     slug: "about/quality-and-safety",
     title: "Quality and safety",
     description:
-      "How Hidayah is governed as an associated provider, our obligations under the Aged Care Act 2024, and how to raise a concern.",
+      "How Hidayah is governed as an associated provider, our obligations under the Aged Care Act 2024 and the NDIS, our registration position, and how to raise a concern.",
     blocks: [
       {
         _type: "hero",
@@ -181,6 +181,21 @@ export const aboutPages: PageDoc[] = [
           "Hidayah is an associated provider under the Aged Care Act 2024, not a registered provider. We deliver funded aged care services on behalf of registered providers, who hold the registration, the funding and the relationship with the older person.",
           "That means we do not hold our own aged care registration, and we will never claim to. Registered providers who engage us must notify the Aged Care Quality and Safety Commission of the arrangement, and we provide whatever detail that notification requires.",
           "Under the Act our workers are treated as workers of the registered provider engaging us. They meet the same screening requirements and the same Aged Care Code of Conduct, and we keep the evidence current so it can be produced on request.",
+        ],
+      },
+      {
+        /* The NDIS position, stated plainly because it is checkable: anyone
+           can search the Commission's register and find nothing. Update this
+           block and `site.ndisRegistration` together when it is granted. */
+        _type: "richText",
+        id: "ndis",
+        heading: "Our NDIS position",
+        tone: "gold-tint",
+        paragraphs: [
+          "Our application for NDIS provider registration is with the NDIS Quality and Safeguards Commission and has not been granted. We are not a registered NDIS provider today and we will not describe ourselves as one.",
+          "That is not a barrier to most of what we do. We deliver NDIS supports as a subcontractor to registered providers, and directly for self-managed and plan-managed participants — neither requires us to be registered.",
+          "It does rule some things out, and we would rather say so here than in a meeting. We do not deliver supported independent living: since 1 July 2026 that requires registration regardless of how a participant's plan is managed. We also do not deliver specialist disability accommodation, behaviour support, or any support involving restrictive practices.",
+          "Whether or not we are registered, the NDIS Code of Conduct applies to us and to every worker. Our workers hold NDIS Worker Screening Checks and complete the NDIS Worker Orientation Module before they support anyone.",
         ],
       },
       {

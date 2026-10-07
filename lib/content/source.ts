@@ -5,6 +5,7 @@ import { sectorPages } from "@/content/pages/sectors";
 import { careerPages } from "@/content/pages/careers";
 import { aboutPages } from "@/content/pages/about";
 import { legalPages } from "@/content/pages/legal";
+import { ndisPages } from "@/content/pages/ndis";
 import { safeFetch } from "@/sanity/lib/fetch";
 import { PAGE_QUERY, ALL_PAGES_QUERY } from "@/sanity/lib/queries";
 
@@ -27,6 +28,7 @@ const filePages: PageDoc[] = [
   ...careerPages,
   ...aboutPages,
   ...legalPages,
+  ...ndisPages,
 ];
 
 // Fail loudly at module load if two pages claim the same URL, rather

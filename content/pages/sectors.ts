@@ -95,34 +95,19 @@ export const sectorPages: PageDoc[] = [
       },
     ],
   },
-];
 
-/**
- * Parked partner pages — NOT PUBLISHED (Sep 2026).
- *
- * The residential aged care and disability pages describe personal care,
- * nursing and SIL delivery that Hidayah does not offer while it launches
- * with domestic assistance only. The /sectors overview is parked with them,
- * since a list of one partner type is just a detour.
- *
- * To restore: move a page into `sectorPages`, re-add it under "Who we
- * partner with" in `lib/site.ts` (and the nav item's children), and drop its
- * redirect from `next.config.ts`. Disability pages also need a decision on
- * NDIS registration, which is a separate regime from aged care.
- */
-export const draftSectorPages: PageDoc[] = [
   {
     slug: "sectors",
     title: "Who we partner with",
     description:
-      "Hidayah delivers aged care and disability services on behalf of registered providers across Victoria — residential, home care and disability.",
+      "Hidayah delivers aged care and NDIS services on behalf of registered providers in Melbourne's north — home care and disability providers.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "Our partners",
         heading: "We deliver on behalf of registered providers.",
         body:
-          "Different providers subcontract for different reasons — a region without workforce, a service type not worth building a team around, or client needs their own roster cannot meet. We work with each on its own terms.",
+          "Different providers subcontract for different reasons — a region without workforce, a service type not worth building a team around, or client needs their own roster cannot meet. We work across both aged care and the NDIS, and take each on its own terms.",
         primary: { href: "/contact", label: "Discuss a partnership" },
         secondary: {
           href: "/services/how-we-work-together",
@@ -135,25 +120,18 @@ export const draftSectorPages: PageDoc[] = [
         heading: "Providers we work with",
         cards: [
           {
-            audience: "Our primary focus",
-            title: "Residential aged care",
-            href: "/sectors/residential-aged-care",
-            description:
-              "Facilities and nursing homes subcontracting personal care and nursing delivery.",
-          },
-          {
-            audience: "Community",
+            audience: "Aged care",
             title: "Home care providers",
             href: "/sectors/home-care-providers",
             description:
               "Support at Home and CHSP providers extending delivery capacity to their clients.",
           },
           {
-            audience: "Community",
+            audience: "NDIS",
             title: "Disability providers",
             href: "/sectors/disability-providers",
             description:
-              "SIL, SDA and community services needing screened workers under subcontract.",
+              "NDIS providers subcontracting household tasks, personal care and community access.",
           },
         ],
       },
@@ -167,6 +145,91 @@ export const draftSectorPages: PageDoc[] = [
     ],
   },
 
+  {
+    slug: "sectors/disability-providers",
+    title: "For disability providers",
+    description:
+      "Screened disability support workers delivering household tasks, personal care and community access on behalf of NDIS providers in Melbourne's north.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "NDIS providers",
+        heading: "Matched to the participant, not just the roster.",
+        body:
+          "A poor match does not just make a shift awkward — it can escalate into an incident you then have to report. We take matching as seriously as availability, and we tell you before a visit is at risk rather than after it is missed.",
+        primary: { href: "/contact", label: "Discuss a partnership" },
+      },
+      {
+        _type: "featureSplit",
+        id: "settings",
+        eyebrow: "What we deliver",
+        heading: "Supports we can take on today.",
+        body:
+          "Coverage varies by suburb — ask us about your specific area, and we will tell you honestly whether we can cover it consistently.",
+        points: [
+          "Household tasks — cleaning, laundry, linen, keeping a home safe to use",
+          "Personal care — showering, dressing, grooming, mobility support",
+          "Community access, social participation and getting to appointments",
+          "In-home disability support during the day",
+          "Workers matched on language, faith and gender preference",
+        ],
+      },
+      {
+        /* Stated plainly rather than buried. A provider that discovers the
+           limit after subcontracting has a compliance problem, and we have
+           lost the relationship. Remove this block when the Commission
+           grants registration — see `site.ndisRegistration`. */
+        _type: "richText",
+        id: "registration",
+        heading: "What we cannot take on yet",
+        tone: "gold-tint",
+        paragraphs: [
+          "Our NDIS registration application is with the Quality and Safeguards Commission and has not been granted. We will not claim otherwise, and you can check the register yourself.",
+          "That rules out supported independent living. Since 1 July 2026 SIL requires registration regardless of how a participant\u2019s plan is managed, and the transition pathway applies only to providers already delivering it before that date \u2014 which we were not. If a subcontractor offers you SIL without registration, that is worth a second look.",
+          "It also means we do not take on specialist disability accommodation, behaviour support, or anything involving restrictive practices. Everything above we can deliver now, under subcontract to you or directly with self- and plan-managed participants.",
+        ],
+      },
+      {
+        _type: "featureSplit",
+        id: "screening",
+        eyebrow: "Before delivery",
+        heading: "Screening and training.",
+        body: "Verified before a first shift and tracked to expiry.",
+        tone: "jade-tint",
+        points: [
+          "NDIS Worker Screening Check, verified and monitored",
+          "NDIS Worker Orientation Module completed",
+          "Understanding of the NDIS Code of Conduct",
+          "Positive behaviour support awareness",
+          "Restrictive practices — what they are and the obligations around them",
+          "Manual handling and infection control",
+          "Incident reporting obligations under the NDIS Commission",
+        ],
+        cta: { href: "/services/compliance", label: "How we evidence compliance" },
+      },
+      {
+        _type: "ctaBand",
+        heading: "Need delivery capacity for your participants?",
+        body:
+          "Tell us the supports, the suburbs and the pattern. We will be straight with you about what we can deliver consistently, and about what we cannot.",
+        primaryLabel: "Discuss a partnership",
+      },
+    ],
+  },
+];
+
+/**
+ * Parked partner page — NOT PUBLISHED.
+ *
+ * Residential aged care describes personal care on a facility roster and
+ * nursing delivery. We deliver personal care in the community, and no
+ * nursing at all, so this stays parked until both are true and there is a
+ * named clinical governance lead on /about/team.
+ *
+ * To restore: move it into `sectorPages`, add it under "Who we partner with"
+ * in `lib/site.ts`, and drop its redirect from `next.config.ts`.
+ */
+export const draftSectorPages: PageDoc[] = [
   {
     slug: "sectors/residential-aged-care",
     title: "For residential aged care providers",
@@ -233,63 +296,6 @@ export const draftSectorPages: PageDoc[] = [
         heading: "Carrying delivery gaps you cannot fill?",
         body:
           "Tell us the service type and the site. We will tell you honestly whether we can deliver it consistently.",
-        primaryLabel: "Discuss a partnership",
-      },
-    ],
-  },
-
-  {
-    slug: "sectors/disability-providers",
-    title: "For disability providers",
-    description:
-      "Screened disability support workers delivering on behalf of Victorian SIL, SDA and community providers — matched to the household, not just the roster.",
-    blocks: [
-      {
-        _type: "hero",
-        eyebrow: "SIL, SDA and community providers",
-        heading: "Matched to the household, not just the roster.",
-        body:
-          "In a supported independent living house, a poor match does not just make a shift awkward — it can escalate into an incident you then have to report. We take matching as seriously as availability.",
-        primary: { href: "/contact", label: "Discuss a partnership" },
-      },
-      {
-        _type: "featureSplit",
-        id: "settings",
-        eyebrow: "Settings we deliver in",
-        heading: "Where our support workers work.",
-        body: "Coverage varies by region — ask us about your specific area.",
-        points: [
-          "Supported Independent Living (SIL)",
-          "Specialist Disability Accommodation (SDA)",
-          "Community access and social participation",
-          "In-home disability support",
-          "Short term accommodation and respite",
-          "Overnight active and sleepover shifts",
-        ],
-      },
-      {
-        _type: "featureSplit",
-        id: "screening",
-        eyebrow: "Before delivery",
-        heading: "Screening and training.",
-        body: "Verified before a first shift and tracked to expiry.",
-        tone: "jade-tint",
-        points: [
-          "NDIS Worker Screening Check, verified and monitored",
-          "NDIS Worker Orientation Module completed",
-          "Understanding of the NDIS Code of Conduct",
-          "Positive behaviour support awareness",
-          "Restrictive practices — what they are and the obligations around them",
-          "Manual handling and infection control",
-          "Incident reporting obligations under the NDIS Commission",
-        ],
-        cta: { href: "/services/compliance", label: "How we evidence compliance" },
-      },
-      {
-        _type: "ctaBand",
-        heading: "Need delivery capacity for a SIL house?",
-        body:
-          "Tell us the setting, the pattern and the participant profile. We will be straight with you about what we can deliver consistently.",
         primaryLabel: "Discuss a partnership",
       },
     ],

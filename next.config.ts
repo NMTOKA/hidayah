@@ -74,14 +74,15 @@ const nextConfig: NextConfig = {
       { source: "/staffing/credentialing", destination: "/services/compliance", permanent: true },
       { source: "/staffing/culturally-matched-staff", destination: "/services/culturally-responsive-care", permanent: true },
       { source: "/for-providers/clinical-governance", destination: "/services/compliance", permanent: true },
-      // Launched with domestic assistance only (Sep 2026). Temporary, because
-      // personal care, nursing and these partner types are planned once the
-      // business expands — see draftServicePages and draftSectorPages.
-      { source: "/services/personal-care", destination: "/services/domestic-assistance", permanent: false },
+      // Still parked (Oct 2026): nursing has no clinical governance lead, and
+      // residential delivery is a facility-roster model we do not run. SIL is
+      // parked for a harder reason — it requires NDIS registration we have
+      // applied for but do not hold. See draftServicePages / draftSectorPages.
       { source: "/services/nursing", destination: "/services", permanent: false },
-      { source: "/sectors", destination: "/sectors/home-care-providers", permanent: false },
+      { source: "/services/supported-independent-living", destination: "/sectors/disability-providers", permanent: false },
       { source: "/sectors/residential-aged-care", destination: "/services", permanent: false },
-      { source: "/sectors/disability-providers", destination: "/services", permanent: false },
+      // NDIS participants land on /ndis often enough to be worth catching.
+      { source: "/ndis", destination: "/ndis/for-participants", permanent: false },
       // Consumer referral route makes no sense here.
       { source: "/refer", destination: "/contact", permanent: true },
       // The six example vacancies were unpublished — they were never real

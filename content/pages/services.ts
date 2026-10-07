@@ -3,8 +3,15 @@ import type { PageDoc } from "@/lib/content/types";
 /**
  * Services cluster — what we deliver, and how the subcontract works.
  *
- * Audience: a registered aged care provider considering engaging us as an
- * associated provider under the Aged Care Act 2024.
+ * Audience: mostly a registered aged care or NDIS provider considering
+ * subcontracting delivery to us. NDIS participants who come to us directly
+ * are addressed in `content/pages/ndis.ts`, which is written in a different
+ * voice — do not merge the two.
+ *
+ * ⚠️ No supported independent living anywhere in this cluster. Since
+ * 1 July 2026 SIL requires NDIS registration regardless of plan management,
+ * and ours is an application. The page is written and parked in
+ * `draftServicePages` below.
  *
  * The central fact shaping all of this copy: a registered provider cannot
  * contract out its legal responsibility. Our workers count as *their*
@@ -21,14 +28,14 @@ export const servicePages: PageDoc[] = [
     slug: "services",
     title: "Services we deliver",
     description:
-      "Hidayah delivers domestic assistance on behalf of registered aged care providers in Melbourne's north, as an associated provider under the Aged Care Act 2024.",
+      "Hidayah delivers domestic assistance, personal care and community access on behalf of registered aged care and NDIS providers in Melbourne's north — and directly for self- and plan-managed NDIS participants.",
     blocks: [
       {
         _type: "hero",
-        eyebrow: "For registered aged care providers",
+        eyebrow: "For aged care and NDIS providers",
         heading: "Capacity you can account for.",
         body:
-          "We deliver funded aged care services on your behalf, under a written subcontract, using our own workers under our own supervision. You keep the client relationship and the funding. We make sure the delivery does not become a compliance problem for you.",
+          "We deliver funded aged care and NDIS supports on your behalf, under a written subcontract, using our own workers under our own supervision. You keep the client relationship and the funding. We make sure the delivery does not become a compliance problem for you.",
         primary: { href: "/contact", label: "Discuss a partnership" },
         secondary: {
           href: "/services/how-we-work-together",
@@ -40,21 +47,28 @@ export const servicePages: PageDoc[] = [
         id: "what",
         heading: "What we deliver",
         intro:
-          "We do one thing and set out to do it well: domestic assistance, delivered to older people in their own homes.",
+          "Three supports, delivered in people's own homes and communities — under the Aged Care Act for older people, and under the NDIS for participants. The same workers, the same standard, two funding streams.",
         cards: [
           {
-            audience: "Our service",
-            title: "Domestic assistance",
+            audience: "Aged care & NDIS",
+            title: "Domestic assistance & household tasks",
             href: "/services/domestic-assistance",
             description:
               "Cleaning, laundry, changing linen and keeping the home safe — by a consistent worker who notices when something changes.",
           },
           {
-            audience: "The arrangement",
-            title: "How we work together",
-            href: "/services/how-we-work-together",
+            audience: "Aged care & NDIS",
+            title: "Personal care",
+            href: "/services/personal-care",
             description:
-              "The written subcontract, who carries what, and the oversight evidence we give you.",
+              "Showering, dressing, grooming and mobility support, at the person's pace and the way they prefer it done.",
+          },
+          {
+            audience: "Aged care & NDIS",
+            title: "Community access & social support",
+            href: "/services/community-access",
+            description:
+              "Appointments, shopping, social participation — and the things people stop doing when getting there becomes hard.",
           },
           {
             audience: "What sets us apart",
@@ -90,7 +104,7 @@ export const servicePages: PageDoc[] = [
         body: "Most partners start with one of these and widen the scope later.",
         tone: "jade-tint",
         points: [
-          "Clients assessed for domestic assistance you cannot yet schedule",
+          "Clients or participants assessed for supports you cannot yet schedule",
           "Suburbs where you have clients but no workforce",
           "A service you would rather not build a team around",
           "Cultural or language needs your own workforce cannot meet",
@@ -105,7 +119,11 @@ export const servicePages: PageDoc[] = [
         items: [
           {
             q: "Are you a registered provider?",
-            a: "No, and we do not need to be. As an associated provider we deliver services on behalf of registered providers. You hold the registration, the funding and the client relationship; we deliver an agreed scope under a written subcontract.",
+            a: "Not for aged care, and we do not need to be. As an associated provider we deliver services on behalf of registered providers. You hold the registration, the funding and the client relationship; we deliver an agreed scope under a written subcontract.",
+          },
+          {
+            q: "Are you registered with the NDIS Commission?",
+            a: "Not yet — our application is with the Commission and has not been granted. We will never claim otherwise, and you can check the register yourself. Until it is granted we work as a subcontractor to registered providers, and directly with self- and plan-managed participants on supports that do not require registration. We do not deliver supported independent living: since 1 July 2026 that requires registration however a plan is managed.",
           },
           {
             q: "Do we have to notify the Commission about you?",
@@ -236,16 +254,16 @@ export const servicePages: PageDoc[] = [
 
   {
     slug: "services/domestic-assistance",
-    title: "Domestic assistance",
+    title: "Domestic assistance & household tasks",
     description:
-      "Domestic assistance delivered to your Support at Home and CHSP clients on your behalf, by screened workers under our own supervision.",
+      "Domestic assistance for Support at Home and CHSP clients, and household tasks for NDIS participants — delivered by screened workers under our own supervision in Melbourne's north.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "What we deliver",
         heading: "A safe, clean home is what keeps someone living in it.",
         body:
-          "We deliver domestic assistance to your clients, under your service agreement with them and our written subcontract with you. The same worker back to the same home wherever it can be arranged, because an older person should not have to let a stranger in every week.",
+          "Called domestic assistance under aged care and household tasks under the NDIS — it is the same work, and we deliver it the same way. The same worker back to the same home wherever it can be arranged, because nobody should have to let a stranger in every week.",
         primary: { href: "/contact", label: "Discuss a partnership" },
         secondary: {
           href: "/services/how-we-work-together",
@@ -467,6 +485,143 @@ export const servicePages: PageDoc[] = [
       },
     ],
   },
+
+  {
+    slug: "services/personal-care",
+    title: "Personal care",
+    description:
+      "Showering, dressing, grooming and mobility support delivered in people's own homes across Melbourne's north — for aged care clients and NDIS participants.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "What we deliver",
+        heading: "The part of the day people most want to get right.",
+        body:
+          "Personal care is the most intimate support anyone receives, and the one where a bad match is felt immediately. We arrange gender-matched workers from the start, so nobody has to ask — and we keep the same worker coming back wherever we can.",
+        primary: { href: "/contact", label: "Discuss a partnership" },
+        secondary: {
+          href: "/services/how-we-work-together",
+          label: "How the arrangement works",
+        },
+      },
+      {
+        /* Delivered in the community — a person's own home — not on a facility
+           roster. Residential delivery is a different operating model and it
+           is parked; see draftSectorPages in content/pages/sectors.ts. */
+        _type: "featureSplit",
+        id: "scope",
+        eyebrow: "What is included",
+        heading: "Support with daily living, at home.",
+        body:
+          "Scope is agreed in writing with each partner or participant rather than assumed. Check each item against your own service definitions before it goes into an agreement.",
+        points: [
+          "Showering, bathing and personal hygiene",
+          "Dressing, grooming and personal presentation",
+          "Continence support",
+          "Mobility support and safe manual handling",
+          "Meal preparation, and support with eating and nutrition",
+          "Prompting and support with medication, within our scope",
+          "Noticing and reporting a change in someone's condition",
+        ],
+      },
+      {
+        _type: "featureSplit",
+        id: "quality",
+        eyebrow: "Before anyone delivers",
+        heading: "What every worker has first.",
+        body: "Verified at source, tracked to expiry, evidence available on request.",
+        tone: "jade-tint",
+        points: [
+          "Certificate III in Individual Support, or actively working towards it",
+          "Worker screening — aged care screening, NDIS Worker Screening Check, or both",
+          "Aged Care Code of Conduct and NDIS Code of Conduct training, recorded",
+          "NDIS Worker Orientation Module",
+          "Manual handling and infection prevention and control",
+          "Dementia awareness",
+          "Elder abuse awareness and mandatory reporting obligations",
+        ],
+        cta: { href: "/services/compliance", label: "Full compliance standard" },
+      },
+      {
+        _type: "richText",
+        id: "scope-limits",
+        heading: "What we do not do",
+        tone: "gold-tint",
+        paragraphs: [
+          "We do not deliver nursing or any clinical procedure. Wound care, injections, catheter and PEG management and clinical assessment are outside our scope, and we will say so rather than stretch to win work.",
+          "We do not deliver supported independent living, specialist disability accommodation, behaviour support, or anything involving restrictive practices. Our NDIS registration application has not been granted, and since 1 July 2026 supported independent living requires registration however a participant's plan is managed.",
+          "If someone's needs move beyond what we can safely deliver, we will tell you early — while there is still time to arrange something better.",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Need personal care delivered?",
+        body:
+          "Tell us the suburbs, the pattern and anything about the person that should shape who we send. We will tell you honestly what we can cover.",
+        primaryLabel: "Discuss a partnership",
+      },
+    ],
+  },
+
+  {
+    slug: "services/community-access",
+    title: "Community access & social support",
+    description:
+      "Support to get to appointments, shopping and social activities across Melbourne's north — for aged care clients and NDIS participants.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "What we deliver",
+        heading: "The things people stop doing when getting there gets hard.",
+        body:
+          "Appointments missed because there was no lift. Shopping that became too much. A community someone drifted out of. This is the support that puts those back within reach — and the one families notice most.",
+        primary: { href: "/contact", label: "Discuss a partnership" },
+        secondary: {
+          href: "/services/how-we-work-together",
+          label: "How the arrangement works",
+        },
+      },
+      {
+        _type: "featureSplit",
+        id: "scope",
+        eyebrow: "What is included",
+        heading: "Getting out, and being supported while out.",
+        body: "Agreed in writing, and matched to what the person actually wants to do.",
+        points: [
+          "Transport to medical and allied health appointments",
+          "Support during the appointment where that is wanted",
+          "Shopping — with the person, not instead of them",
+          "Social participation: groups, classes, visiting people, the mosque or church",
+          "Support to use public transport with more confidence",
+          "Companionship and conversation, in the person's own language where we can",
+        ],
+      },
+      {
+        _type: "featureSplit",
+        id: "safety",
+        eyebrow: "Before anyone drives",
+        heading: "What transport actually requires.",
+        body:
+          "Carrying someone in a car is a real risk, and it is where under-prepared providers get caught out.",
+        tone: "jade-tint",
+        points: [
+          "A current, valid driver licence, verified and re-checked",
+          "Comprehensive motor insurance covering the carriage of clients",
+          "A roadworthy vehicle with working seatbelts and current registration",
+          "Worker screening and Code of Conduct training, same as every other service",
+          "A clear position on who pays for running costs, agreed in advance",
+        ],
+        cta: { href: "/services/compliance", label: "How we evidence compliance" },
+      },
+      {
+        _type: "ctaBand",
+        heading: "Need community access delivered?",
+        body:
+          "Tell us the suburbs and the pattern. We will tell you honestly what we can cover consistently, and what we cannot.",
+        primaryLabel: "Discuss a partnership",
+      },
+    ],
+  },
 ];
 
 /**
@@ -484,62 +639,6 @@ export const servicePages: PageDoc[] = [
  * governance lead on /about/team before it goes live.
  */
 export const draftServicePages: PageDoc[] = [
-  {
-    slug: "services/personal-care",
-    title: "Personal care and daily living support",
-    description:
-      "Personal care, mobility, meals, domestic assistance and social support delivered to your clients on your behalf across Victoria.",
-    blocks: [
-      {
-        _type: "hero",
-        eyebrow: "Direct care services",
-        heading: "The everyday support that keeps your clients at home.",
-        body:
-          "Delivered by our workers, to your clients, under your service agreement with them. Consistency is the thing we optimise for — the same worker back to the same client wherever it can be arranged.",
-        primary: { href: "/contact", label: "Discuss a partnership" },
-      },
-      {
-        _type: "featureSplit",
-        id: "scope",
-        eyebrow: "What we deliver",
-        heading: "Services on the Aged Care Service List.",
-        body: "Scope is agreed with you in writing rather than assumed.",
-        points: [
-          "Personal care — showering, dressing, grooming, continence support",
-          "Mobility support and safe manual handling",
-          "Meal preparation, and support with eating and nutrition",
-          "Domestic assistance — cleaning, laundry, changing linen",
-          "Transport to appointments, shopping and community activities",
-          "Social support and companionship",
-          "Respite so a family carer can rest",
-        ],
-      },
-      {
-        _type: "featureSplit",
-        id: "quality",
-        eyebrow: "How we keep it safe",
-        heading: "What every worker has before they see a client.",
-        body: "Verified at source, tracked to expiry, evidence available on request.",
-        tone: "jade-tint",
-        points: [
-          "Certificate III in Individual Support, or actively working towards it",
-          "Worker screening as required under the Aged Care Act",
-          "Aged Care Code of Conduct training completed and recorded",
-          "Manual handling and infection prevention and control",
-          "Dementia care",
-          "Elder abuse awareness and mandatory reporting obligations",
-        ],
-        cta: { href: "/services/compliance", label: "Full compliance standard" },
-      },
-      {
-        _type: "ctaBand",
-        heading: "Need delivery capacity for personal care?",
-        body: "Tell us the region and the volume, and anything about your clients that should shape who we send.",
-        primaryLabel: "Discuss a partnership",
-      },
-    ],
-  },
-
   {
     slug: "services/nursing",
     title: "Nursing services",
@@ -590,6 +689,62 @@ export const draftServicePages: PageDoc[] = [
         _type: "ctaBand",
         heading: "Need clinical delivery capacity?",
         body: "Tell us the service type and the region. We will tell you honestly what we can sustain.",
+        primaryLabel: "Discuss a partnership",
+      },
+    ],
+  },
+
+  {
+    /* SUPPORTED INDEPENDENT LIVING — NOT PUBLISHED, AND NOT LAWFUL FOR US YET.
+     *
+     * Since 1 July 2026 every provider delivering SIL must be registered with
+     * the NDIS Quality and Safeguards Commission, regardless of how a
+     * participant's plan is managed (registration group 0138). The transition
+     * pathway covers only providers already delivering SIL before that date;
+     * our ABN dates from 18 August 2026, so it cannot apply to us.
+     *
+     * Do NOT publish this, link it, or offer SIL in any conversation until
+     * the Commission grants registration. To restore: set
+     * `site.ndisRegistration` to "registered" with its number, move this into
+     * `servicePages`, add it to the nav and the /services grid, and remove the
+     * "what we cannot take on yet" blocks from /sectors/disability-providers,
+     * /services/personal-care and /ndis/for-participants.
+     *
+     * Before publishing, this page also needs an honest answer on overnight
+     * staffing and absence cover — SIL is the hardest roster to fill and the
+     * least forgiving when it is not. */
+    slug: "services/supported-independent-living",
+    title: "Supported independent living",
+    description:
+      "Rostered support in a participant's home, delivered on behalf of registered NDIS providers.",
+    blocks: [
+      {
+        _type: "hero",
+        eyebrow: "NDIS",
+        heading: "The roster that cannot have a gap.",
+        body:
+          "Supported independent living is the support people live inside. A missed shift is not an inconvenience — it is someone without help overnight. We staff it with named primary and backup workers, or we decline it.",
+        primary: { href: "/contact", label: "Discuss a partnership" },
+      },
+      {
+        _type: "featureSplit",
+        id: "scope",
+        eyebrow: "What we deliver",
+        heading: "Support in a shared or individual home.",
+        body: "Agreed with the provider in writing, participant by participant.",
+        points: [
+          "Daily living support in the participant's own home",
+          "Active overnight support and sleepovers",
+          "Support with household routines and meals",
+          "Working alongside a participant's existing support team",
+          "Workers matched on language, faith and gender preference",
+        ],
+      },
+      {
+        _type: "ctaBand",
+        heading: "Need SIL delivery capacity?",
+        body:
+          "Tell us the house, the roster pattern and the participant profile. We will be straight with you about what we can staff consistently.",
         primaryLabel: "Discuss a partnership",
       },
     ],

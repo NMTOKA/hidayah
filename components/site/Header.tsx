@@ -70,7 +70,7 @@ export function Header() {
       <div className="bg-jade-900 text-sand-50">
         <Container width="wide">
           <div className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-            <p className="m-0">Domestic assistance in Melbourne&apos;s north</p>
+            <p className="m-0">Aged care &amp; NDIS support in Melbourne&apos;s north</p>
             <a
               href={site.emailHref}
               className="inline-flex min-h-[var(--tap-min)] items-center font-semibold text-sand-50 underline underline-offset-4"

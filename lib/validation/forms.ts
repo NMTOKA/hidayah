@@ -17,18 +17,20 @@ const phone = z
 export const ENQUIRY_KINDS = [
   { value: "staffing", label: "We are a registered provider looking to subcontract" },
   { value: "aged_care", label: "Residential aged care service delivery" },
-  { value: "disability_ndis", label: "Home care or disability service delivery" },
+  { value: "disability_ndis", label: "NDIS — participant, family or provider" },
   { value: "careers", label: "I'm looking for work" },
   { value: "complaint", label: "A complaint or concern" },
   { value: "accessibility", label: "A problem with this website" },
   { value: "general", label: "Something else" },
 ] as const;
 
-/* What the contact form offers today. Residential and disability delivery
-   are not services we offer while we deliver domestic assistance only, so
-   they are hidden from the form but stay valid values — the enum, email
-   routing and older submissions all still use them. */
-const NOT_OFFERED: readonly string[] = ["aged_care", "disability_ndis"];
+/* What the contact form offers today. Residential aged care delivery is
+   still not something we offer — personal care on a facility roster is a
+   different operating model — so it stays hidden while remaining a valid
+   value: the enum, email routing and older submissions all still use it.
+   `disability_ndis` was re-enabled in Oct 2026 when NDIS work began, and now
+   covers participants and families as well as providers. */
+const NOT_OFFERED: readonly string[] = ["aged_care"];
 export const OFFERED_ENQUIRY_KINDS = ENQUIRY_KINDS.filter(
   (k) => !NOT_OFFERED.includes(k.value),
 );
