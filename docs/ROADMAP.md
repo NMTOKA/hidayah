@@ -16,6 +16,13 @@
 | **Website** | Built, 42 pages, deployed to Vercel production — **publicly reachable**, see below |
 | **Repo** | `NMTOKA/hidayah` (private) → auto-deploys `main` to Vercel production |
 
+> **Tick it off here:** [Hidayah Launch Tracker](https://claude.ai/artifact/8ZVDJKFvwZc3NnatzTZVni)
+> — the same items as this file, as a page whose ticks persist and are shared with
+> whoever you give access. Deliberately *not* deployed to Vercel: production cannot be
+> password-protected on this plan, and this file names every gap in the business.
+> Regenerate it after editing this file with
+> `node docs/tools/build-roadmap-page.mjs`, then republish to the same URL.
+
 **Current phase:** pre-launch. The site is complete enough to launch; the business is not.
 As at 29 Sep 2026 there are **no workers engaged, no insurance bound and no provider
 partnerships**, so Hidayah cannot yet deliver an hour of care. The economics, the standard
