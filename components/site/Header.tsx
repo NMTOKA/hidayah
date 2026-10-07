@@ -12,6 +12,47 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileTop, setMobileTop] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
+  const closeTimer = useRef<number | null>(null);
+
+  /* Desktop dropdowns open on hover as well as on click.
+     Click alone left a menu stranded open once the pointer moved away, which
+     is what everyone expects to dismiss it.
+
+     Hover is additive, never the only way in: the button still toggles on
+     click and on Enter, so keyboard and touch are unaffected. Guarded on
+     `(hover: hover) and (pointer: fine)` because a touch device reports a
+     synthetic hover on tap, which would fight the click. The small close
+     delay forgives a diagonal sweep across the menu's edge, and a menu with
+     keyboard focus inside it is never closed by the pointer leaving. */
+  const hoverCapable = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const cancelClose = () => {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  function hoverOpen(href: string) {
+    if (!hoverCapable()) return;
+    cancelClose();
+    setOpenMenu(href);
+  }
+
+  function hoverClose(href: string, menuId: string) {
+    if (!hoverCapable()) return;
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => {
+      closeTimer.current = null;
+      const menu = document.getElementById(menuId);
+      if (menu && menu.contains(document.activeElement)) return;
+      setOpenMenu((current) => (current === href ? null : current));
+    }, 150);
+  }
+
+  useEffect(() => cancelClose, []);
 
   /* The mobile menu is a fixed panel from the bottom of the header to the
      bottom of the screen, scrolling on its own. It used to sit inside the
@@ -90,17 +131,37 @@ export function Header() {
           {/* Desktop navigation */}
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="m-0 flex list-none items-center gap-1 p-0">
-              {nav.map((item) => (
-                <li key={item.href} className="relative">
+              {nav.map((item) => {
+                const menuId = `menu-${item.label.replace(/\W/g, "")}`;
+                return (
+                <li
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={item.children ? () => hoverOpen(item.href) : undefined}
+                  onMouseLeave={
+                    item.children ? () => hoverClose(item.href, menuId) : undefined
+                  }
+                  onBlur={
+                    item.children
+                      ? (e) => {
+                          // Keyboard focus leaving the item closes it too.
+                          if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                            setOpenMenu((c) => (c === item.href ? null : c));
+                          }
+                        }
+                      : undefined
+                  }
+                >
                   {item.children ? (
                     <>
                       <button
                         type="button"
                         aria-expanded={openMenu === item.href}
-                        aria-controls={`menu-${item.label.replace(/\W/g, "")}`}
-                        onClick={() =>
-                          setOpenMenu(openMenu === item.href ? null : item.href)
-                        }
+                        aria-controls={menuId}
+                        onClick={() => {
+                          cancelClose();
+                          setOpenMenu(openMenu === item.href ? null : item.href);
+                        }}
                         className="min-h-[var(--tap-min)] rounded-button px-3 py-2 text-sm font-semibold text-ink-900 hover:bg-jade-100"
                       >
                         {item.label}
@@ -110,7 +171,7 @@ export function Header() {
                       </button>
                       {openMenu === item.href && (
                         <ul
-                          id={`menu-${item.label.replace(/\W/g, "")}`}
+                          id={menuId}
                           className="absolute left-0 top-full z-50 m-0 w-80 list-none rounded-card border border-sand-200 bg-sand-50 p-2 shadow-card"
                         >
                           <li>
@@ -152,7 +213,8 @@ export function Header() {
                     </Link>
                   )}
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </nav>
 
