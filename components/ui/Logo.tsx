@@ -1,58 +1,75 @@
+import Image from "next/image";
+
 /**
- * The Guiding Star — two interlaced squares (khatam construction).
- * Reads as compass rose, star, and gathered hands.
+ * The real Hidayah Care Australia badge, supplied by the business (Dec 2026).
  *
- * `tone="brand"`  jade + gold, for light backgrounds
- * `tone="reversed"` sand + gold, for jade-900 backgrounds
- * `tone="mono"`   inherits currentColor
+ * `public/brand/logo.png` is the full circular badge, masked to its own
+ * circle so the artwork's square cream corners do not show as a block on a
+ * coloured background. `public/brand/icon.png` is the emblem alone — two
+ * figures around a home — cropped above the wordmark, for favicon sizes
+ * where the badge lettering is illegible.
+ *
+ * Both are generated from the supplied 1024px artwork. If the artwork is
+ * replaced, regenerate both rather than scaling one from the other.
+ *
+ * ⚠️ The badge carries the line "Aged Care & Disability Support". The site
+ * is NDIS only as of Dec 2026, so the artwork contradicts the copy around
+ * it. Tracked as a launch blocker in docs/ROADMAP.md Phase 4.
+ *
+ * The badge's own colours are the brand: navy #1F497B, green #3D744D,
+ * gold #DDAA41, cream #F3EAD9.
  */
 export function LogoMark({
   className = "",
-  tone = "brand",
+  priority = false,
+  variant = "emblem",
 }: {
   className?: string;
-  tone?: "brand" | "reversed" | "mono";
+  /** Set on the header instance — it is above the fold on every page. */
+  priority?: boolean;
+  /**
+   * "emblem" — figures and home only. The default, and the only sane
+   * choice under about 120px: the badge's wordmark is unreadable there
+   * and renders as a smudge.
+   * "badge" — the complete artwork, wordmark and motto included. Use it
+   * only where it can be shown large.
+   */
+  variant?: "emblem" | "badge";
 }) {
-  const stroke =
-    tone === "brand"
-      ? { a: "var(--color-jade-700)", b: "var(--color-gold-400)" }
-      : tone === "reversed"
-        ? { a: "var(--color-sand-50)", b: "var(--color-gold-400)" }
-        : { a: "currentColor", b: "currentColor" };
-
+  const badge = variant === "badge";
   return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden="true" focusable="false">
-      <g fill="none" strokeWidth={7} strokeLinejoin="round">
-        <rect x="20" y="20" width="60" height="60" rx="8" stroke={stroke.a} />
-        <rect
-          x="20"
-          y="20"
-          width="60"
-          height="60"
-          rx="8"
-          stroke={stroke.b}
-          transform="rotate(45 50 50)"
-        />
-      </g>
-    </svg>
+    <Image
+      src={badge ? "/brand/logo.png" : "/brand/icon.png"}
+      alt=""
+      width={badge ? 640 : 512}
+      height={badge ? 640 : 512}
+      priority={priority}
+      aria-hidden="true"
+      className={className}
+    />
   );
 }
 
 export function Logo({
   tone = "brand",
   className = "",
+  priority = false,
 }: {
   tone?: "brand" | "reversed";
   className?: string;
+  priority?: boolean;
 }) {
   const reversed = tone === "reversed";
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoMark tone={tone} className="h-12 w-12 shrink-0" />
+      <LogoMark priority={priority} className="h-11 w-11 shrink-0 sm:h-13 sm:w-13" />
+      {/* The badge sets the wordmark in full, but it is unreadable below
+          about 120px. The typeset version beside it carries the name at
+          header size; the badge carries the identity. */}
       <span className="flex flex-col leading-none">
         <span
           className="font-heading text-[1.6rem] font-semibold tracking-tight"
-          style={{ color: reversed ? "var(--color-sand-50)" : "var(--color-jade-700)" }}
+          style={{ color: reversed ? "var(--color-sand-50)" : "#1F497B" }}
         >
           Hidayah
         </span>

@@ -34,7 +34,10 @@ export const metadata: Metadata = {
     url: site.url,
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/brand/favicon.svg" },
+  icons: {
+    icon: [{ url: "/brand/icon.png", type: "image/png", sizes: "512x512" }],
+    apple: [{ url: "/brand/apple-icon.png", sizes: "180x180" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

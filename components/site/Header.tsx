@@ -125,7 +125,7 @@ export function Header() {
       <Container width="wide">
         <div className="flex items-center justify-between gap-4 py-4">
           <Link href="/" className="no-underline" aria-label={`${site.name} — home`}>
-            <Logo />
+            <Logo priority />
           </Link>
 
           {/* Desktop navigation */}
