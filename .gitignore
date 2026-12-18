@@ -42,3 +42,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# agent tooling — kept out of the repository
+/.claude/
+CLAUDE.md
+AGENTS.md
