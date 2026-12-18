@@ -128,8 +128,13 @@ export function Header() {
 
       <Container width="wide">
         <div className="flex items-center justify-between gap-4 py-4">
-          <Link href="/" className="no-underline" aria-label={`${site.name} — home`}>
+          {/* No aria-label: the wordmark inside is the name, and an
+              aria-label would replace it rather than extend it. The
+              destination is added as text only a screen reader reads,
+              so the accessible name still contains what is visible. */}
+          <Link href="/" className="no-underline">
             <Logo priority />
+            <span className="sr-only"> — home</span>
           </Link>
 
           {/* Desktop navigation */}

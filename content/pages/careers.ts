@@ -98,8 +98,13 @@ export const careerPages: PageDoc[] = [
         id: "belonging",
         eyebrow: "Who works here",
         heading: "A workforce that reflects the people we support.",
+        /* Was "our multilingual staff are central to how we deliver
+           care" — the same unevidenced workforce claim that was cut
+           from the home and services pages, just in prose. Reworded to
+           what we can stand behind: how the skill is treated when
+           someone has it. */
         body:
-          "Our multilingual staff are central to how we deliver care, not a diversity statistic. If you speak a community language, that is a skill we pay attention to and actively look for.",
+          "Language is a professional skill here, not a diversity statistic. If you speak a community language, it is something we pay attention to and actively look for — and it is recorded against your name, so it is there when a participant needs it matched.",
         tone: "warm",
         points: [
           "Prayer time and prayer space respected during shifts",

@@ -74,7 +74,7 @@ export function enquiryNotification(d: {
 ${
   isComplaint
     ? `<p style="margin:20px 0 0;padding:14px;background:#FBF1DC;border-radius:8px;font-size:14px">
-Acknowledge within <strong>2 business days</strong> and respond within <strong>30 days</strong>.
+Acknowledge within <strong>1 business day</strong> and respond within <strong>21 days</strong>.
 The person may also go directly to the NDIS Quality and Safeguards Commission (1800 035 544)
 or the NDIS Commission (1800 035 544) at any time.</p>`
     : `<p style="margin:20px 0 0;font-size:14px;color:${MUTED}">Target response: 2 business days.</p>`
@@ -186,7 +186,7 @@ export function enquiryConfirmation(name: string, isComplaint: boolean) {
 ${paragraph(`Hello ${name},`)}
 ${paragraph(
   isComplaint
-    ? "We have received your complaint. Someone will acknowledge it within two business days and respond within 30 days."
+    ? "We have received your complaint. Someone will acknowledge it within one business day and respond within 21 days."
     : "Thanks for getting in touch. We have your message and someone will reply within two business days.",
 )}
 ${

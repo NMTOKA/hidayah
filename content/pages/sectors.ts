@@ -105,7 +105,7 @@ export const sectorPages: PageDoc[] = [
           "Personal care — showering, dressing, grooming, mobility support",
           "Community access, social participation and getting to appointments",
           "In-home disability support during the day",
-          "Workers matched on language, faith and gender preference",
+          "Workers will be matched on language, faith and gender preference",
         ],
       },
       {
@@ -181,7 +181,7 @@ export const sectorPages: PageDoc[] = [
     slug: "sectors/support-coordinators",
     title: "For support coordinators and plan managers",
     description:
-      "A delivery partner for self- and plan-managed NDIS participants in Melbourne's north. Honest coverage, workers matched on language and gender, and a straight answer before you commit a participant.",
+      "A delivery partner for self- and plan-managed NDIS participants in Melbourne's north. Honest coverage, workers matched on language and gender, and a straight answer before you commit a participant. First workers start January 2027.",
     blocks: [
       {
         _type: "hero",
@@ -213,7 +213,7 @@ export const sectorPages: PageDoc[] = [
           "Household tasks \u2014 cleaning, laundry, linen, keeping a home safe to use",
           "Personal care \u2014 showering, dressing, grooming, mobility support",
           "Community access, social participation and getting to appointments",
-          "Workers matched on language, faith and gender preference at allocation",
+          "Workers will be matched on language, faith and gender preference at allocation",
           "The same worker back to the same participant wherever we can manage it",
         ],
       },

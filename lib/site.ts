@@ -22,10 +22,13 @@ export const site = {
    */
   url: "https://thehca.com.au",
   /**
-   * The only published contact channel. There is deliberately no phone
-   * number on the site (removed 16 Sep 2026), so every "call us" became
-   * "email us" — including the fallback message when a form notification
-   * could not be sent. Do not remove this without adding another channel.
+   * The primary contact channel.
+   *
+   * The phone number was removed site-wide on 16 Sep 2026 and then
+   * reappeared in one place — the participant paragraph on the home
+   * page — with a number that did not match the business's own
+   * records. Both are now taken from `phone` below, so there is one
+   * value to change rather than a number to hunt for.
    *
    * Mail for thehca.com.au is on Microsoft 365 (MX verified 11 Sep 2026),
    * and SPF authorises it via GoDaddy's secureserver.net include, which
@@ -33,8 +36,17 @@ export const site = {
    * person's, so it outlasts any one mailbox. Not to be confused with
    * RESEND_FROM, the website's own sending identity.
    */
-  email: "enquire@thehca.com.au",
-  emailHref: "mailto:enquire@thehca.com.au",
+  email: "admin@thehca.com.au",
+  emailHref: "mailto:admin@thehca.com.au",
+  /**
+   * Confirmed against the business's records 19 Dec 2026, replacing a
+   * number that had been wrong on the home page. Published for
+   * participants and families, who should not have to use a form to
+   * reach a person. `phoneHref` strips the spaces because tel: wants
+   * the dialable string, not the readable one.
+   */
+  phone: "0426 940 929",
+  phoneHref: "tel:+61426940929",
   /** Verified against the ABR: checksum valid, active from 18 Aug 2026. */
   abn: "68 701 505 857",
   /**

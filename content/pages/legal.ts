@@ -37,7 +37,7 @@ export const legalPages: PageDoc[] = [
            production. Once they are, the form can be listed as an equal
            option. There is no phone number (removed 16 Sep 2026). */
         paragraphs: [
-          "The fastest way is to email us at enquire@thehca.com.au and say that you are making a complaint. You can also tell any of our staff, or use the contact form and choose \u201ca complaint or concern\u201d.",
+          "The fastest way is to email us at admin@thehca.com.au and say that you are making a complaint. You can also tell any of our staff, or use the contact form and choose \u201ca complaint or concern\u201d.",
           "You can do it yourself, or ask a family member, friend or advocate to do it for you.",
           "You can complain anonymously. It limits what we can tell you afterwards, but we will still investigate.",
           "If you need an interpreter, tell us and we will arrange one at no cost to you.",
@@ -50,7 +50,7 @@ export const legalPages: PageDoc[] = [
         steps: [
           {
             title: "We acknowledge it",
-            body: "Within two business days, so you know it has been received and by whom.",
+            body: "Within one business day, so you know it has been received and by whom.",
           },
           {
             title: "We look into it",
@@ -58,7 +58,7 @@ export const legalPages: PageDoc[] = [
           },
           {
             title: "We respond",
-            body: "Within 30 days, in writing if you want it in writing, explaining what we found and what we are doing.",
+            body: "Within 21 days, in writing if you want it in writing, explaining what we found and what we are doing.",
           },
           {
             title: "You can escalate",
@@ -93,7 +93,7 @@ export const legalPages: PageDoc[] = [
       {
         _type: "ctaBand",
         heading: "Want to raise something now?",
-        body: "Email us at enquire@thehca.com.au, or use the contact form. Tell us it is a complaint and it will be handled as one.",
+        body: "Email us at admin@thehca.com.au, or use the contact form. Tell us it is a complaint and it will be handled as one.",
       },
     ],
   },

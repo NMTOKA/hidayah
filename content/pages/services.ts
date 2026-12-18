@@ -77,7 +77,7 @@ export const servicePages: PageDoc[] = [
             title: "Culturally responsive care",
             href: "/services/culturally-responsive-care",
             description:
-              "Workers matched to your participants' language, faith and gender preferences — decided at allocation, not left to the shift.",
+              "Workers will be matched to your participants' language, faith and gender preferences, decided at allocation rather than left to the shift.",
           },
         ],
       },
@@ -285,7 +285,7 @@ export const servicePages: PageDoc[] = [
         eyebrow: "More than cleaning",
         heading: "Often the person who sees the home most.",
         body:
-          "A household tasks worker may be in a participant's home more often than anyone else in their support team. We train our workers to notice what that makes visible, and to tell you.",
+          "A household tasks worker may be in a participant's home more often than anyone else in their support team. We will train our workers to notice what that makes visible, and to tell you.",
         tone: "warm",
         points: [
           "Changes in how someone is managing — spoiled food, unopened mail, missed medication",
@@ -298,7 +298,7 @@ export const servicePages: PageDoc[] = [
         _type: "featureSplit",
         id: "quality",
         eyebrow: "How we keep it safe",
-        heading: "What every worker has before they enter a participant's home.",
+        heading: "What every worker will have before they enter a participant's home.",
         body: "Checked before first delivery, tracked to expiry, evidence available on request.",
         tone: "tint",
         points: [
@@ -404,7 +404,7 @@ export const servicePages: PageDoc[] = [
     slug: "services/culturally-responsive-care",
     title: "Culturally responsive care",
     description:
-      "Workers matched to your participants' language, faith and gender preferences — decided at allocation rather than left to the shift.",
+      "Workers will be matched to your participants' language, faith and gender preferences, decided at allocation rather than left to the shift.",
     blocks: [
       {
         _type: "hero",
@@ -433,7 +433,7 @@ export const servicePages: PageDoc[] = [
           "These are commitments, not aspirations. Where we cannot meet one in your region, we will tell you before you engage us.",
         tone: "warm",
         points: [
-          "Workers matched on language when the service is allocated, not on request",
+          "Workers will be matched on language when the service is allocated, not on request",
           "A worker of the gender the household prefers, arranged at allocation",
           "Halal kitchens respected, including separate utensils and cleaning cloths",
           "Shoes off at the door, and household customs followed without being asked",
@@ -443,20 +443,21 @@ export const servicePages: PageDoc[] = [
         ],
       },
       {
-        /* ⚠️ UNVERIFIED CLAIM. The specific languages named below have not
-           been confirmed against the current workforce, and the same list is
-           asserted in content/pages/home.ts. A registered provider doing due
-           diligence will ask, so either confirm the list or cut it — do not
-           let it stand as a claim by default. Tracked in docs/ROADMAP.md
-           Phase 4. The page deliberately does not publish a count. */
+        /* This block used to name five community languages as workforce
+           capability. None was confirmed against the roster, so it was
+           cut. What stands here is the matching process, which is true
+           and is also the more useful answer: a language list is worth
+           nothing to a coordinator without the suburb and the shift
+           pattern attached to it. Publish a list again only when there
+           is a roster behind it. */
         _type: "richText",
         id: "languages",
-        heading: "Languages our workers speak",
+        heading: "If you need a language matched",
         tone: "tint",
         paragraphs: [
-          "Our workforce covers a number of community languages, including Arabic, Turkish, Urdu, Somali and Bengali.",
-          "We will not publish a total, because a total is the least useful number here. Which language is actually available depends on the region, the service and the shift pattern — a provider can truthfully claim twenty languages and still have nobody available in your participant's suburb on a Tuesday night.",
-          "So we confirm the current list against your specific requirement instead. Tell us the language, the region and the pattern, and we will tell you whether we can match it consistently or not at all.",
+          "We do not publish a list of languages, and we would treat another provider's list with caution. A list is the least useful thing here, because it answers the wrong question. So does a total: a provider can truthfully claim twenty languages and still have nobody available in your participant's suburb on a Tuesday night.",
+          "The question worth asking is whether a language can be matched for a specific participant, in a specific region, on a specific pattern — consistently, not once. That is the question we answer.",
+          "Tell us the language, the region and the pattern, and we will tell you whether we can match it consistently, only sometimes, or not at all. A no arrives before you commit a participant rather than after.",
         ],
       },
       {
@@ -520,7 +521,7 @@ export const servicePages: PageDoc[] = [
         _type: "featureSplit",
         id: "quality",
         eyebrow: "Before anyone delivers",
-        heading: "What every worker has first.",
+        heading: "What every worker will have first.",
         body: "Verified at source, tracked to expiry, evidence available on request.",
         tone: "tint",
         points: [
@@ -729,7 +730,7 @@ export const draftServicePages: PageDoc[] = [
           "Active overnight support and sleepovers",
           "Support with household routines and meals",
           "Working alongside a participant's existing support team",
-          "Workers matched on language, faith and gender preference",
+          "Workers will be matched on language, faith and gender preference",
         ],
       },
       {

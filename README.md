@@ -79,7 +79,7 @@ Service is **domestic assistance only**, and the service area is **Melbourne's n
 advertised personal care and nursing; those pages are parked in `draftServicePages` and
 `draftSectorPages` until the business expands. The director is Thien Basiroh.
 
-There is **no phone number** on the site. `enquire@thehca.com.au` is the only published
+There is **no phone number** on the site. `admin@thehca.com.au` is the only published
 contact channel.
 
 ## Running locally
@@ -90,6 +90,33 @@ cp .env.example .env.local   # then fill in DATABASE_URL
 npm run dev                  # http://localhost:3000
 npm run build
 ```
+
+### Checks
+
+```bash
+npm run typecheck
+npm run lint
+npm run a11y                 # axe-core, WCAG 2.2 AA, real browser
+```
+
+`npm run a11y` builds nothing — run `npm run build` first. It starts a production
+server on port 3210 (or reuses one already there), drives headless Chromium over one
+route per template at 1280×900, and exits non-zero on any violation, so it can gate a
+deploy. Pass `--url` to audit somewhere else, including the deployed site:
+
+```bash
+npm run a11y -- --url https://hidayah-jade.vercel.app
+```
+
+Two things worth knowing before trusting a green run. It uses a real browser rather
+than jsdom **because colour-contrast is the rule that matters most here**, and jsdom
+cannot compute it — it reports "incomplete" and the audit quietly proves nothing. And
+the viewport is 1280 deliberately: below roughly that width the footer collapses in a
+way that produces a known false positive on this site, so a narrow run is not evidence
+of a regression. Mobile layout is checked by hand.
+
+axe catches roughly a third of WCAG issues. A clean run means no *automatically
+detectable* violations — it is not a substitute for keyboard and screen-reader testing.
 
 ## Stack
 

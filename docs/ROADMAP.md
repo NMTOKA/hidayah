@@ -53,6 +53,23 @@ due-diligence answers are in `docs/PARTNER-FAQ.md`.
 > at the very end of [Phase 6](#phase-6--launch-gate). To put protection back, set
 > `ssoProtection` to `deploymentType: "all"` on the project.
 
+> ⚠️ **There is no delivery workforce yet.** The first support worker starts
+> **8 January 2027**. Until then nothing on the site may claim workers, training,
+> screening or language coverage in the present tense — the copy says "will" and
+> `/about/quality-and-safety` states the start date outright. The named community
+> languages (Arabic, Turkish, Urdu, Somali, Bengali) were removed from the home and
+> services pages on 19 Dec 2026 for the same reason. **Publish a language list only
+> when there is a roster to evidence it**, and move the tense back only as staff are
+> actually engaged and trained.
+
+> **Complaints SLA:** acknowledge within **1 business day**, respond within **21 days**,
+> matching the Risk Register. The site previously said 2 days and 30 days. The general
+> enquiry and referral target is a separate commitment and remains **2 business days**.
+
+> **Contact details** are single-sourced from `lib/site.ts`: `admin@thehca.com.au` and
+> `0426 940 929`, both confirmed against the business's records 19 Dec 2026. The home
+> page had a different number hard-coded; it now reads from `site.phone`.
+
 **The one thing blocking launch:** no confirmed regulatory classification. Until the
 Labour Hire Authority confirms whether labour hire licensing applies to subcontracted
 delivery, the site must not be made *findable* — `SITE_LIVE` stays false and the domain
@@ -105,7 +122,7 @@ on the site, all from `lib/site.ts`.
 - [x] **Phone number** — **removed from the site (16 Sep 2026)**, at the business's request.
       Email is now the only published contact channel, so every "call us" became "email
       us" — including the form fallback message and the complaints page
-- [~] 🔴 **Email address** — `enquire@thehca.com.au` (16 Sep 2026), replacing
+- [~] 🔴 **Email address** — `admin@thehca.com.au` (16 Sep 2026), replacing
       `nazirm@thehca.com.au`. The domain's mail is on Microsoft 365 (MX and SPF verified
       11 Sep 2026), but **confirm the `enquire@` mailbox or alias actually exists and
       someone reads it** — send a test message from an outside address. It is now the only
@@ -318,8 +335,10 @@ Registration is being pursued through **Provider+**. Meetings held 22 Oct, 11 No
 2 Dec 2026. The detail — document contents, register list, delegates, screening timeline —
 is in **`docs/GOVERNANCE.md`**; this is the tracker.
 
-**Registration groups in the application:** early childhood intervention, therapeutic
-supports, group-based activity in the community. Each has a nominated delegate holding
+**Registration groups in the application:** therapeutic supports, group-based activity
+in the community. (Early childhood intervention was listed here and on
+`/about/quality-and-safety` until 19 Dec 2026; it is not among the business's eleven
+groups and was removed from both.) Each has a nominated delegate holding
 professional body membership. `/about/quality-and-safety` names them as applied-for and
 explicitly not delivered. **They do not become services until registration is granted and
 the people to deliver them are engaged** — the site has already been corrected twice for
@@ -360,7 +379,7 @@ claiming capability ahead of fact.
 - [ ] Subcontract template reviewed
 - [ ] Privacy policy and terms published, lawyer-reviewed
 - [ ] ABN in the footer *(already done)*
-- [ ] `enquire@thehca.com.au` live and monitored — it is the only contact channel
+- [ ] `admin@thehca.com.au` live and monitored — it is the only contact channel
 - [ ] Resend sending, and a test enquiry confirmed received by a human
 - [ ] No placeholder statistics anywhere
 - [ ] **No fabricated content published** — no example vacancies, invented pay, invented

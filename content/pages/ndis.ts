@@ -29,7 +29,7 @@ export const ndisPages: PageDoc[] = [
     slug: "ndis/for-participants",
     title: "NDIS support for participants and families",
     description:
-      "Household tasks, personal care and community access for NDIS participants in Melbourne's north. For self-managed and plan-managed participants, with workers matched to your language and preferences.",
+      "Household tasks, personal care and community access for NDIS participants in Melbourne's north. For self-managed and plan-managed participants, with workers matched to your language and preferences. First workers start January 2027.",
     blocks: [
       {
         _type: "hero",
@@ -95,7 +95,7 @@ export const ndisPages: PageDoc[] = [
         points: [
           "The same worker wherever we can — not a different person every week",
           "If your worker cannot make it, you hear from us before the visit, not after",
-          "A worker who speaks your language where we can arrange it",
+          "A worker who speaks your language where we can arrange it — and a straight answer where we cannot",
           "A man or a woman for personal care, as you prefer, arranged from the start so you never have to ask",
           "We work to your routine. You should not have to fit around ours",
           "If something is not right, say so and we fix it. No awkwardness",

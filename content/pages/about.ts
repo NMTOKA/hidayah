@@ -149,7 +149,7 @@ export const aboutPages: PageDoc[] = [
           "A participant can receive technically correct support and still be poorly served by it. If the worker cannot speak their language, does not know why the utensils are kept separate, or treats prayer as an interruption to the schedule, the care is being delivered to someone else's idea of that household.",
           "Registered providers know this. Standard 1 makes diversity their obligation, and it is hardest to evidence exactly where their own workforce cannot match a client's language or faith. That is the gap we were built to close.",
           "We concluded that the fix is not better instructions at the bedside — it is the allocation decision. Match on language, gender and observance when the service is assigned, and most of what families complain about never happens. Leave it to the shift and no amount of cultural awareness training recovers it.",
-          "So we built a workforce deliberately rather than opportunistically, and we made our compliance inspectable, because a provider subcontracting delivery to us is accountable for our workers as if they were its own.",
+          "So we are building a workforce deliberately rather than opportunistically, and we made our compliance inspectable, because a provider subcontracting delivery to us is accountable for our workers as if they were its own.",
         ],
       },
       {
@@ -199,7 +199,7 @@ export const aboutPages: PageDoc[] = [
         paragraphs: [
           "Hidayah delivers NDIS supports as a subcontractor to registered providers, and directly for self-managed and plan-managed participants. Where a registered provider engages us, they hold the registration, the funding and the relationship with the participant.",
           "Subcontracting does not move their accountability to us. The supports are still delivered against their registration, so we are engaged under a written agreement that allocates screening, reporting and escalation explicitly rather than leaving them to goodwill.",
-          "Our workers meet the NDIS worker screening requirements and the NDIS Code of Conduct, and we keep the evidence current so it can be produced for any worker on request.",
+          "Every worker will meet the NDIS worker screening requirements and the NDIS Code of Conduct, and we will keep the evidence current so it can be produced for any worker on request.",
         ],
       },
       {
@@ -214,8 +214,9 @@ export const aboutPages: PageDoc[] = [
           "Our application for NDIS provider registration is with the NDIS Quality and Safeguards Commission and has not been granted. We are not a registered NDIS provider today and we will not describe ourselves as one.",
           "That is not a barrier to most of what we do. We deliver NDIS supports as a subcontractor to registered providers, and directly for self-managed and plan-managed participants — neither requires us to be registered.",
           "It does rule some things out, and we would rather say so here than in a meeting. We do not deliver supported independent living: since 1 July 2026 that requires registration regardless of how a participant's plan is managed. We also do not deliver specialist disability accommodation, behaviour support, or any support involving restrictive practices.",
-          "Our application covers early childhood intervention, therapeutic supports and group-based activity in the community, each with a nominated delegate who holds membership of the relevant professional body. None of those are supports we deliver today. They become available when the Commission grants the registration and the audit is passed — not before, and we will say so on this page when it happens.",
-          "Whether or not we are registered, the NDIS Code of Conduct applies to us and to every worker. Our workers hold NDIS Worker Screening Checks and complete the NDIS Worker Orientation Module before they support anyone.",
+          "Our application covers therapeutic supports and group-based activity in the community, each with a nominated delegate who holds membership of the relevant professional body. Neither is a support we deliver today. They become available when the Commission grants the registration and the audit is passed — not before, and we will say so on this page when it happens.",
+          "Whether or not we are registered, the NDIS Code of Conduct applies to us and to every worker. Every worker will hold a current NDIS Worker Screening Check and will have completed the NDIS Worker Orientation Module before they support anyone — checked before a first shift is allocated, not after.",
+          "We are being straight about the stage we are at: our first support worker starts on 8 January 2027. Until then we have no delivery workforce, and anything on this site written about workers describes what will be in place before a participant is supported, not a roster operating today.",
         ],
       },
       {

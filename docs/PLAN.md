@@ -180,7 +180,7 @@ culturally responsive care); Who we partner with (home care providers); Careers;
   service is real.
 - **Never invent** people, figures, vacancies or languages. Unverified claims are
   flagged in code comments.
-- **Contact is email only** — `enquire@thehca.com.au`. No phone number is published.
+- **Contact is email only** — `admin@thehca.com.au`. No phone number is published.
 - **Regulatory facts must be current and sourced.** The price caps claim was wrong for
   two months before it was caught.
 - The production URL is publicly reachable but not indexed. Attaching `thehca.com.au`
@@ -216,7 +216,7 @@ Nothing is delivered to a client until every item is done. Progress is tracked i
 - [ ] Privacy policy and website terms published, lawyer-reviewed
 - [ ] Care management platform chosen and set up; Xero and payroll set up with the correct
       SCHADS classification
-- [ ] `enquire@thehca.com.au` working and Resend configured, so enquiries reach a person
+- [ ] `admin@thehca.com.au` working and Resend configured, so enquiries reach a person
 - [ ] Funding in place
 - [ ] First workers cleared for delivery under HCA-SOP-01
 - [ ] First provider agreement signed, with screening, reporting and escalation allocated

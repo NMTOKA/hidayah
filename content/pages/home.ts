@@ -1,4 +1,5 @@
 import type { PageDoc } from "@/lib/content/types";
+import { site } from "@/lib/site";
 
 /**
  * Homepage — for registered NDIS providers.
@@ -92,7 +93,7 @@ export const homePage: PageDoc = {
           title: "Culturally responsive care",
           href: "/services/culturally-responsive-care",
           description:
-            "Workers matched to your participants' language, faith and gender preferences — at allocation, not left to the shift.",
+            "Workers will be matched to your participants' language, faith and gender preferences at allocation, not left to the shift.",
         },
       ],
     },
@@ -121,11 +122,15 @@ export const homePage: PageDoc = {
       body:
         "Culturally safe support is your obligation under the NDIS Practice Standards, and it is hardest to deliver for participants whose language or faith your own workforce cannot match. Letting someone into your home every week is personal. This is the part of our service we built deliberately.",
       tone: "warm",
-      /* ⚠️ The languages named in the first point are UNVERIFIED against the
-         current workforce. Same list appears on
-         /services/culturally-responsive-care. Confirm or cut before launch. */
+      /* The first point used to name five community languages — Arabic,
+         Turkish, Urdu, Somali, Bengali. None had been confirmed against
+         the workforce, and a registered provider doing due diligence
+         asks. Cut rather than restated: what is claimed now is the
+         allocation process, which is true today and is what actually
+         distinguishes the service. Do not put a language list back
+         without a roster to evidence it. */
       points: [
-        "Workers who speak your participants' languages — Arabic, Turkish, Urdu, Somali, Bengali and more",
+        "A worker who speaks your participant's language where we can match it — and a straight no where we cannot",
         "A worker of the gender the household prefers, arranged at allocation",
         "Halal kitchens respected, including separate utensils and cleaning cloths",
         "Shoes off at the door, and household customs followed without being asked",
@@ -168,7 +173,7 @@ export const homePage: PageDoc = {
       tone: "tint",
       paragraphs: [
         "Most of this site is written for the organisations who subcontract delivery to us. If you are a participant or a family member, you do not need any of that.",
-        "If your plan is self-managed or plan-managed you can come to us directly. Call us on 0435 632 118 and tell us what is hard at the moment, or read the page written for you.",
+        `If your plan is self-managed or plan-managed you can come to us directly. Call us on ${site.phone} and tell us what is hard at the moment, or read the page written for you.`,
       ],
     },
     {

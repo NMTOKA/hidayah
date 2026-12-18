@@ -240,7 +240,7 @@ Subject: **Hidayah Care Australia — response to your information request (ABN 
 > Kind regards,
 > [NAME]
 > [ROLE], Hidayah Care Australia Pty Ltd
-> ABN 68 701 505 857 · 0435 632 118 · nazirm@thehca.com.au
+> ABN 68 701 505 857 · 0426 940 929 · nazirm@thehca.com.au
 
 **Why it is built this way**
 

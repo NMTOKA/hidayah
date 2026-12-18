@@ -73,6 +73,10 @@ export function Logo({
         >
           Hidayah
         </span>
+        {/* The space matters: without it the two spans concatenate to
+            "HidayahCare Australia" in the accessible name, which then
+            fails WCAG 2.5.3 against any label that spells the name
+            properly. */}{" "}
         <span
           className="mt-1 whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.26em]"
           style={{ color: reversed ? "var(--color-navy-100)" : "var(--color-ink-600)" }}
