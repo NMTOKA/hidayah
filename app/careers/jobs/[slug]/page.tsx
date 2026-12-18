@@ -67,7 +67,7 @@ export default async function JobPage({ params }: PageProps<"/careers/jobs/[slug
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <section className="border-b border-sand-200 bg-jade-100">
+        <section className="border-b border-sand-200 bg-navy-100">
           <Container width="wide">
             <div className="py-12 sm:py-16">
               <p className="m-0">
@@ -77,13 +77,13 @@ export default async function JobPage({ params }: PageProps<"/careers/jobs/[slug
               </p>
               <h1 className="mt-4 text-3xl sm:text-4xl">{job.title}</h1>
               <div className="mt-5 flex flex-wrap gap-2">
-                <span className="rounded bg-white px-3 py-1 text-sm font-semibold text-jade-900">
+                <span className="rounded bg-white px-3 py-1 text-sm font-semibold text-navy-900">
                   {job.classification}
                 </span>
-                <span className="rounded bg-white px-3 py-1 text-sm font-semibold text-jade-900">
+                <span className="rounded bg-white px-3 py-1 text-sm font-semibold text-navy-900">
                   {job.basis}
                 </span>
-                <span className="rounded bg-white px-3 py-1 text-sm font-semibold text-jade-900">
+                <span className="rounded bg-white px-3 py-1 text-sm font-semibold text-navy-900">
                   {job.suburb}, {job.state}
                 </span>
               </div>

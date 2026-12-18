@@ -21,7 +21,7 @@ export function FormPageShell({
     <>
       <Header />
       <main id="main">
-        <section className="border-b border-sand-200 bg-jade-100">
+        <section className="border-b border-sand-200 bg-navy-100">
           <Container width="wide">
             <div className="py-14 sm:py-20">
               <p className="m-0 text-sm font-semibold uppercase tracking-[0.14em] text-gold-800">

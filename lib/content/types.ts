@@ -30,10 +30,10 @@ export type Block =
 
 export type Cta = { href: string; label: string };
 /** Tones a block may sit on. Blocks that render dark ink text accept
- * only LightSectionTone — putting them on jade-dark is unreadable, so
+ * only LightSectionTone — putting them on deep is unreadable, so
  * the type forbids it rather than leaving it to review. */
-export type LightSectionTone = "sand" | "jade-tint" | "gold-tint";
-export type SectionTone = LightSectionTone | "jade-dark";
+export type LightSectionTone = "sand" | "tint" | "warm";
+export type SectionTone = LightSectionTone | "deep";
 export type ServiceCard = {
   title: string;
   href: string;

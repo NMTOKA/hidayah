@@ -35,7 +35,7 @@ export default function NotFound() {
               <ButtonLink href="/">Go to the homepage</ButtonLink>
               <a
                 href={site.emailHref}
-                className="inline-flex min-h-[var(--tap-min)] items-center justify-center rounded-button border border-jade-700 px-6 py-3 font-semibold text-jade-700 no-underline hover:bg-jade-100"
+                className="inline-flex min-h-[var(--tap-min)] items-center justify-center rounded-button border border-navy-700 px-6 py-3 font-semibold text-navy-700 no-underline hover:bg-navy-100"
               >
                 Email {site.email}
               </a>

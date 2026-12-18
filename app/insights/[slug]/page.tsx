@@ -56,7 +56,7 @@ export default async function PostPage({ params }: PageProps<"/insights/[slug]">
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <section className="border-b border-sand-200 bg-jade-100">
+        <section className="border-b border-sand-200 bg-navy-100">
           <Container width="wide">
             <div className="py-12 sm:py-16">
               <p className="m-0">

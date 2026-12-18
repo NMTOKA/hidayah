@@ -6,13 +6,13 @@ export function StepProcess({
   heading,
   intro,
   steps,
-  tone = "jade-tint",
+  tone = "tint",
   id = "how-it-works",
 }: {
   heading: string;
   intro?: string;
   steps: Step[];
-  tone?: "sand" | "jade-tint" | "gold-tint";
+  tone?: "sand" | "tint" | "warm";
   id?: string;
 }) {
   return (
@@ -28,12 +28,22 @@ export function StepProcess({
         )}
         {/* An ordered list, so the sequence is conveyed structurally
             rather than only by the numerals being visible. */}
-        <ol className="m-0 mt-10 grid list-none gap-8 p-0 md:grid-cols-2 lg:grid-cols-4">
+        <ol className="m-0 mt-12 grid list-none gap-10 p-0 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li key={step.title}>
+            <li key={step.title} className="relative">
+              {/* A rule running from each marker to the next, so the
+                  steps read as one path rather than four tiles. It
+                  stops at the last step and is hidden wherever the
+                  grid wraps, where a line would point at nothing. */}
+              {i < steps.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-16 top-7 hidden h-px w-[calc(100%-3.5rem)] bg-sand-200 lg:block"
+                />
+              )}
               <span
                 aria-hidden="true"
-                className="flex h-14 w-14 items-center justify-center rounded-full bg-jade-700 font-heading text-xl font-semibold text-sand-50"
+                className="relative flex h-14 w-14 items-center justify-center rounded-pill bg-navy-900 font-heading text-xl font-semibold text-gold-400 ring-4 ring-navy-50"
               >
                 {i + 1}
               </span>

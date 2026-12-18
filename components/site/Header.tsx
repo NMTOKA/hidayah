@@ -104,11 +104,15 @@ export function Header() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-sand-200 bg-sand-50"
+      /* Translucent while scrolling, so the page reads as one surface
+       moving under the nav rather than two stacked panels. The
+       fallback is the solid sand, for browsers without backdrop-filter
+       and for forced-colours mode. */
+    className="sticky top-0 z-50 border-b border-sand-200 bg-sand-50 supports-[backdrop-filter]:bg-sand-50/85 supports-[backdrop-filter]:backdrop-blur-md"
     >
       {/* Utility bar — the direct contact route stays visible at every
           breakpoint. Email, because the site publishes no phone number. */}
-      <div className="bg-jade-900 text-sand-50">
+      <div className="bg-navy-900 text-sand-50">
         <Container width="wide">
           <div className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
             <p className="m-0">NDIS support in Melbourne&apos;s north</p>
@@ -162,7 +166,7 @@ export function Header() {
                           cancelClose();
                           setOpenMenu(openMenu === item.href ? null : item.href);
                         }}
-                        className="min-h-[var(--tap-min)] rounded-button px-3 py-2 text-sm font-semibold text-ink-900 hover:bg-jade-100"
+                        className="min-h-[var(--tap-min)] rounded-button px-3 py-2 text-sm font-semibold text-ink-900 hover:bg-navy-50"
                       >
                         {item.label}
                         <span aria-hidden="true" className="ml-1 text-[0.7em]">
@@ -178,7 +182,7 @@ export function Header() {
                             <Link
                               href={item.href}
                               onClick={() => setOpenMenu(null)}
-                              className="block rounded-button px-3 py-3 font-semibold no-underline hover:bg-jade-100"
+                              className="block rounded-button px-3 py-3 font-semibold no-underline hover:bg-navy-50"
                             >
                               {item.label} overview
                             </Link>
@@ -188,7 +192,7 @@ export function Header() {
                               <Link
                                 href={child.href}
                                 onClick={() => setOpenMenu(null)}
-                                className="block rounded-button px-3 py-3 no-underline hover:bg-jade-100"
+                                className="block rounded-button px-3 py-3 no-underline hover:bg-navy-50"
                               >
                                 <span className="block font-semibold text-ink-900">
                                   {child.label}
@@ -207,7 +211,7 @@ export function Header() {
                   ) : (
                     <Link
                       href={item.href}
-                      className="flex min-h-[var(--tap-min)] items-center rounded-button px-3 py-2 text-sm font-semibold text-ink-900 no-underline hover:bg-jade-100"
+                      className="flex min-h-[var(--tap-min)] items-center rounded-button px-3 py-2 text-sm font-semibold text-ink-900 no-underline hover:bg-navy-50"
                     >
                       {item.label}
                     </Link>
@@ -225,7 +229,7 @@ export function Header() {
           {/* Mobile toggle */}
           <button
             type="button"
-            className="min-h-[var(--tap-min)] rounded-button border border-jade-700 px-4 py-2 font-semibold text-jade-700 xl:hidden"
+            className="min-h-[var(--tap-min)] rounded-button border border-navy-700/35 px-4 py-2 font-semibold text-navy-700 transition-colors hover:border-navy-700 hover:bg-navy-50 xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             onClick={() => setMobileOpen(!mobileOpen)}

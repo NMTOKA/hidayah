@@ -20,7 +20,7 @@ export function PricingTable({
   columns: string[];
   rows: string[][];
   note?: string;
-  tone?: "sand" | "jade-tint" | "gold-tint";
+  tone?: "sand" | "tint" | "warm";
   id?: string;
 }) {
   return (
@@ -42,7 +42,7 @@ export function PricingTable({
                   <th
                     key={c}
                     scope="col"
-                    className="border-b-2 border-jade-700 px-4 py-3 text-sm font-bold uppercase tracking-wider text-ink-900"
+                    className="border-b-2 border-navy-700 px-4 py-3 text-sm font-bold uppercase tracking-wider text-ink-900"
                   >
                     {c}
                   </th>

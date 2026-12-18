@@ -75,7 +75,7 @@ export function Logo({
         </span>
         <span
           className="mt-1 whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.26em]"
-          style={{ color: reversed ? "var(--color-jade-100)" : "var(--color-ink-600)" }}
+          style={{ color: reversed ? "var(--color-navy-100)" : "var(--color-ink-600)" }}
         >
           Care Australia
         </span>

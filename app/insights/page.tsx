@@ -18,7 +18,7 @@ export default async function InsightsPage() {
     <>
       <Header />
       <main id="main">
-        <section className="border-b border-sand-200 bg-jade-100">
+        <section className="border-b border-sand-200 bg-navy-100">
           <Container width="wide">
             <div className="py-14 sm:py-20">
               <h1 className="text-3xl sm:text-4xl">Insights</h1>
@@ -36,7 +36,7 @@ export default async function InsightsPage() {
                 <li key={post.slug}>
                   <Link
                     href={`/insights/${post.slug}`}
-                    className="group flex h-full flex-col rounded-card border border-sand-200 bg-white p-6 no-underline shadow-card transition-colors hover:border-jade-500"
+                    className="group flex h-full flex-col rounded-card border border-sand-200 bg-white p-6 no-underline shadow-card transition-colors hover:border-navy-600"
                   >
                     <span className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-800">
                       {post.category}

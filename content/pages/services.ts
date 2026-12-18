@@ -104,7 +104,7 @@ export const servicePages: PageDoc[] = [
         eyebrow: "When providers engage us",
         heading: "The gaps subcontracting actually fills.",
         body: "Most partners start with one of these and widen the scope later.",
-        tone: "jade-tint",
+        tone: "tint",
         points: [
           "Participants assessed for supports you cannot yet schedule",
           "Suburbs where you have participants but no workforce",
@@ -117,7 +117,7 @@ export const servicePages: PageDoc[] = [
       {
         _type: "faqAccordion",
         heading: "What providers ask us first",
-        tone: "gold-tint",
+        tone: "warm",
         items: [
           {
             q: "Are you a registered provider?",
@@ -178,7 +178,7 @@ export const servicePages: PageDoc[] = [
       {
         _type: "stepProcess",
         heading: "How an arrangement starts",
-        tone: "jade-tint",
+        tone: "tint",
         steps: [
           {
             title: "Scope conversation",
@@ -286,7 +286,7 @@ export const servicePages: PageDoc[] = [
         heading: "Often the person who sees the home most.",
         body:
           "A household tasks worker may be in a participant's home more often than anyone else in their support team. We train our workers to notice what that makes visible, and to tell you.",
-        tone: "gold-tint",
+        tone: "warm",
         points: [
           "Changes in how someone is managing — spoiled food, unopened mail, missed medication",
           "New hazards — a loose rug, a broken rail, a bathroom that has become unsafe",
@@ -300,7 +300,7 @@ export const servicePages: PageDoc[] = [
         eyebrow: "How we keep it safe",
         heading: "What every worker has before they enter a participant's home.",
         body: "Checked before first delivery, tracked to expiry, evidence available on request.",
-        tone: "jade-tint",
+        tone: "tint",
         points: [
           "NDIS Worker Screening Checks for workers in risk-assessed roles",
           "NDIS Code of Conduct training completed and recorded",
@@ -356,7 +356,7 @@ export const servicePages: PageDoc[] = [
         heading: "Trained, recorded, and enforceable.",
         body:
           "The NDIS Code of Conduct applies to us and to every one of our workers, whether or not we are registered. You must take reasonable steps to ensure compliance — here is how we make that demonstrable.",
-        tone: "jade-tint",
+        tone: "tint",
         points: [
           "Code of Conduct training completed before first delivery, and refreshed",
           "Records available for any worker on request",
@@ -431,7 +431,7 @@ export const servicePages: PageDoc[] = [
         heading: "What we actually do at allocation.",
         body:
           "These are commitments, not aspirations. Where we cannot meet one in your region, we will tell you before you engage us.",
-        tone: "gold-tint",
+        tone: "warm",
         points: [
           "Workers matched on language when the service is allocated, not on request",
           "A worker of the gender the household prefers, arranged at allocation",
@@ -452,7 +452,7 @@ export const servicePages: PageDoc[] = [
         _type: "richText",
         id: "languages",
         heading: "Languages our workers speak",
-        tone: "jade-tint",
+        tone: "tint",
         paragraphs: [
           "Our workforce covers a number of community languages, including Arabic, Turkish, Urdu, Somali and Bengali.",
           "We will not publish a total, because a total is the least useful number here. Which language is actually available depends on the region, the service and the shift pattern — a provider can truthfully claim twenty languages and still have nobody available in your participant's suburb on a Tuesday night.",
@@ -522,7 +522,7 @@ export const servicePages: PageDoc[] = [
         eyebrow: "Before anyone delivers",
         heading: "What every worker has first.",
         body: "Verified at source, tracked to expiry, evidence available on request.",
-        tone: "jade-tint",
+        tone: "tint",
         points: [
           "Certificate III in Individual Support, or actively working towards it",
           "NDIS Worker Screening Check, verified at source and tracked to expiry",
@@ -538,7 +538,7 @@ export const servicePages: PageDoc[] = [
         _type: "richText",
         id: "scope-limits",
         heading: "What we do not do",
-        tone: "gold-tint",
+        tone: "warm",
         paragraphs: [
           "We do not deliver nursing or any clinical procedure. Wound care, injections, catheter and PEG management and clinical assessment are outside our scope, and we will say so rather than stretch to win work.",
           "We do not deliver supported independent living, specialist disability accommodation, behaviour support, or anything involving restrictive practices. Our NDIS registration application has not been granted, and since 1 July 2026 supported independent living requires registration however a participant's plan is managed.",
@@ -595,7 +595,7 @@ export const servicePages: PageDoc[] = [
         heading: "What transport actually requires.",
         body:
           "Carrying someone in a car is a real risk, and it is where under-prepared providers get caught out.",
-        tone: "jade-tint",
+        tone: "tint",
         points: [
           "A current, valid driver licence, verified and re-checked",
           "Comprehensive motor insurance covering the carriage of participants",
@@ -666,7 +666,7 @@ export const draftServicePages: PageDoc[] = [
         eyebrow: "Before delivery",
         heading: "What is verified.",
         body: "Tracked to expiry, not checked once at onboarding.",
-        tone: "jade-tint",
+        tone: "tint",
         points: [
           "AHPRA registration verified at source and monitored for changes",
           "Medication endorsement recorded where held",

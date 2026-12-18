@@ -9,11 +9,11 @@ import { defineType, defineField, defineArrayMember } from "sanity";
  */
 
 /** Tones a block may sit on. Blocks that render dark ink text must not
- *  offer jade-dark: dark ink on a dark ground is unreadable. */
+ *  offer deep: dark ink on a dark ground is unreadable. */
 const LIGHT_TONES = [
   { title: "Sand (default)", value: "sand" },
-  { title: "Jade tint", value: "jade-tint" },
-  { title: "Gold tint", value: "gold-tint" },
+  { title: "Jade tint", value: "tint" },
+  { title: "Gold tint", value: "warm" },
 ];
 
 const toneField = defineField({

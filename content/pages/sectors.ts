@@ -116,7 +116,7 @@ export const sectorPages: PageDoc[] = [
         _type: "richText",
         id: "registration",
         heading: "What we cannot take on yet",
-        tone: "gold-tint",
+        tone: "warm",
         paragraphs: [
           "Our NDIS registration application is with the Quality and Safeguards Commission and has not been granted. We will not claim otherwise, and you can check the register yourself.",
           "That rules out supported independent living. Since 1 July 2026 SIL requires registration regardless of how a participant\u2019s plan is managed, and the transition pathway applies only to providers already delivering it before that date \u2014 which we were not. If a subcontractor offers you SIL without registration, that is worth a second look.",
@@ -149,7 +149,7 @@ export const sectorPages: PageDoc[] = [
         eyebrow: "Before delivery",
         heading: "Screening and training.",
         body: "Verified before a first shift and tracked to expiry.",
-        tone: "jade-tint",
+        tone: "tint",
         points: [
           "NDIS Worker Screening Check, verified and monitored",
           "NDIS Worker Orientation Module completed",
@@ -208,7 +208,7 @@ export const sectorPages: PageDoc[] = [
         heading: "Three supports, done properly.",
         body:
           "We would rather do a narrow range consistently than a wide one unreliably. If a participant needs something outside this, we will say so and suggest where to look.",
-        tone: "jade-tint",
+        tone: "tint",
         points: [
           "Household tasks \u2014 cleaning, laundry, linen, keeping a home safe to use",
           "Personal care \u2014 showering, dressing, grooming, mobility support",

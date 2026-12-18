@@ -45,7 +45,7 @@ export const careerPages: PageDoc[] = [
         eyebrow: "Who we hire",
         heading: "Roles we recruit for.",
         body: "We deliver household tasks, personal care and community access to NDIS participants in their own homes in Melbourne's north, so that is who we hire for now. If you work in another part of the sector, register anyway — we plan to add more supports.",
-        tone: "jade-tint",
+        tone: "tint",
         points: [
           "Domestic assistance workers — cleaning, laundry and household tasks",
           "People who speak a community language as well as English",
@@ -100,7 +100,7 @@ export const careerPages: PageDoc[] = [
         heading: "A workforce that reflects the people we support.",
         body:
           "Our multilingual staff are central to how we deliver care, not a diversity statistic. If you speak a community language, that is a skill we pay attention to and actively look for.",
-        tone: "gold-tint",
+        tone: "warm",
         points: [
           "Prayer time and prayer space respected during shifts",
           "Rostering that accommodates Ramadan and religious observances",

@@ -14,18 +14,19 @@ export function CtaBand({
   primaryLabel?: string;
 }) {
   return (
-    <Section tone="jade-dark" labelledBy="cta-heading">
+    /* Plain navy, deliberately. The hero's arc motif was repeated here
+       first and it swept straight through the heading and the buttons:
+       the band carries the action, and the identity is already made
+       above. One bold surface per page, not two. */
+    <Section tone="deep" labelledBy="cta-heading" className="relative">
       <Container width="wide">
-        <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col items-start gap-10 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2
-              id="cta-heading"
-              className="text-2xl text-sand-50 sm:text-3xl"
-            >
+            <h2 id="cta-heading" className="text-2xl text-sand-50 sm:text-3xl">
               {heading}
             </h2>
             {body && (
-              <p className="prose-measure mt-4 mb-0 text-lg text-jade-100">
+              <p className="prose-measure mt-4 mb-0 text-lg text-navy-100">
                 {body}
               </p>
             )}
@@ -36,12 +37,9 @@ export function CtaBand({
             <ButtonLink href={primaryHref} variant="secondary" size="lg">
               {primaryLabel}
             </ButtonLink>
-            <a
-              href={site.emailHref}
-              className="inline-flex min-h-[3.5rem] items-center justify-center rounded-button border border-sand-50 px-8 py-4 text-lg font-semibold text-sand-50 no-underline hover:bg-white/10"
-            >
+            <ButtonLink href={site.emailHref} variant="onDark" size="lg">
               Email us
-            </a>
+            </ButtonLink>
           </div>
         </div>
       </Container>

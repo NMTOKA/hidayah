@@ -46,7 +46,7 @@ export const legalPages: PageDoc[] = [
       {
         _type: "stepProcess",
         heading: "What happens after you tell us",
-        tone: "jade-tint",
+        tone: "tint",
         steps: [
           {
             title: "We acknowledge it",
@@ -73,7 +73,7 @@ export const legalPages: PageDoc[] = [
         heading: "You do not have to come to us first.",
         body:
           "These are free, independent, and available to you whether or not you have raised the issue with us.",
-        tone: "gold-tint",
+        tone: "warm",
         points: [
           "NDIS Quality and Safeguards Commission — 1800 035 544, ndiscommission.gov.au",
           "Disability advocacy — free and independent, found through the Disability Advocacy Finder at ask.disabilityadvocacyfinder.dss.gov.au",
@@ -230,7 +230,7 @@ export const legalPages: PageDoc[] = [
         _type: "richText",
         id: "tell",
         heading: "Tell us when we get it wrong",
-        tone: "jade-tint",
+        tone: "tint",
         paragraphs: [
           "Automated testing does not catch everything, and we would rather hear about a problem than assume there is not one.",
           "If any part of this site is difficult to use, contact us and describe what happened and what you were using — a screen reader, magnification, keyboard only, voice control. We will fix it and tell you when it is done.",

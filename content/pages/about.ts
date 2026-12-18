@@ -109,7 +109,7 @@ export const aboutPages: PageDoc[] = [
         _type: "richText",
         id: "clinical",
         heading: "Clinical governance",
-        tone: "jade-tint",
+        tone: "tint",
         paragraphs: [
           "We deliver domestic assistance, which is not a clinical service, and we do not currently employ nurses. If we add clinical services, this page will name the person who holds clinical governance responsibility before we deliver any of them.",
         ],
@@ -158,7 +158,7 @@ export const aboutPages: PageDoc[] = [
         eyebrow: "What we hold ourselves to",
         heading: "Four things we do not compromise on.",
         body: "These are the standards we would want applied to our own families.",
-        tone: "jade-tint",
+        tone: "tint",
         points: [
           "Tell people the truth, including when it costs us the work",
           "Match workers to households properly, every time",
@@ -209,7 +209,7 @@ export const aboutPages: PageDoc[] = [
         _type: "richText",
         id: "ndis",
         heading: "Our NDIS position",
-        tone: "gold-tint",
+        tone: "warm",
         paragraphs: [
           "Our application for NDIS provider registration is with the NDIS Quality and Safeguards Commission and has not been granted. We are not a registered NDIS provider today and we will not describe ourselves as one.",
           "That is not a barrier to most of what we do. We deliver NDIS supports as a subcontractor to registered providers, and directly for self-managed and plan-managed participants — neither requires us to be registered.",
@@ -272,7 +272,7 @@ export const aboutPages: PageDoc[] = [
         _type: "richText",
         id: "raise",
         heading: "Raising a concern",
-        tone: "gold-tint",
+        tone: "warm",
         paragraphs: [
           "Tell us first if you are comfortable doing so — we would rather hear it and fix it. But you are not required to.",
           "Contact the NDIS Quality and Safeguards Commission on 1800 035 544.",

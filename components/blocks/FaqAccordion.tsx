@@ -12,7 +12,7 @@ export function FaqAccordion({
 }: {
   heading: string;
   items: { q: string; a: string }[];
-  tone?: "sand" | "jade-tint" | "gold-tint";
+  tone?: "sand" | "tint" | "warm";
   id?: string;
 }) {
   return (
@@ -31,7 +31,7 @@ export function FaqAccordion({
                 <span>{item.q}</span>
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-jade-700 transition-transform group-open:rotate-45"
+                  className="shrink-0 text-navy-700 transition-transform group-open:rotate-45"
                 >
                   +
                 </span>

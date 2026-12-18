@@ -41,7 +41,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/careers/job
     <>
       <Header />
       <main id="main">
-        <section className="border-b border-sand-200 bg-jade-100">
+        <section className="border-b border-sand-200 bg-navy-100">
           <Container width="wide">
             <div className="py-14 sm:py-20">
               <h1 className="text-3xl sm:text-4xl">Find a job</h1>
@@ -90,7 +90,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/careers/job
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[var(--tap-min)] items-center justify-center rounded-button bg-jade-700 px-6 py-3 font-semibold text-sand-50 hover:bg-jade-900"
+                  className="inline-flex min-h-[var(--tap-min)] items-center justify-center rounded-button bg-navy-700 px-6 py-3 font-semibold text-sand-50 hover:bg-navy-900"
                 >
                   Apply filters
                 </button>
@@ -146,17 +146,17 @@ export default async function JobsPage({ searchParams }: PageProps<"/careers/job
                   <li key={job.slug}>
                     <Link
                       href={`/careers/jobs/${job.slug}`}
-                      className="group flex h-full flex-col rounded-card border border-sand-200 bg-white p-6 no-underline shadow-card transition-colors hover:border-jade-500"
+                      className="group flex h-full flex-col rounded-card border border-sand-200 bg-white p-6 no-underline shadow-card transition-colors hover:border-navy-600"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded bg-jade-100 px-2 py-1 text-xs font-semibold text-jade-900">
+                        <span className="rounded bg-navy-100 px-2 py-1 text-xs font-semibold text-navy-900">
                           {job.classification}
                         </span>
                         <span className="rounded bg-gold-100 px-2 py-1 text-xs font-semibold text-gold-800">
                           {job.basis}
                         </span>
                         {job.featured && (
-                          <span className="rounded bg-jade-700 px-2 py-1 text-xs font-semibold text-sand-50">
+                          <span className="rounded bg-navy-700 px-2 py-1 text-xs font-semibold text-sand-50">
                             Featured
                           </span>
                         )}
@@ -169,7 +169,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/careers/job
                         <p className="mt-1 mb-0 text-ink-600">{job.salary}</p>
                       )}
                       <p className="mt-3 mb-0 text-ink-600">{job.summary}</p>
-                      <span aria-hidden="true" className="mt-5 font-semibold text-jade-700">
+                      <span aria-hidden="true" className="mt-5 font-semibold text-navy-700">
                         View role →
                       </span>
                     </Link>

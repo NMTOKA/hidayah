@@ -77,7 +77,7 @@ export const ndisPages: PageDoc[] = [
         _type: "richText",
         id: "managed",
         heading: "Can you use us? It depends how your plan is managed",
-        tone: "jade-tint",
+        tone: "tint",
         paragraphs: [
           "If your plan is self-managed, you choose any provider you like. You can use us directly.",
           "If your plan is plan-managed, your plan manager pays our invoices and you can use us directly for the supports listed above.",
@@ -141,7 +141,7 @@ export const ndisPages: PageDoc[] = [
         heading: "Things we will never make hard.",
         body:
           "You do not have to be grateful for support you are entitled to, and complaining will never affect the support you get from us.",
-        tone: "gold-tint",
+        tone: "warm",
         points: [
           "You can change your worker, at any time, without explaining why",
           "You can stop using us, at any time. Our agreement will say how much notice, and it will be reasonable",

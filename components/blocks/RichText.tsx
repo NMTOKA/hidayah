@@ -8,7 +8,7 @@ export function RichText({
 }: {
   heading?: string;
   paragraphs: string[];
-  tone?: "sand" | "jade-tint" | "gold-tint";
+  tone?: "sand" | "tint" | "warm";
   id?: string;
 }) {
   return (

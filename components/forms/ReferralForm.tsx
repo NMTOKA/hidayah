@@ -12,7 +12,7 @@ export function ReferralForm() {
 
   if (state.ok) {
     return (
-      <div role="status" className="rounded-card border-2 border-jade-700 bg-jade-100 p-8">
+      <div role="status" className="rounded-card border-2 border-navy-700 bg-navy-100 p-8">
         <h2 className="text-xl">Referral received</h2>
         <p className="mt-3 mb-0 text-ink-900">{state.message}</p>
       </div>
@@ -107,7 +107,7 @@ export function ReferralForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-[3.5rem] w-full items-center justify-center rounded-button bg-jade-700 px-8 py-4 text-lg font-semibold text-sand-50 hover:bg-jade-900 disabled:opacity-60 sm:w-auto"
+        className="inline-flex min-h-[3.5rem] w-full items-center justify-center rounded-button bg-navy-700 px-8 py-4 text-lg font-semibold text-sand-50 hover:bg-navy-900 disabled:opacity-60 sm:w-auto"
       >
         {pending ? "Sending…" : "Send referral"}
       </button>

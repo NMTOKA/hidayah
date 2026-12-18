@@ -120,7 +120,7 @@ export const homePage: PageDoc = {
       heading: "Your CALD participants, properly supported.",
       body:
         "Culturally safe support is your obligation under the NDIS Practice Standards, and it is hardest to deliver for participants whose language or faith your own workforce cannot match. Letting someone into your home every week is personal. This is the part of our service we built deliberately.",
-      tone: "gold-tint",
+      tone: "warm",
       /* ⚠️ The languages named in the first point are UNVERIFIED against the
          current workforce. Same list appears on
          /services/culturally-responsive-care. Confirm or cut before launch. */
@@ -165,7 +165,7 @@ export const homePage: PageDoc = {
       _type: "richText",
       id: "participants",
       heading: "An NDIS participant, or a family member?",
-      tone: "jade-tint",
+      tone: "tint",
       paragraphs: [
         "Most of this site is written for the organisations who subcontract delivery to us. If you are a participant or a family member, you do not need any of that.",
         "If your plan is self-managed or plan-managed you can come to us directly. Call us on 0435 632 118 and tell us what is hard at the moment, or read the page written for you.",

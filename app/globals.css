@@ -21,8 +21,20 @@
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
     line-height: var(--leading-heading);
-    color: var(--color-jade-900);
+    color: var(--color-navy-900);
     text-wrap: balance;
+  }
+
+  /* Display sizes need negative tracking to stop the serif opening
+     up; body-size headings do not, so the rule is scoped by element
+     rather than applied to every heading. */
+  h1 { letter-spacing: -0.021em; }
+  h2 { letter-spacing: -0.015em; }
+  h3 { letter-spacing: -0.008em; }
+
+  ::selection {
+    background-color: var(--color-gold-400);
+    color: var(--color-ink-900);
   }
 
   p, li {
@@ -32,7 +44,7 @@
   /* A visible, high-contrast focus ring everywhere. Never remove
      this — keyboard and switch-device users depend on it. */
   :focus-visible {
-    outline: 3px solid var(--color-jade-700);
+    outline: 3px solid var(--color-navy-700);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -40,7 +52,7 @@
   /* Links in prose are underlined. Colour alone must never be
      the only signal that something is a link. */
   a {
-    color: var(--color-jade-700);
+    color: var(--color-navy-700);
     text-underline-offset: 0.2em;
   }
 
@@ -57,7 +69,7 @@
     left: 0.5rem;
     top: -100%;
     z-index: 100;
-    background: var(--color-jade-900);
+    background: var(--color-navy-900);
     color: var(--color-sand-50);
     padding: 0.75rem 1.25rem;
     border-radius: var(--radius-button);

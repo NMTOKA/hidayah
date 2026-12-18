@@ -190,7 +190,7 @@ export function CheckboxField({
           type="checkbox"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-1 h-6 w-6 shrink-0 accent-jade-700"
+          className="mt-1 h-6 w-6 shrink-0 accent-navy-700"
         />
         <label htmlFor={id} className="text-ink-900">
           {label}
