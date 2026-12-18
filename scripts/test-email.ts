@@ -52,10 +52,10 @@ const resend = new Resend(key);
 /* Realistic sample data, clearly marked as a test so nobody actions it. */
 const samples = [
   {
-    label: "Enquiry notification (aged care)",
+    label: "Enquiry notification (provider)",
     ...enquiryNotification({
-      kind: "aged_care",
-      kindLabel: "Aged care for myself or a family member",
+      kind: "staffing",
+      kindLabel: "We are a registered provider looking to subcontract",
       name: "[TEST] Fatima Rahman",
       email: "fatima@example.com",
       phone: "0400 000 000",
@@ -108,7 +108,7 @@ const samples = [
       clientInitials: "AB",
       clientPostcode: "2000",
       serviceNeeded: "Daily personal care",
-      fundingType: "Support at Home",
+      fundingType: "NDIS",
       urgency: "Immediate",
       notes: "This is a TEST — no action needed.",
       id: "test-0003",
@@ -167,7 +167,6 @@ async function main() {
   } else {
     console.log(`\nForm submissions will be routed to: ${inbox}`);
     const perStream = [
-      ["INBOX_AGED_CARE", "aged care"],
       ["INBOX_NDIS", "NDIS"],
       ["INBOX_STAFFING", "staffing"],
       ["INBOX_CAREERS", "careers"],

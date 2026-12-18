@@ -12,7 +12,7 @@ const PROFESSIONS = [
   "Registered Nurse",
   "Enrolled Nurse",
   "Assistant in Nursing",
-  "Aged care / support worker",
+  "Support worker",
   "Disability support worker",
   "Allied health professional",
   "Allied health assistant",

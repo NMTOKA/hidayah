@@ -70,7 +70,7 @@ export const statBand = defineType({
   title: "Stat band",
   type: "object",
   description:
-    "Only publish real, verifiable figures. Invented statistics on an aged care site are a trust problem.",
+    "Only publish real, verifiable figures. Invented statistics on a disability care site are a trust problem.",
   fields: [
     defineField({
       name: "stats",
@@ -111,7 +111,7 @@ export const serviceGrid = defineType({
             defineField({
               name: "audience",
               type: "string",
-              description: "Small label above the title, e.g. 'For older people & families'",
+              description: "Small label above the title, e.g. 'For participants & families'",
             }),
             defineField({ name: "title", type: "string", validation: (r) => r.required() }),
             defineField({ name: "href", type: "string", validation: (r) => r.required() }),

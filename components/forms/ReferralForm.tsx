@@ -70,8 +70,6 @@ export function ReferralForm() {
             label="Funding"
             options={[
               { value: "", label: "Select…" },
-              { value: "Support at Home", label: "Support at Home" },
-              { value: "CHSP", label: "CHSP" },
               { value: "NDIS", label: "NDIS" },
               { value: "Private", label: "Private / self funded" },
               { value: "Unknown", label: "Not sure yet" },

@@ -10,14 +10,14 @@ import type { PageDoc } from "@/lib/content/types";
  * than ordinary personal information.
  *
  * The feedback and complaints page is a regulatory requirement under the
- * Aged Care Act 2024, and must name the external escalation paths.
+ * NDIS Practice Standards, and must name the external escalation paths.
  */
 export const legalPages: PageDoc[] = [
   {
     slug: "legal/feedback-and-complaints",
     title: "Feedback and complaints",
     description:
-      "How to raise a concern about Hidayah Care Australia, what happens next, and how to escalate to the Aged Care Quality and Safety Commission or the NDIS Commission.",
+      "How to raise a concern about Hidayah Care Australia, what happens next, and how to escalate to the NDIS Quality and Safeguards Commission.",
     blocks: [
       {
         _type: "hero",
@@ -75,9 +75,8 @@ export const legalPages: PageDoc[] = [
           "These are free, independent, and available to you whether or not you have raised the issue with us.",
         tone: "gold-tint",
         points: [
-          "Aged Care Quality and Safety Commission — 1800 951 822, agedcarequality.gov.au",
           "NDIS Quality and Safeguards Commission — 1800 035 544, ndiscommission.gov.au",
-          "Older Persons Advocacy Network (OPAN) — 1800 700 600, free and independent advocacy",
+          "Disability advocacy — free and independent, found through the Disability Advocacy Finder at ask.disabilityadvocacyfinder.dss.gov.au",
           "Translating and Interpreting Service — 131 450",
           "Office of the Australian Information Commissioner, for privacy complaints — 1300 363 992",
         ],
@@ -87,7 +86,7 @@ export const legalPages: PageDoc[] = [
         id: "advocates",
         heading: "Getting help to complain",
         paragraphs: [
-          "If you would rather not do this alone, an advocate can speak on your behalf. OPAN provides free, independent advocacy for older people on 1800 700 600, and there are similar services for NDIS participants.",
+          "If you would rather not do this alone, an advocate can speak on your behalf. Disability advocacy is free and independent of us, and you can find a service near you through the Disability Advocacy Finder, or ask the NDIS Commission on 1800 035 544 to point you to one.",
           "An advocate does not work for us and is not on our side. That is the point of them.",
         ],
       },
@@ -123,10 +122,10 @@ export const legalPages: PageDoc[] = [
            information, which is sensitive information requiring explicit
            consent; what is collected from care recipients, job applicants and
            website visitors; the purposes of collection; disclosure to
-           contracted workers, government agencies including Services Australia
-           and My Aged Care, and to our technology suppliers; that form
+           contracted workers, government agencies including the NDIA and the
+           NDIS Commission, and to our technology suppliers; that form
            submissions are stored in Australia while some suppliers process
-           data overseas; how long records are kept, given aged care record
+           data overseas; how long records are kept, given NDIS record
            retention obligations; how to access and correct your information;
            and how to complain, including to the Office of the Australian
            Information Commissioner on 1300 363 992. It must also name the
@@ -178,7 +177,7 @@ export const legalPages: PageDoc[] = [
         heading: "Using this website",
         paragraphs: [
           "Everything on this site is general information. It is not clinical, financial or legal advice, and it is not a substitute for a conversation about a specific situation.",
-          "Where we describe government programs, funding levels, price caps or regulatory obligations, we describe them as they stand at the time of writing. Aged care policy is changing quickly and these details do change — check the current position with the relevant department or regulator before relying on it.",
+          "Where we describe government programs, funding levels, price limits or regulatory obligations, we describe them as they stand at the time of writing. NDIS policy and pricing change regularly — the NDIA republishes its price limits each year — so check the current position with the relevant agency or regulator before relying on it.",
           "Nothing on this site is an offer, a service agreement or a subcontract. Any arrangement between Hidayah and a registered provider is set out in a written agreement, and any arrangement with a worker is set out in their contract of employment.",
           "The text, brand and design of this site belong to Hidayah Care Australia Pty Ltd. Links to other organisations are provided because they are useful; we do not control what they publish.",
           "These terms are governed by the law of Victoria, Australia.",
@@ -203,7 +202,7 @@ export const legalPages: PageDoc[] = [
         eyebrow: "Accessibility",
         heading: "If this site does not work for you, that is our problem to fix.",
         body:
-          "We provide services to older people and to people with disability. A website they cannot use would be a poor advertisement for our understanding of either.",
+          "We provide supports to people with disability, and often to their families. A website they cannot use would be a poor advertisement for our understanding of accessibility.",
         primary: { href: "/contact", label: "Report an accessibility problem" },
       },
       {

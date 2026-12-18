@@ -48,7 +48,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/careers/job
               <p className="prose-measure mt-5 text-lg text-ink-600">
                 {boardIsEmpty
                   ? "We have no vacancies open right now. Register with us and we will contact you when something suits — we would rather hear from you before a role opens than advertise into a rush."
-                  : "Roles across aged care, disability and community settings. If nothing here suits, register with us and we will contact you when something does."}
+                  : "Roles across disability and community settings. If nothing here suits, register with us and we will contact you when something does."}
               </p>
             </div>
           </Container>

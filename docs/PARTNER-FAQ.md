@@ -19,10 +19,11 @@ Anything in **[SQUARE BRACKETS]** is a fact only you can supply. Do not send wit
 
 **Your answer:**
 - Hidayah Care Australia Pty Ltd, **ABN 68 701 505 857**, active and GST-registered.
-- Registered business name: Hidayah Care Australia Aged Care & Disability Support.
-- An **associated provider** under the Aged Care Act 2024 — we deliver funded services on
-  behalf of registered providers, under subcontract, using our own workers under our own
-  supervision. We hold no registration of our own and never claim to.
+- Registered name: Hidayah Care Australia Pty Ltd.
+- A disability support provider delivering **NDIS supports** on behalf of registered
+  providers, under subcontract, using our own workers under our own supervision — and
+  directly for self- and plan-managed participants. Our NDIS registration application is
+  with the Commission and has not been granted; we never claim otherwise.
 - **[CONFIRM: operating since — the ABN is active from 18 August 2026.]**
 - **[CONFIRM: existing provider partnerships — if none, say so.]**
 
@@ -60,8 +61,8 @@ visit proves it.
 
 ### 3. Pricing — hourly rates, GST, minimum booking, surcharges
 
-**What they are really asking:** does this fit inside what I can charge a client from a
-quarterly Support at Home budget?
+**What they are really asking:** does this leave me anything inside the NDIS price limit,
+which I also cannot exceed?
 
 **Do not quote a number until you know the service mix, the suburbs and the volume.** A rate
 quoted blind is either unprofitable or uncompetitive. Say that — it reads as competence:
@@ -111,7 +112,8 @@ fear, and a subcontractor who *reports* a problem early is rarer than one who ha
 - Qualifications: **[CONFIRM: Certificate III in Individual Support or equivalent.]**
 - Screening: NDIS Worker Screening Check and/or police check, verified before a first shift
   and tracked to expiry.
-- Aged Care **Code of Conduct** training completed and recorded.
+- NDIS **Code of Conduct** training completed and recorded, plus the NDIS Worker
+  Orientation Module.
 - Standard competencies: manual handling, infection control, food safety and handling,
   recognising and reporting a change in condition.
 - **Languages: [CONFIRM — only the languages your actual current workers speak.]**
@@ -169,8 +171,8 @@ compromise it.
 > deliver a single hour of care**, and the reply below is written for that reality.
 >
 > Do not send a reply that implies capacity. The risk is not losing this opportunity — it is
-> winning it, being unable to staff a visit, and leaving an older person without care while
-> uninsured. In a market this small that ends the company's reputation before it has one.
+> winning it, being unable to staff a visit, and leaving a participant without support
+> while uninsured. In a market this small that ends the company's reputation before it has one.
 >
 > The version further down (**"Once you can deliver"**) is the one to send when insurance is
 > bound and workers are screened.
@@ -188,20 +190,21 @@ Subject: **Hidayah Care Australia — response to your information request (ABN 
 > does not survive checking, I want to be straight with you about where we are.
 >
 > **Hidayah Care Australia Pty Ltd is a new company** — ABN 68 701 505 857, registered for
-> GST, trading as an associated provider under the Aged Care Act 2024. We are currently
+> GST, delivering NDIS supports under subcontract to registered providers. We are currently
 > establishing our workforce and placing our insurances. That means I cannot today give you a
 > worker count, a certificate of currency, or a reference from an existing provider, and I am
 > not going to pretend otherwise.
 >
 > What I can tell you now:
 >
-> **Our model.** We deliver funded aged care services on behalf of registered providers under
-> written subcontract, using our own workers under our own supervision. You would keep the
-> registration, the funding and the client relationship. We hold no registration of our own
-> and will never claim to. Under the Aged Care Act 2024 our workers would be treated as your
-> workers, so every one of them is screened and credentialed before a first shift and we can
-> evidence that for any worker at any time — that obligation sits with you, and we take it
-> seriously on your behalf.
+> **Our model.** We deliver NDIS supports on behalf of registered providers under written
+> subcontract, using our own workers under our own supervision. You would keep the
+> registration, the funding and the participant relationship. Our own registration
+> application is with the Commission and has not been granted, and we will never claim
+> otherwise. Because the supports would be delivered against your registration, every one
+> of our workers is screened and credentialed before a first shift and we can evidence that
+> for any worker at any time — that accountability sits with you, and we take it seriously
+> on your behalf.
 >
 > **Coverage.** We are based in Melbourne's north. We intend to deliver in a tight cluster of
 > suburbs rather than claim a coverage area we cannot staff consistently — travel between
@@ -270,9 +273,8 @@ Subject: **Hidayah Care Australia — capacity available from [DATE] (ABN 68 701
 > to you with the specifics you asked for.
 >
 > **1. Company background.** Hidayah Care Australia Pty Ltd, ABN 68 701 505 857, registered
-> for GST. An associated provider under the Aged Care Act 2024: we deliver funded services on
-> behalf of registered providers under written subcontract, using our own workers under our
-> own supervision. You would be our first provider partnership, which means genuine available
+> for GST. We deliver NDIS supports on behalf of registered providers under written
+> subcontract, using our own workers under our own supervision. You would be our first provider partnership, which means genuine available
 > capacity and direct access to me rather than an account manager.
 >
 > **2. Service coverage.** [SUBURBS], within approximately [X] km of [BASE SUBURB]. Outside
@@ -289,9 +291,9 @@ Subject: **Hidayah Care Australia — capacity available from [DATE] (ABN 68 701
 > them; if neither can attend you hear from me before the visit window opens, not after.
 >
 > **5. Worker capabilities.** [QUALIFICATIONS], with [SCREENING CHECKS] verified before a
-> first shift and tracked to expiry. All complete Aged Care Code of Conduct training, manual
-> handling, infection control and food safety, and are trained to recognise and report a
-> change in a client's condition. Languages other than English currently spoken: [LANGUAGES].
+> first shift and tracked to expiry. All complete NDIS Code of Conduct training and the
+> NDIS Worker Orientation Module, plus manual handling, infection control and food safety,
+> and are trained to recognise and report a change in a participant's situation. Languages other than English currently spoken: [LANGUAGES].
 > I can provide a compliance summary for any worker on request, in a form you can put in front
 > of an assessor.
 >
@@ -347,8 +349,8 @@ is still paid. Stated up front it is accepted; discovered on an invoice it cause
 
 **"Are you a labour hire provider? Do you hold a Victorian labour hire licence?"**
 ⚠️ **Do not answer this off the cuff.** The honest answer: we deliver services under
-subcontract using our own workers under our own supervision, which is an associated provider
-arrangement rather than labour hire — but that classification is still being confirmed with
+subcontract using our own workers under our own supervision, which is subcontracted service
+delivery rather than labour hire — but that classification is still being confirmed with
 the Labour Hire Authority. See `docs/ROADMAP.md` Phase 1. Advertising labour hire services
 unlicensed in Victoria carries penalties of $167,280 for a corporation. **Make the call to
 1300 545 200 before this question arrives.**
@@ -409,13 +411,13 @@ Due diligence runs both ways, and asking these marks you as a peer rather than a
 
 1. **What volume, realistically?** Trial hours and steady-state hours are different numbers.
 2. **What are your payment terms, and who actually signs off invoices?**
-3. **Which services, and are they on the Aged Care Service List?** The associated provider
-   definition only applies to listed services.
+3. **Which supports, and how are the participants' plans managed?** An NDIA-managed plan
+   needs a registered provider; self- and plan-managed do not.
 4. **How do you handle incidents — whose system, whose timeframes?**
 5. **What are your expectations on worker continuity?** Agree it before it becomes a fault.
-6. **Have you notified the Commission of your associated provider arrangements?** They must,
-   at registration, at renewal and whenever arrangements change. Asking shows you know the
-   regime — and a provider who does not know this is a risk to you.
+6. **How do you oversee subcontracted delivery today?** The supports are delivered against
+   their registration, so they should already have an answer. A provider who does not is a
+   risk to you as much as you are to them.
 7. **What happened with your last subcontractor?** The most revealing question on the list.
 8. **Who is my day-to-day contact, and what is the escalation path?**
 

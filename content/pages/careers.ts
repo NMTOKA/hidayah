@@ -5,7 +5,7 @@ export const careerPages: PageDoc[] = [
     slug: "careers",
     title: "Careers",
     description:
-      "Domestic assistance work with older people in Melbourne's north. Paid weekly, rostered fairly, and matched to where you actually want to work.",
+      "Disability support work in Melbourne's north. Paid weekly, rostered fairly, and matched to where you actually want to work.",
     blocks: [
       {
         _type: "hero",
@@ -44,7 +44,7 @@ export const careerPages: PageDoc[] = [
         id: "who",
         eyebrow: "Who we hire",
         heading: "Roles we recruit for.",
-        body: "We deliver domestic assistance to older people in their own homes in Melbourne's north, so that is who we hire for now. If you are a nurse or care worker, register anyway — we plan to add more services.",
+        body: "We deliver household tasks, personal care and community access to NDIS participants in their own homes in Melbourne's north, so that is who we hire for now. If you work in another part of the sector, register anyway — we plan to add more supports.",
         tone: "jade-tint",
         points: [
           "Domestic assistance workers — cleaning, laundry and household tasks",

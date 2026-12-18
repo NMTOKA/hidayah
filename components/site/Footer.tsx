@@ -88,11 +88,11 @@ export function Footer() {
             We welcome people of every faith, culture, language, ability, gender and
             sexuality.
           </p>
-          {/* States the associated provider relationship, which is accurate
-              today. Licensing status is deliberately omitted until the
-              Labour Hire Authority confirms whether it applies. */}
+          {/* States the delivery model, which is accurate today. Licensing
+              status is deliberately omitted until the Labour Hire Authority
+              confirms whether it applies. */}
           <p className="mt-4 text-sm text-jade-100">
-            {site.associatedProviderStatement}
+            {site.deliveryModelStatement}
             {site.labourHireLicence
               ? ` Victorian labour hire licence ${site.labourHireLicence}.`
               : ""}

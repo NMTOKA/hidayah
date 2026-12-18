@@ -3,7 +3,7 @@ import type { PageDoc } from "@/lib/content/types";
 /**
  * Services cluster — what we deliver, and how the subcontract works.
  *
- * Audience: mostly a registered aged care or NDIS provider considering
+ * Audience: mostly a registered NDIS provider considering
  * subcontracting delivery to us. NDIS participants who come to us directly
  * are addressed in `content/pages/ndis.ts`, which is written in a different
  * voice — do not merge the two.
@@ -14,10 +14,12 @@ import type { PageDoc } from "@/lib/content/types";
  * `draftServicePages` below.
  *
  * The central fact shaping all of this copy: a registered provider cannot
- * contract out its legal responsibility. Our workers count as *their*
- * workers under the Act, and they must be able to evidence oversight to
- * the Commission. Every page here exists to make accepting that
- * accountability feel safe.
+ * contract out its legal responsibility. The supports are delivered against
+ * *their* registration, and they must be able to evidence oversight of us.
+ * Every page here exists to make accepting that accountability feel safe.
+ *
+ * Dec 2026: repositioned to NDIS only. Nothing in this cluster should imply
+ * aged care delivery, Support at Home, CHSP or the Aged Care Act.
  *
  * LANGUAGE: we deliver services under our own supervision. We do not
  * "supply staff" or "provide labour" — that framing is both inaccurate
@@ -28,14 +30,14 @@ export const servicePages: PageDoc[] = [
     slug: "services",
     title: "Services we deliver",
     description:
-      "Hidayah delivers domestic assistance, personal care and community access on behalf of registered aged care and NDIS providers in Melbourne's north — and directly for self- and plan-managed NDIS participants.",
+      "Hidayah delivers household tasks, personal care and community access on behalf of registered NDIS providers in Melbourne's north — and directly for self- and plan-managed participants.",
     blocks: [
       {
         _type: "hero",
-        eyebrow: "For aged care and NDIS providers",
+        eyebrow: "For NDIS providers",
         heading: "Capacity you can account for.",
         body:
-          "We deliver funded aged care and NDIS supports on your behalf, under a written subcontract, using our own workers under our own supervision. You keep the client relationship and the funding. We make sure the delivery does not become a compliance problem for you.",
+          "We deliver NDIS supports on your behalf, under a written subcontract, using our own workers under our own supervision. You keep the participant relationship and the funding. We make sure the delivery does not become a compliance problem for you.",
         primary: { href: "/contact", label: "Discuss a partnership" },
         secondary: {
           href: "/services/how-we-work-together",
@@ -47,24 +49,24 @@ export const servicePages: PageDoc[] = [
         id: "what",
         heading: "What we deliver",
         intro:
-          "Three supports, delivered in people's own homes and communities — under the Aged Care Act for older people, and under the NDIS for participants. The same workers, the same standard, two funding streams.",
+          "Three supports, delivered in people's own homes and communities. A narrow range delivered consistently, rather than a wide one delivered unreliably.",
         cards: [
           {
-            audience: "Aged care & NDIS",
-            title: "Domestic assistance & household tasks",
+            audience: "NDIS",
+            title: "Household tasks & domestic assistance",
             href: "/services/domestic-assistance",
             description:
               "Cleaning, laundry, changing linen and keeping the home safe — by a consistent worker who notices when something changes.",
           },
           {
-            audience: "Aged care & NDIS",
+            audience: "NDIS",
             title: "Personal care",
             href: "/services/personal-care",
             description:
               "Showering, dressing, grooming and mobility support, at the person's pace and the way they prefer it done.",
           },
           {
-            audience: "Aged care & NDIS",
+            audience: "NDIS",
             title: "Community access & social support",
             href: "/services/community-access",
             description:
@@ -75,7 +77,7 @@ export const servicePages: PageDoc[] = [
             title: "Culturally responsive care",
             href: "/services/culturally-responsive-care",
             description:
-              "Workers matched to your clients' language, faith and gender preferences — helping you evidence Standard 1 on diversity.",
+              "Workers matched to your participants' language, faith and gender preferences — decided at allocation, not left to the shift.",
           },
         ],
       },
@@ -85,13 +87,13 @@ export const servicePages: PageDoc[] = [
         eyebrow: "The thing you are actually weighing up",
         heading: "You stay accountable. We make that safe.",
         body:
-          "Under the Aged Care Act 2024 our workers are treated as your workers, and you cannot contract out your responsibility. That is a real risk to hand to a subcontractor, so we make ours inspectable rather than asking you to take it on trust.",
+          "Subcontracting delivery does not move your accountability. The supports are still delivered against your registration, and you cannot contract out your responsibility. That is a real risk to hand to a subcontractor, so we make ours inspectable rather than asking you to take it on trust.",
         points: [
-          "Worker screening evidence you can produce for the Commission",
-          "Aged Care Code of Conduct training completed and recorded",
+          "Worker screening evidence you can produce for an auditor",
+          "NDIS Code of Conduct training completed and recorded",
           "Incident reporting that flows into your process the same day",
-          "Audit-ready records for every worker delivering your services",
-          "Support for your obligation to notify the Commission of us",
+          "Audit-ready records for every worker delivering your supports",
+          "Registers you can inspect, rather than a policy document",
           "A written agreement that allocates compliance obligations explicitly",
         ],
         cta: { href: "/services/compliance", label: "How we evidence compliance" },
@@ -104,8 +106,8 @@ export const servicePages: PageDoc[] = [
         body: "Most partners start with one of these and widen the scope later.",
         tone: "jade-tint",
         points: [
-          "Clients or participants assessed for supports you cannot yet schedule",
-          "Suburbs where you have clients but no workforce",
+          "Participants assessed for supports you cannot yet schedule",
+          "Suburbs where you have participants but no workforce",
           "A service you would rather not build a team around",
           "Cultural or language needs your own workforce cannot meet",
           "Extra capacity without permanent headcount",
@@ -119,15 +121,11 @@ export const servicePages: PageDoc[] = [
         items: [
           {
             q: "Are you a registered provider?",
-            a: "Not for aged care, and we do not need to be. As an associated provider we deliver services on behalf of registered providers. You hold the registration, the funding and the client relationship; we deliver an agreed scope under a written subcontract.",
+            a: "Not yet. We deliver supports on behalf of registered providers, who hold the registration, the funding and the participant relationship, and we deliver an agreed scope under a written subcontract. We also work directly with self- and plan-managed participants, which does not require registration.",
           },
           {
             q: "Are you registered with the NDIS Commission?",
             a: "Not yet — our application is with the Commission and has not been granted. We will never claim otherwise, and you can check the register yourself. Until it is granted we work as a subcontractor to registered providers, and directly with self- and plan-managed participants on supports that do not require registration. We do not deliver supported independent living: since 1 July 2026 that requires registration however a plan is managed.",
-          },
-          {
-            q: "Do we have to notify the Commission about you?",
-            a: "Yes. Since 1 November 2025, registered providers must notify the Aged Care Quality and Safety Commission of their associated providers — at registration, at renewal, and whenever arrangements change. We will give you everything you need for that notification.",
           },
           {
             q: "Who is responsible if something goes wrong?",
@@ -135,7 +133,7 @@ export const servicePages: PageDoc[] = [
           },
           {
             q: "How do you handle worker screening?",
-            a: "Our workers are treated as your workers under the Act, so they meet the same screening requirements. We verify at source before anyone delivers a service, track credentials to expiry, and stop anyone delivering if one lapses. You can request current evidence at any time.",
+            a: "Workers in risk-assessed roles hold an NDIS Worker Screening Check. We verify at source before anyone delivers a support, track credentials to expiry, and stop anyone delivering if one lapses. You can request current evidence at any time.",
           },
           {
             q: "What does the agreement look like?",
@@ -157,14 +155,14 @@ export const servicePages: PageDoc[] = [
     slug: "services/how-we-work-together",
     title: "How we work together",
     description:
-      "The associated provider relationship explained: the written agreement, worker screening, Code of Conduct, incident reporting, and the oversight evidence we give you.",
+      "The subcontracting relationship explained: the written agreement, worker screening, the NDIS Code of Conduct, incident reporting, and the oversight evidence we give you.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "The arrangement",
         heading: "What subcontracting to us actually involves.",
         body:
-          "Engaging an associated provider is a governance decision as much as a capacity one. This page sets out exactly what each side carries, so you can assess it properly rather than discovering the detail later.",
+          "Engaging a delivery subcontractor is a governance decision as much as a capacity one. This page sets out exactly what each side carries, so you can assess it properly rather than discovering the detail later.",
         primary: { href: "/contact", label: "Discuss a partnership" },
       },
       {
@@ -172,9 +170,8 @@ export const servicePages: PageDoc[] = [
         id: "model",
         heading: "The model, plainly",
         paragraphs: [
-          "The Aged Care Act 2024 uses the term associated provider for an organisation that delivers funded aged care services on behalf of a registered provider. It applies where the subcontracted services appear on the Aged Care Service List.",
-          "You hold the registration, the funding and the relationship with the older person. We deliver an agreed scope of services to them, using our own workers under our own supervision, and we are accountable to you under a written agreement.",
-          "Critically, you cannot contract out your legal responsibility. Our workers are treated as your workers under the Act. That means your obligations around screening, the Code of Conduct and quality standards reach through us — and the Commission expects you to have effective mechanisms to maintain oversight.",
+          "You hold the registration, the funding and the relationship with the participant. We deliver an agreed scope of supports to them, using our own workers under our own supervision, and we are accountable to you under a written agreement.",
+          "Critically, you cannot contract out your legal responsibility. The supports are delivered against your registration, so your obligations around screening, the NDIS Code of Conduct and the Practice Standards reach through us.",
           "Everything below exists so that you can demonstrate that oversight without having to chase us for it.",
         ],
       },
@@ -185,7 +182,7 @@ export const servicePages: PageDoc[] = [
         steps: [
           {
             title: "Scope conversation",
-            body: "Which services, which regions, what volume, and any client needs that should shape who delivers them.",
+            body: "Which supports, which suburbs, what volume, and any participant needs that should shape who delivers them.",
           },
             {
             title: "An honest capacity answer",
@@ -196,12 +193,8 @@ export const servicePages: PageDoc[] = [
             body: "Scope, responsibilities, screening obligations, reporting duties, escalation and indemnities — allocated explicitly rather than assumed.",
           },
           {
-            title: "You notify the Commission",
-            body: "We provide the detail you need for the notification, and tell you promptly whenever something changes that affects it.",
-          },
-          {
             title: "Delivery and oversight",
-            body: "Services delivered, records kept current, incidents reported same-day, and evidence available whenever you ask.",
+            body: "Supports delivered, records kept current, incidents reported same-day, and evidence available whenever you ask.",
           },
         ],
       },
@@ -214,16 +207,15 @@ export const servicePages: PageDoc[] = [
         columns: ["Responsibility", "Registered provider", "Hidayah"],
         rows: [
           ["Registration and funding", "Holds both", "Neither"],
-          ["Relationship with the older person", "Holds it", "Delivers to them"],
+          ["Relationship with the participant", "Holds it", "Delivers to them"],
           ["Legal responsibility for quality and safety", "Cannot be contracted out", "Accountable to you by agreement"],
-          ["Notifying the Commission of the arrangement", "Makes the notification", "Provides the detail"],
-          ["Worker screening", "Responsible under the Act", "Verifies at source, tracks to expiry"],
+          ["Worker screening", "Responsible for the supports", "Verifies at source, tracks to expiry"],
           ["Code of Conduct compliance", "Must take reasonable steps", "Trains and records"],
           ["Incident reporting to the Commission", "Reports", "Notifies you same-day, written report in 24 hours"],
           ["Day-to-day supervision of our workers", "Not required to", "Ours"],
         ],
         note:
-          "General guidance, not legal advice, and not a substitute for the written agreement between us. Confirm your own obligations with the Aged Care Quality and Safety Commission.",
+          "General guidance, not legal advice, and not a substitute for the written agreement between us. Confirm your own obligations with the NDIS Quality and Safeguards Commission.",
       },
       {
         _type: "featureSplit",
@@ -256,14 +248,14 @@ export const servicePages: PageDoc[] = [
     slug: "services/domestic-assistance",
     title: "Domestic assistance & household tasks",
     description:
-      "Domestic assistance for Support at Home and CHSP clients, and household tasks for NDIS participants — delivered by screened workers under our own supervision in Melbourne's north.",
+      "Household tasks and domestic assistance for NDIS participants — cleaning, laundry, linen and a home that stays safe to use — delivered by screened workers under our own supervision in Melbourne's north.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "What we deliver",
         heading: "A safe, clean home is what keeps someone living in it.",
         body:
-          "Called domestic assistance under aged care and household tasks under the NDIS — it is the same work, and we deliver it the same way. The same worker back to the same home wherever it can be arranged, because nobody should have to let a stranger in every week.",
+          "Called household tasks in most NDIS plans and domestic assistance in plain English — the same worker back to the same home wherever it can be arranged, because nobody should have to let a stranger in every week.",
         primary: { href: "/contact", label: "Discuss a partnership" },
         secondary: {
           href: "/services/how-we-work-together",
@@ -272,7 +264,7 @@ export const servicePages: PageDoc[] = [
       },
       {
         /* Scope is agreed per partner in writing. Check each item against the
-           partner's own service definitions and the Aged Care Service List
+           partner's own service definitions and the participant's plan
            before it goes into an agreement. */
         _type: "featureSplit",
         id: "scope",
@@ -284,7 +276,7 @@ export const servicePages: PageDoc[] = [
           "Laundry, ironing and changing bed linen",
           "Washing up, and keeping the kitchen safe and hygienic",
           "Tidying to keep walkways clear and reduce trip hazards",
-          "Unaccompanied shopping, where it is part of the client's plan",
+          "Unaccompanied shopping, where it is part of the participant's plan",
         ],
       },
       {
@@ -293,7 +285,7 @@ export const servicePages: PageDoc[] = [
         eyebrow: "More than cleaning",
         heading: "Often the person who sees the home most.",
         body:
-          "A domestic assistance worker may be in a client's home more often than anyone else in their care team. We train our workers to notice what that makes visible, and to tell you.",
+          "A household tasks worker may be in a participant's home more often than anyone else in their support team. We train our workers to notice what that makes visible, and to tell you.",
         tone: "gold-tint",
         points: [
           "Changes in how someone is managing — spoiled food, unopened mail, missed medication",
@@ -306,12 +298,12 @@ export const servicePages: PageDoc[] = [
         _type: "featureSplit",
         id: "quality",
         eyebrow: "How we keep it safe",
-        heading: "What every worker has before they enter a client's home.",
+        heading: "What every worker has before they enter a participant's home.",
         body: "Checked before first delivery, tracked to expiry, evidence available on request.",
         tone: "jade-tint",
         points: [
-          "Worker screening as required under the Aged Care Act",
-          "Aged Care Code of Conduct training completed and recorded",
+          "NDIS Worker Screening Checks for workers in risk-assessed roles",
+          "NDIS Code of Conduct training completed and recorded",
           "Infection prevention and control",
           "Safe manual handling and safe use of cleaning products",
           "Dementia awareness",
@@ -321,8 +313,8 @@ export const servicePages: PageDoc[] = [
       },
       {
         _type: "ctaBand",
-        heading: "Clients waiting on domestic assistance?",
-        body: "Tell us the suburbs and the number of visits, and anything about your clients that should shape who we send.",
+        heading: "Participants waiting on household support?",
+        body: "Tell us the suburbs and the number of visits, and anything about your participants that should shape who we send.",
         primaryLabel: "Discuss a partnership",
       },
     ],
@@ -332,14 +324,14 @@ export const servicePages: PageDoc[] = [
     slug: "services/compliance",
     title: "How we evidence compliance",
     description:
-      "Worker screening, Code of Conduct, incident reporting and audit-ready records — the evidence a registered provider needs to demonstrate oversight of an associated provider.",
+      "Worker screening, Code of Conduct, incident reporting and audit-ready records — the evidence a registered provider needs to demonstrate oversight of a subcontractor.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "Governance",
         heading: "Built to be inspected.",
         body:
-          "Our workers count as your workers under the Aged Care Act, and the Commission expects you to evidence oversight of us. Everything here exists so that you can, without having to chase us.",
+          "The supports are delivered against your registration, and you are expected to evidence oversight of us. Everything here exists so that you can, without having to chase us.",
         primary: { href: "/contact", label: "Request our governance pack" },
       },
       {
@@ -349,7 +341,7 @@ export const servicePages: PageDoc[] = [
         heading: "Checked at source, before delivery.",
         body: "Against the issuing register where one exists — never against a scan someone sent us.",
         points: [
-          "Worker screening as required under the Aged Care Act",
+          "NDIS Worker Screening Checks for workers in risk-assessed roles",
           "Right to work in Australia verified",
           "Qualifications sighted and verified",
           "Reference checks completed before first delivery",
@@ -363,7 +355,7 @@ export const servicePages: PageDoc[] = [
         eyebrow: "Code of Conduct",
         heading: "Trained, recorded, and enforceable.",
         body:
-          "The Aged Care Code of Conduct applies to our workers through your registration. You must take reasonable steps to ensure compliance — here is how we make that demonstrable.",
+          "The NDIS Code of Conduct applies to us and to every one of our workers, whether or not we are registered. You must take reasonable steps to ensure compliance — here is how we make that demonstrable.",
         tone: "jade-tint",
         points: [
           "Code of Conduct training completed before first delivery, and refreshed",
@@ -394,7 +386,7 @@ export const servicePages: PageDoc[] = [
         heading: "Evidence for your audits",
         paragraphs: [
           "You can request current compliance evidence for any worker delivering your services, in a form you can put in front of an assessor.",
-          "We can also provide summary reporting across everyone delivering under your arrangement — useful when you are preparing for a site audit and need to demonstrate oversight of your associated providers.",
+          "We can also provide summary reporting across everyone delivering under your arrangement — useful when you are preparing for an audit and need to demonstrate oversight of your subcontractors.",
           "If we cannot evidence something, we will say so rather than produce a document that will not survive scrutiny.",
         ],
       },
@@ -412,23 +404,23 @@ export const servicePages: PageDoc[] = [
     slug: "services/culturally-responsive-care",
     title: "Culturally responsive care",
     description:
-      "Workers matched to your clients' language, faith and gender preferences — helping registered providers evidence Standard 1 on diversity.",
+      "Workers matched to your participants' language, faith and gender preferences — decided at allocation rather than left to the shift.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "Where we are genuinely different",
-        heading: "Your CALD clients, properly supported.",
+        heading: "Your CALD participants, properly supported.",
         body:
-          "Diversity is explicit in the strengthened Quality Standards, and it is usually hardest to evidence for clients whose language or faith your own workforce cannot match. Letting someone into your home every week is personal — this is the part of our service we built deliberately.",
-        primary: { href: "/contact", label: "Talk to us about your clients" },
+          "Culturally safe support is explicit in the NDIS Practice Standards, and it is usually hardest to deliver for participants whose language or faith your own workforce cannot match. Letting someone into your home every week is personal — this is the part of our service we built deliberately.",
+        primary: { href: "/contact", label: "Talk to us about your participants" },
       },
       {
         _type: "richText",
         id: "why",
         heading: "Why this is worth solving properly",
         paragraphs: [
-          "When an older person is tired, unwell or living with dementia, the effort of explaining their own household to a stranger is not small. A worker who wipes a halal kitchen with the wrong cloth, walks through the house in shoes, or moves a prayer mat to vacuum is not causing a minor inconvenience — for many people it is genuinely distressing, and it is what their family remembers.",
-          "For a registered provider it is also an evidence problem. Standard 1 names diversity, and demonstrating you have met it for a client whose language nobody on your roster speaks is difficult.",
+          "When someone is tired, unwell, or managing a disability that already takes effort to explain, the work of explaining their own household to a stranger as well is not small. A worker who wipes a halal kitchen with the wrong cloth, walks through the house in shoes, or moves a prayer mat to vacuum is not causing a minor inconvenience — for many people it is genuinely distressing, and it is what their family remembers.",
+          "For a registered provider it is also an evidence problem. The NDIS Practice Standards require culturally safe support, and demonstrating you have delivered it for a participant whose language nobody on your roster speaks is difficult.",
           "This page is concrete rather than reassuring, because vague statements about cultural sensitivity are exactly what has failed families before.",
         ],
       },
@@ -463,22 +455,22 @@ export const servicePages: PageDoc[] = [
         tone: "jade-tint",
         paragraphs: [
           "Our workforce covers a number of community languages, including Arabic, Turkish, Urdu, Somali and Bengali.",
-          "We will not publish a total, because a total is the least useful number here. Which language is actually available depends on the region, the service and the shift pattern — a provider can truthfully claim twenty languages and still have nobody available in your client's suburb on a Tuesday night.",
+          "We will not publish a total, because a total is the least useful number here. Which language is actually available depends on the region, the service and the shift pattern — a provider can truthfully claim twenty languages and still have nobody available in your participant's suburb on a Tuesday night.",
           "So we confirm the current list against your specific requirement instead. Tell us the language, the region and the pattern, and we will tell you whether we can match it consistently or not at all.",
         ],
       },
       {
         _type: "richText",
         id: "everyone",
-        heading: "This is for every client, not only Muslim families",
+        heading: "This is for every participant, not only Muslim families",
         paragraphs: [
           "We are named for a concept from Islamic tradition and we understand Muslim households well. That is where our expertise started and we do not hide it.",
-          "But the underlying skill — noticing what matters in someone's home and working around it rather than over it — applies to every client. A Greek grandmother, a Vietnamese father, an Aboriginal Elder, a same-sex couple who have had poor experiences before: the work is the same work.",
+          "But the underlying skill — noticing what matters in someone's home and working around it rather than over it — applies to every participant. A Greek grandmother, a Vietnamese father, an Aboriginal Elder, a same-sex couple who have had poor experiences before: the work is the same work.",
         ],
       },
       {
         _type: "ctaBand",
-        heading: "Tell us about your clients.",
+        heading: "Tell us about your participants.",
         body:
           "Which languages, which observances, which preferences. We will tell you honestly what we can match in your region.",
         primaryLabel: "Discuss a partnership",
@@ -490,7 +482,7 @@ export const servicePages: PageDoc[] = [
     slug: "services/personal-care",
     title: "Personal care",
     description:
-      "Showering, dressing, grooming and mobility support delivered in people's own homes across Melbourne's north — for aged care clients and NDIS participants.",
+      "Showering, dressing, grooming and mobility support delivered in people's own homes across Melbourne's north, for NDIS participants.",
     blocks: [
       {
         _type: "hero",
@@ -507,7 +499,7 @@ export const servicePages: PageDoc[] = [
       {
         /* Delivered in the community — a person's own home — not on a facility
            roster. Residential delivery is a different operating model and it
-           is parked; see draftSectorPages in content/pages/sectors.ts. */
+           is parked; see draftServicePages at the foot of this file. */
         _type: "featureSplit",
         id: "scope",
         eyebrow: "What is included",
@@ -533,8 +525,8 @@ export const servicePages: PageDoc[] = [
         tone: "jade-tint",
         points: [
           "Certificate III in Individual Support, or actively working towards it",
-          "Worker screening — aged care screening, NDIS Worker Screening Check, or both",
-          "Aged Care Code of Conduct and NDIS Code of Conduct training, recorded",
+          "NDIS Worker Screening Check, verified at source and tracked to expiry",
+          "NDIS Code of Conduct training, completed and recorded",
           "NDIS Worker Orientation Module",
           "Manual handling and infection prevention and control",
           "Dementia awareness",
@@ -567,7 +559,7 @@ export const servicePages: PageDoc[] = [
     slug: "services/community-access",
     title: "Community access & social support",
     description:
-      "Support to get to appointments, shopping and social activities across Melbourne's north — for aged care clients and NDIS participants.",
+      "Support to get to appointments, shopping and social activities across Melbourne's north, for NDIS participants.",
     blocks: [
       {
         _type: "hero",
@@ -606,7 +598,7 @@ export const servicePages: PageDoc[] = [
         tone: "jade-tint",
         points: [
           "A current, valid driver licence, verified and re-checked",
-          "Comprehensive motor insurance covering the carriage of clients",
+          "Comprehensive motor insurance covering the carriage of participants",
           "A roadworthy vehicle with working seatbelts and current registration",
           "Worker screening and Code of Conduct training, same as every other service",
           "A clear position on who pays for running costs, agreed in advance",
@@ -678,10 +670,10 @@ export const draftServicePages: PageDoc[] = [
         points: [
           "AHPRA registration verified at source and monitored for changes",
           "Medication endorsement recorded where held",
-          "Worker screening as required under the Aged Care Act",
+          "NDIS Worker Screening Checks for workers in risk-assessed roles",
           "Immunisation status current",
           "Basic life support, manual handling and infection control",
-          "Aged Care Code of Conduct training",
+          "NDIS Code of Conduct training",
         ],
         cta: { href: "/services/compliance", label: "Full compliance standard" },
       },

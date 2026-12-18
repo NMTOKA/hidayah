@@ -196,11 +196,17 @@ Change one input and watch it move:
 
 **Your supply to a registered provider is taxable. Charge GST.**
 
-The ATO is explicit: home care you supply *to a care recipient* while receiving government
-subsidy is GST-free, but *"if an approved provider engages a subcontractor to perform home
-care services for them, this is a supply by the subcontractor to the approved provider and
-is generally not GST-free."* Domestic assistance is in any case treated differently from
-personal care for GST purposes.
+The principle is the same one the ATO states for subcontracted care generally: a supply
+made *to a participant* can be GST-free where the statutory conditions are met, but a
+supply made *to another provider* is a supply to that provider, not to the participant,
+and is generally **not** GST-free.
+
+> ⚠️ **Re-verify this for the NDIS before you quote.** The reasoning carries over, but the
+> provision does not: NDIS supports are GST-free under s38-38 of the GST Act, which has its
+> own conditions — a written agreement with the participant, a support in the participant's
+> plan, and a support of a kind the Health Minister has determined. Subcontracted supply
+> sits outside those conditions. Confirm your actual service mix with your accountant
+> rather than relying on this paragraph.
 
 Practical consequences:
 
@@ -217,15 +223,15 @@ Practical consequences:
 
 ## What the market will bear
 
-**Price caps were deferred.** They were due to start on 1 July 2026; in May 2026 the
-government deferred them — reported as a 12-month deferral toward 1 July 2027, with a
-readiness checkpoint in January 2027. They are **not gone**, and prices are being watched.
+**You cannot exceed the price limit.** The NDIA publishes the *NDIS Pricing Arrangements
+and Price Limits* and republishes them each year. For a given support there is a ceiling.
+You may charge less; you may not charge more. Check the current edition before you quote
+anything — not this document.
 
-Instead, IHACPA published **Support at Home Pricing Advice 2026–27** (June 2026): unit
-prices for each service on the Support at Home service list, built from the Support at Home
-Cost Collection and the Aged Care Financial Report. IHACPA is explicit that these are **not**
-caps, benchmarks or guidance for provider pricing — but they are the clearest public
-statement of what the regulator considers the efficient cost of delivery.
+That changes the shape of the negotiation completely. A provider subcontracting to you is
+not deciding whether your price is fair in the abstract. They are deciding whether your
+price leaves them anything inside a ceiling they also cannot exceed. Your quote and their
+margin come out of the same fixed number.
 
 **Why this matters for your quote:** the provider is not just deciding whether your price is
 fair. They are deciding whether it fits inside what they can charge a client from a quarterly
@@ -315,11 +321,11 @@ one thing that can end the company and follow the directors personally.
 | Professional indemnity | $5m–$10m | $800 – $2,500 |
 | WorkSafe VIC workers compensation | mandatory once employing | ~2.5% of wages |
 
-> ⚠️ Ranges only, for budgeting. **Get three broker quotes** — aged care and disability is a
+> ⚠️ Ranges only, for budgeting. **Get three broker quotes** — disability support is a
 > specialist class and a general broker will either overprice it or write the wrong policy.
-> Use a broker who has placed community care before, and tell them you are an associated
-> provider subcontracting to registered providers. The policy wording matters more than the
-> premium.
+> Use a broker who has placed community and disability care before, and tell them you
+> subcontract delivery to registered NDIS providers and also work directly with self- and
+> plan-managed participants. The policy wording matters more than the premium.
 
 A broker can usually bind cover in **2–5 business days**. This is the fastest item on the list
 and the one that unblocks everything else — start it today.
@@ -351,9 +357,9 @@ Budget per worker before they earn anything: police or NDIS screening check, ind
 | NDIS Worker Screening Check | up to 4 weeks, sometimes longer |
 | Reference checks, right to work, qualifications | days |
 
-**This is what sets the start date.** A worker without a verified check must not attend — under
-the Aged Care Act 2024 your workers count as the provider's workers, so a screening gap is
-their compliance failure as much as yours. Never let a start date pressure you past this.
+**This is what sets the start date.** A worker without a verified check must not attend —
+where you deliver under a registered provider's registration, a screening gap is their
+compliance failure as much as yours. Never let a start date pressure you past this.
 
 Confirm current turnaround times before promising a date, and promise a date you can beat.
 
@@ -409,8 +415,8 @@ These change the numbers and none of them can be resolved from a desk:
 **The calculator:** every figure above is an input you can change, in the Rate & Margin
 Calculator. Use it before quoting anybody.
 
-**Sources.** Fair Work Ombudsman (SCHADS MA000100, pay and allowances; travel between clients
-is paid time); Annual Wage Review 2026 (4.75%, from 1 July 2026); ATO, *GST and home care —
-government funded home care* (subcontracted supply to an approved provider generally not
-GST-free); IHACPA, *Support at Home Pricing Advice 2026–27*; price cap deferral announced
-May 2026. **Verify all rates before quoting — they change annually.**
+**Sources.** Fair Work Ombudsman (SCHADS MA000100, pay and allowances; travel between
+participants is paid time); Annual Wage Review 2026 (4.75%, from 1 July 2026); ATO guidance
+on subcontracted care supplies (a supply to another provider is generally not GST-free);
+NDIS Pricing Arrangements and Price Limits, published by the NDIA.
+**Verify all rates and price limits before quoting — both change annually.**

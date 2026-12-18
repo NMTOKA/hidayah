@@ -1,113 +1,47 @@
 import type { PageDoc } from "@/lib/content/types";
 
 /**
- * Partners cluster — the registered providers we deliver on behalf of.
+ * Partners cluster — the people who bring us participants.
  *
- * Published: home care providers only. Domestic assistance is a Support at
- * Home and CHSP service, so that is who we partner with today. The overview,
- * residential and disability pages are parked in `draftSectorPages` below.
+ * Two audiences, deliberately distinct:
+ *  - Registered NDIS providers who subcontract delivery to us.
+ *  - Support coordinators and plan managers who need a delivery partner for
+ *    a self- or plan-managed participant, where no subcontract is involved
+ *    and the participant engages us directly.
  *
- * These are not markets we sell into. Each is a type of
- * registered provider that may subcontract delivery to us as an
- * associated provider under the Aged Care Act 2024.
+ * Dec 2026: Hidayah repositioned to NDIS-only. The former
+ * `sectors/home-care-providers` page (Support at Home and CHSP providers)
+ * was rewritten into the support coordinators page below, and the parked
+ * `sectors/residential-aged-care` page was deleted outright — residential
+ * aged care has no NDIS equivalent we could deliver, so there was nothing
+ * honest to rewrite it into. Both old URLs redirect; see next.config.ts.
  *
- * The Support at Home / CHSP knowledge here is deliberate: showing we
- * understand a provider's funding pressures is what distinguishes a
- * credible delivery partner from a vendor with a rate card.
+ * These are not markets we sell into. Each is a route by which a
+ * participant reaches us, and each carries different obligations.
  *
- * Regulatory facts, verified September 2026:
- *  - Support at Home replaced Home Care Packages and STRC on 1 Nov 2025
- *  - Eight classification levels; quarterly budgets, not annual
- *  - Clinical care fully government funded
- *  - Price caps were due 1 July 2026 but were deferred in May 2026 with no
- *    new date (Aged Care Insite, May 2026). Providers set their own prices;
- *    IHACPA publishes advisory pricing only. Re-check before relying on it.
- *  - Personal care fully government funded, no co-contribution, from 1 Oct 2026
- *  - Aged Care Act 2024 and the seven strengthened Quality Standards from 1 Nov 2025
+ * Regulatory facts, verified to Dec 2026:
+ *  - Supports are capped by the NDIS Pricing Arrangements and Price Limits,
+ *    republished by the NDIA each year. Re-check before quoting a figure.
+ *  - The NDIS Code of Conduct applies to registered and unregistered
+ *    providers alike, and to every worker.
+ *  - NDIA-managed plans require a registered provider. Self- and
+ *    plan-managed participants may engage an unregistered provider.
+ *  - Since 1 July 2026 supported independent living requires registration
+ *    regardless of plan management.
  */
 export const sectorPages: PageDoc[] = [
-  {
-    slug: "sectors/home-care-providers",
-    title: "For home care providers",
-    description:
-      "Domestic assistance for Support at Home and CHSP providers in Melbourne's north. We understand quarterly budgets, pricing pressure and client contributions.",
-    blocks: [
-      {
-        _type: "hero",
-        eyebrow: "Support at Home and CHSP providers",
-        heading: "We know what your funding actually allows.",
-        body:
-          "Since November 2025 you have been running quarterly budgets instead of annual ones, with personal care fully government funded from 1 October 2026 and price caps deferred rather than gone. A delivery partner who does not understand that will quote you rates your funding cannot carry.",
-        primary: { href: "/contact", label: "Discuss a partnership" },
-      },
-      {
-        _type: "richText",
-        id: "context",
-        heading: "What changed, and why it affects delivery",
-        paragraphs: [
-          "Support at Home replaced Home Care Packages and the Short-Term Restorative Care Programme on 1 November 2025. Eight classification levels replaced four, so funding tracks assessed need much more closely — and your delivery mix has to follow it more closely too.",
-          "Budgets are released quarterly rather than annually. That shortens the planning horizon: you cannot smooth a delivery shortfall across a year the way you once could, and an unmet quarter is harder to recover from.",
-          "Clinical care is fully government funded, and from 1 October 2026 personal care is too, with no co-contribution. Price caps were due on 1 July 2026 but were deferred in May 2026, and no new date has been set — so you set your own prices for now, under close scrutiny, and caps may still be introduced. The question has moved from what you can charge to what you can deliver reliably at a price you can defend.",
-          /* Verify against health.gov.au before launch: domestic assistance
-             sits in the everyday living category, which carries the highest
-             client contribution rates under Support at Home. */
-          "Domestic assistance sits in the everyday living category, where clients contribute the most towards the cost. Clients paying more of their own money notice a missed, late or rushed visit — and they tell you, not us.",
-          "We price against that reality rather than a rate card written for a different funding model.",
-        ],
-      },
-      {
-        _type: "featureSplit",
-        id: "supply",
-        eyebrow: "What we deliver",
-        heading: "Domestic assistance, delivered to your clients in their homes.",
-        body:
-          "Under your service agreement with them, and our subcontract with you. Working alone in someone's home is not the same as facility work, and our workers are prepared for it.",
-        tone: "jade-tint",
-        cta: { href: "/services/domestic-assistance", label: "About the service" },
-        points: [
-          "General house cleaning — kitchens, bathrooms, floors and vacuuming",
-          "Laundry, ironing and changing bed linen",
-          "Tidying to keep walkways clear and reduce trip hazards",
-          "Unaccompanied shopping, where it is part of the client's plan",
-          "Changes in a client's wellbeing or home safety reported to you",
-        ],
-      },
-      {
-        _type: "featureSplit",
-        id: "chsp",
-        eyebrow: "CHSP",
-        heading: "Entry-level services, delivered reliably.",
-        body:
-          "CHSP clients typically receive one or two services a week. Low volume per client makes consistency harder to schedule, not easier — and a missed visit is far more visible.",
-        points: [
-          "Cover for regular weekly visits, not just crisis gaps",
-          "The same worker back to the same client wherever possible",
-          "Workers who understand the difference between CHSP and a package",
-          "Honest answers about which suburbs we can cover consistently",
-        ],
-      },
-      {
-        _type: "ctaBand",
-        heading: "Clients waiting on domestic assistance?",
-        body:
-          "Tell us the suburbs and the number of visits you cannot currently schedule. We will tell you honestly what we can deliver.",
-        primaryLabel: "Discuss a partnership",
-      },
-    ],
-  },
-
   {
     slug: "sectors",
     title: "Who we partner with",
     description:
-      "Hidayah delivers aged care and NDIS services on behalf of registered providers in Melbourne's north — home care and disability providers.",
+      "Hidayah delivers NDIS supports on behalf of registered providers in Melbourne's north, and directly for self- and plan-managed participants referred by support coordinators.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "Our partners",
-        heading: "We deliver on behalf of registered providers.",
+        heading: "Two ways a participant reaches us.",
         body:
-          "Different providers subcontract for different reasons — a region without workforce, a service type not worth building a team around, or client needs their own roster cannot meet. We work across both aged care and the NDIS, and take each on its own terms.",
+          "A registered provider may subcontract delivery to us, keeping the registration, the funding and the participant relationship. Or a support coordinator may refer a self- or plan-managed participant who engages us directly. The obligations differ, so we treat them as different relationships rather than one pipeline.",
         primary: { href: "/contact", label: "Discuss a partnership" },
         secondary: {
           href: "/services/how-we-work-together",
@@ -117,21 +51,21 @@ export const sectorPages: PageDoc[] = [
       {
         _type: "serviceGrid",
         id: "partners",
-        heading: "Providers we work with",
+        heading: "Who we work with",
         cards: [
           {
-            audience: "Aged care",
-            title: "Home care providers",
-            href: "/sectors/home-care-providers",
-            description:
-              "Support at Home and CHSP providers extending delivery capacity to their clients.",
-          },
-          {
-            audience: "NDIS",
+            audience: "Registered providers",
             title: "Disability providers",
             href: "/sectors/disability-providers",
             description:
               "NDIS providers subcontracting household tasks, personal care and community access.",
+          },
+          {
+            audience: "Coordinators",
+            title: "Support coordinators & plan managers",
+            href: "/sectors/support-coordinators",
+            description:
+              "Finding a delivery partner for a self- or plan-managed participant.",
           },
         ],
       },
@@ -139,7 +73,7 @@ export const sectorPages: PageDoc[] = [
         _type: "ctaBand",
         heading: "Not sure we fit your model?",
         body:
-          "Tell us what you deliver and where. We will tell you honestly whether subcontracting to us makes sense.",
+          "Tell us what you deliver and where. We will tell you honestly whether working with us makes sense.",
         primaryLabel: "Discuss a partnership",
       },
     ],
@@ -190,6 +124,26 @@ export const sectorPages: PageDoc[] = [
         ],
       },
       {
+        /* The oversight answer, because this is the first thing a quality
+           manager asks and the thing most subcontractors answer with a
+           policy document instead of a register. Keep in step with the
+           registers listed on /about/quality-and-safety. */
+        _type: "featureSplit",
+        id: "oversight",
+        eyebrow: "Your accountability, not ours",
+        heading: "Evidence you can hand to an auditor.",
+        body:
+          "Subcontracting delivery does not move your accountability. The supports are still delivered against your registration, so you need to be able to answer questions about specific people — not be reassured in general terms.",
+        tone: "sand",
+        points: [
+          "A named worker's screening and training evidence, produced on request",
+          "Expiry dates tracked, so a lapse is caught before a shift, not after",
+          "Incidents notified the same day, with a written report inside 24 hours",
+          "Registers you can inspect rather than a policy document",
+          "An early call when we cannot deliver, while you still have options",
+        ],
+      },
+      {
         _type: "featureSplit",
         id: "screening",
         eyebrow: "Before delivery",
@@ -216,87 +170,74 @@ export const sectorPages: PageDoc[] = [
       },
     ],
   },
-];
 
-/**
- * Parked partner page — NOT PUBLISHED.
- *
- * Residential aged care describes personal care on a facility roster and
- * nursing delivery. We deliver personal care in the community, and no
- * nursing at all, so this stays parked until both are true and there is a
- * named clinical governance lead on /about/team.
- *
- * To restore: move it into `sectorPages`, add it under "Who we partner with"
- * in `lib/site.ts`, and drop its redirect from `next.config.ts`.
- */
-export const draftSectorPages: PageDoc[] = [
   {
-    slug: "sectors/residential-aged-care",
-    title: "For residential aged care providers",
+    /* Rewritten Dec 2026 from the former Support at Home / CHSP provider
+       page. The audience changed, not just the terminology: a coordinator
+       refers rather than subcontracts, so the participant engages us
+       directly and there is no provider standing between us and them. That
+       is a different conversation, and the page should stay a different
+       page rather than drifting into a copy of /sectors/disability-providers. */
+    slug: "sectors/support-coordinators",
+    title: "For support coordinators and plan managers",
     description:
-      "Personal care and nursing delivered on behalf of Victorian residential aged care providers, with the compliance evidence you need to demonstrate oversight.",
+      "A delivery partner for self- and plan-managed NDIS participants in Melbourne's north. Honest coverage, workers matched on language and gender, and a straight answer before you commit a participant.",
     blocks: [
       {
         _type: "hero",
-        eyebrow: "Residential aged care providers",
-        heading: "Continuity is the whole point.",
+        eyebrow: "Support coordinators and plan managers",
+        heading: "You are putting your judgement on the line, not just a referral.",
         body:
-          "A different face every day costs you more than the hourly rate — in handover time, in resident distress, and in the risk that someone misses a change in condition. We allocate the same workers back to the same site wherever we possibly can.",
-        primary: { href: "/contact", label: "Discuss a partnership" },
-        secondary: { href: "/services/compliance", label: "How we evidence compliance" },
-      },
-      {
-        _type: "featureSplit",
-        id: "cover",
-        eyebrow: "What we deliver",
-        heading: "Where subcontracting actually helps.",
-        body: "Most partners start with one of these and widen the scope later.",
-        points: [
-          "Personal care delivery, including overnight",
-          "Nursing services within our clinical scope",
-          "Cover for a defined ongoing service commitment",
-          "Weekend and public holiday delivery",
-          "Surge capacity without permanent headcount",
-          "Cultural and language needs your own workforce cannot meet",
-        ],
+          "When you recommend a provider, the participant hears it as your assessment of them. A provider who cannot consistently staff the support costs you that trust, not just a service. So we would rather tell you no at the first conversation than take a participant we cannot hold.",
+        primary: { href: "/contact", label: "Refer a participant" },
       },
       {
         _type: "richText",
-        id: "standards",
-        heading: "Your obligations reach through us",
-        tone: "jade-tint",
+        id: "fit",
+        heading: "Where we fit, and where we do not",
         paragraphs: [
-          "The Aged Care Act 2024 and the seven strengthened Quality Standards have applied since 1 November 2025. Where you subcontract delivery to an associated provider, our workers are treated as your workers, and you cannot contract out your legal responsibility.",
-          "The Commission also expects you to maintain effective mechanisms to oversee us, and to notify it of the arrangement at registration, at renewal, and whenever it changes.",
-          "We keep records current and can produce evidence for any worker on request, in a form you can put in front of an assessor. If we cannot evidence something, we will tell you rather than hand you a document that will not hold up.",
+          "We work with self-managed and plan-managed participants directly. Neither requires us to be a registered provider, and the NDIS Code of Conduct applies to us and to every one of our workers either way.",
+          "If a participant's plan is NDIA-managed, they need a registered provider, and our registration application has not been granted. We will tell a participant that plainly rather than take a referral we cannot lawfully serve. We may still be delivering their supports on behalf of a registered provider they already use \u2014 it is worth asking.",
+          "We charge within the NDIS Pricing Arrangements and Price Limits. We will never charge above the limit for a support, and the rates go in writing before anything starts, so a plan manager is not reconciling surprises.",
         ],
       },
       {
         _type: "featureSplit",
-        id: "diversity",
-        eyebrow: "Standard 1",
-        heading: "Cultural matching, at allocation.",
+        id: "supports",
+        eyebrow: "What we deliver",
+        heading: "Three supports, done properly.",
         body:
-          "For providers with CALD residents this is usually the hardest standard to evidence, and the first place a subcontractor lets you down.",
-        tone: "gold-tint",
+          "We would rather do a narrow range consistently than a wide one unreliably. If a participant needs something outside this, we will say so and suggest where to look.",
+        tone: "jade-tint",
         points: [
-          "Workers matched on language when the service is allocated",
-          "Gender-matched personal care arranged as the default",
-          "Halal food handling understood, including separate utensils",
-          "Prayer and observance supported without the resident having to explain",
-          "Care adjusted for Ramadan — meal, medication and energy patterns change",
+          "Household tasks \u2014 cleaning, laundry, linen, keeping a home safe to use",
+          "Personal care \u2014 showering, dressing, grooming, mobility support",
+          "Community access, social participation and getting to appointments",
+          "Workers matched on language, faith and gender preference at allocation",
+          "The same worker back to the same participant wherever we can manage it",
         ],
-        cta: {
-          href: "/services/culturally-responsive-care",
-          label: "How cultural matching works",
-        },
+      },
+      {
+        _type: "featureSplit",
+        id: "referring",
+        eyebrow: "What we need from you",
+        heading: "What makes a referral work.",
+        body:
+          "The more concrete the brief, the faster we can tell you yes or no \u2014 and the less likely a participant is moved twice.",
+        points: [
+          "The suburb, so we can answer honestly on coverage rather than hopefully",
+          "The pattern \u2014 which days, what times, how long each visit",
+          "Any language, gender or observance preference, before allocation",
+          "How the plan is managed, so we know whether we can serve it at all",
+          "Anything a worker needs to know before the first visit",
+        ],
       },
       {
         _type: "ctaBand",
-        heading: "Carrying delivery gaps you cannot fill?",
+        heading: "Have a participant who needs support?",
         body:
-          "Tell us the service type and the site. We will tell you honestly whether we can deliver it consistently.",
-        primaryLabel: "Discuss a partnership",
+          "Tell us the suburb and the pattern. You will get a straight answer at the first conversation, including when the answer is no.",
+        primaryLabel: "Refer a participant",
       },
     ],
   },

@@ -156,9 +156,8 @@ it at each meeting.
 
 Screening, not recruitment, sets the date of the first shift. A police check returns in
 1–10 business days; an NDIS Worker Screening Check can take up to four weeks. Never set a
-start date that lands before a check has returned — under the Aged Care Act 2024 our
-workers count as the engaging provider's workers, so a screening gap is their compliance
-failure as well as ours.
+start date that lands before a check has returned — where we deliver under a registered
+provider's registration, a screening gap is their compliance failure as well as ours.
 
 Register the worker screening employer number and record it in the employee check register.
 

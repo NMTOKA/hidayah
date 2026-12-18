@@ -75,7 +75,7 @@ ${
   isComplaint
     ? `<p style="margin:20px 0 0;padding:14px;background:#FBF1DC;border-radius:8px;font-size:14px">
 Acknowledge within <strong>2 business days</strong> and respond within <strong>30 days</strong>.
-The person may also go directly to the Aged Care Quality and Safety Commission (1800 951 822)
+The person may also go directly to the NDIS Quality and Safeguards Commission (1800 035 544)
 or the NDIS Commission (1800 035 544) at any time.</p>`
     : `<p style="margin:20px 0 0;font-size:14px;color:${MUTED}">Target response: 2 business days.</p>`
 }`;
@@ -192,7 +192,7 @@ ${paragraph(
 ${
   isComplaint
     ? paragraph(
-        "You can also raise this with a regulator at any time, without going through us: the Aged Care Quality and Safety Commission on 1800 951 822, or the NDIS Quality and Safeguards Commission on 1800 035 544. Doing so will never affect the care you receive.",
+        "You can also raise this with a regulator at any time, without going through us: the NDIS Quality and Safeguards Commission on 1800 035 544. Doing so will never affect the support you receive.",
       )
     : ""
 }

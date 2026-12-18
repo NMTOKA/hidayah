@@ -1,18 +1,25 @@
 # Hidayah — progress tracker
 
-> **What this business is.** Hidayah Care Australia Pty Ltd is an **associated provider**
-> under the Aged Care Act 2024: we deliver government-funded aged care services *on behalf
-> of* registered providers, under subcontract. We are not a registered provider, we do not
-> hold the client relationship, and we are not a labour hire agency.
+> **What this business is.** Hidayah Care Australia Pty Ltd is a **disability support
+> provider** delivering NDIS supports *on behalf of* registered providers, under written
+> subcontract, using its own workers under its own supervision — and directly for self- and
+> plan-managed participants. We are not a registered NDIS provider (the application is with
+> the Commission), we do not hold the participant relationship where we subcontract, and we
+> are not a labour hire agency.
+>
+> **Repositioned to NDIS only on 19 Dec 2026.** Aged care — Support at Home, CHSP,
+> residential, and the associated provider model under the Aged Care Act 2024 — was removed
+> from the site and these documents entirely. See
+> [Phase 3c](#phase-3c--ndis-only-repositioning--complete-19-dec-2026).
 
 | | |
 |---|---|
 | **Legal entity** | Hidayah Care Australia Pty Ltd |
 | **ABN** | 68 701 505 857 — active 18 Aug 2026, GST registered |
-| **Registered business name** | Hidayah Care Australia Aged Care & Disability Support |
+| **Registered name** | Hidayah Care Australia Pty Ltd — confirmed Dec 2026 |
 | **Director** | Thien Basiroh |
 | **Operations Manager** | Nazir Mtoka |
-| **Service** | Domestic assistance only, for now — personal care and nursing are parked until we expand |
+| **Service** | Household tasks, personal care and community access, for NDIS participants |
 | **Location / service area** | Roxburgh Park, VIC 3064 · Hume City Council area, Melbourne's north |
 | **Website** | Built, 42 pages, deployed to Vercel production — **publicly reachable**, see below |
 | **Repo** | `NMTOKA/hidayah` (private) → auto-deploys `main` to Vercel production |
@@ -56,19 +63,17 @@ provider model, the site must not go public. See [Phase 1](#phase-1--regulatory-
 **Nothing else matters until this is settled.** Advertising labour hire services in
 Victoria without a licence is an offence carrying **$167,280** for a corporation. Whether
 that applies to us is genuinely open: licensing turns on whether we *supply workers* who
-work under a host's direction, or *deliver a service* under our own. Associated provider
-arrangements usually look like the latter.
+work under a host's direction, or *deliver a service* under our own. Subcontracted
+delivery under our own supervision looks like the latter.
 
-- [ ] 🔴 **Call the Labour Hire Authority — 1300 545 200.** Describe the associated
-      provider model specifically: we deliver services under subcontract to registered
-      providers, using our own workers under our own supervision. Ask directly whether a
-      licence is required.
+- [ ] 🔴 **Call the Labour Hire Authority — 1300 545 200.** Describe the model
+      specifically: we deliver NDIS supports under subcontract to registered providers,
+      using our own workers under our own supervision. Ask directly whether a licence is
+      required.
   - Record the answer, the date, and the name of who you spoke to
 - [ ] 🔴 If a licence **is** required: apply. Set `site.labourHireLicence` once granted
 - [ ] If a licence is **not** required: set `site.labourHireApplies = false` and remove the
       licence line from the footer
-- [ ] Confirm which services we deliver appear on the **Aged Care Service List** — the
-      associated provider definition only bites for services on that list
 - [ ] 🔴 💰 **Professional indemnity and public liability insurance**, plus WorkSafe Victoria
       workers compensation registration before anyone is employed. **Nothing can be delivered
       until this is bound** — a first provider approach arrived 29 Sep 2026 and could not be
@@ -79,7 +84,7 @@ arrangements usually look like the latter.
       scope, worker screening, Code of Conduct, incident reporting, indemnities
 
 **Useful:** [LHA licence check](https://www.labourhireauthority.vic.gov.au/check-a-provider-s-licence-status/) ·
-[Associated provider guidance (ACQSC)](https://www.agedcarequality.gov.au/providers/guidance-associated-providers)
+[NDIS Commission provider register](https://www.ndiscommission.gov.au/)
 
 ---
 
@@ -112,7 +117,7 @@ on the site, all from `lib/site.ts`.
 
 ## Phase 3 — Site repositioning ✅ complete
 
-Corrected the site from "staffing agency" to "associated provider". See
+Corrected the site from "staffing agency" to subcontracted delivery. See
 `docs/PLAN.md` for the current business model.
 
 - [x] Restructure from consumer care provider to B2B
@@ -126,7 +131,7 @@ Corrected the site from "staffing agency" to "associated provider". See
 - [x] Reframe `/sectors/*` as partners rather than markets
 - [x] Fix the stale TODO in `content/pages/about.ts` about obtaining provider registration —
       wrong for this model
-- [x] Footer: associated provider statement, licence line conditional
+- [x] Footer: delivery model statement, licence line conditional
 
 ---
 
@@ -142,7 +147,7 @@ residential aged care and disability delivery.
 - [x] Personal care and nursing parked in `draftServicePages` (`content/pages/services.ts`),
       with restore instructions; their URLs 307 rather than 404
 - [x] Residential aged care, disability and the `/sectors` overview parked in
-      `draftSectorPages`; "Who we partner with" goes straight to home care providers
+      `draftSectorPages` (superseded by Phase 3c — the aged care pages are now deleted)
 - [x] Culturally responsive care rewritten for work inside someone's home — halal
       kitchens, shoes at the door, prayer spaces, visit timing — rather than personal care
 - [x] Service area narrowed from Victoria-wide to Melbourne's north. Geelong, Ballarat and
@@ -151,14 +156,52 @@ residential aged care and disability delivery.
 - [x] Residential and disability options hidden from the contact form (the enum values
       stay, for the database and older submissions)
 - [ ] Confirm the exact suburbs or council areas we cover, and put them on `/about/locations`
-- [x] Corrected the price caps claim (16 Sep 2026). The site said caps had applied to every
-      Support at Home service since 1 July 2026; they were deferred in May 2026 with no new
-      date. Fixed on `/sectors/home-care-providers` and in the Support at Home insight
-- [ ] Verify the everyday-living client contribution claim on `/sectors/home-care-providers`
-      against health.gov.au
-- [ ] Confirm the domestic assistance scope list against the Aged Care Service List and each
-      partner's service definitions before it goes into an agreement
+- [x] Corrected the price caps claim (16 Sep 2026) — superseded by Phase 3c, which removed
+      the Support at Home material entirely
+- [ ] Confirm the household tasks scope list against each partner's service definitions and
+      the participant's plan before it goes into an agreement
 - [ ] **Before restoring nursing:** a named clinical governance lead on `/about/team`
+
+---
+
+## Phase 3c — NDIS-only repositioning ✅ complete (19 Dec 2026)
+
+The fourth and, with luck, final repositioning: consumer care provider → staffing agency →
+aged care and NDIS associated provider → **NDIS only**. Every reference to aged care,
+Support at Home, CHSP, the Aged Care Act 2024, the Aged Care Quality and Safety Commission
+and the associated provider model was removed from the site and from these documents.
+
+- [x] Site identity changed from "associated provider under the Aged Care Act 2024" to a
+      disability support provider delivering NDIS supports under subcontract
+- [x] `/sectors/home-care-providers` (Support at Home and CHSP) **rewritten** as
+      `/sectors/support-coordinators` — a genuinely different audience, since a coordinator
+      refers rather than subcontracts and the participant engages us directly
+- [x] `/sectors/residential-aged-care` **deleted**. It had been parked in
+      `draftSectorPages` and has no NDIS equivalent we could honestly deliver
+- [x] Two insights rewritten: `support-at-home-delivery-capacity` → `ndis-delivery-capacity`,
+      `overseeing-an-associated-provider` → `overseeing-a-subcontracted-provider`. The
+      `"Aged care"` post category was dropped from the union
+- [x] The six fabricated draft vacancies **deleted** — four were aged care roles, two named
+      regions (Geelong, Ballarat) we do not serve
+- [x] Complaints escalation switched from the ACQSC (1800 951 822) to the NDIS Commission
+      (1800 035 544) everywhere: `/legal/feedback-and-complaints`, the email templates and
+      the form success messages. OPAN replaced with the Disability Advocacy Finder
+- [x] "Standard 1" and the strengthened Aged Care Quality Standards replaced with the NDIS
+      Practice Standards and the NDIS Code of Conduct
+- [x] `registeredBusinessName` corrected to **Hidayah Care Australia Pty Ltd**
+- [x] `associatedProviderStatement` renamed `deliveryModelStatement`
+- [x] `INBOX_AGED_CARE` retired from `lib/email/client.ts` and `.env.example`
+- [x] All old URLs redirect permanently; typecheck, lint and build pass
+
+> **One deliberate exception.** The `aged_care` value stays in the `enquiry_kind` Postgres
+> enum and in `ENQUIRY_KINDS`. Dropping an enum value needs a migration, it is already
+> hidden from the contact form, and its label never renders. Do not re-enable it.
+
+**Still to do, and it is not a website task:**
+
+- [ ] The **logo** reads "Aged Care & Disability Support". Every other surface now says NDIS
+      only, so the logo contradicts the site. It needs a variant without that line before
+      launch — see the note in Phase 4
 
 ---
 
@@ -167,6 +210,13 @@ residential aged care and disability delivery.
 Everything here is currently a placeholder. **Do not invent any of it** — this audience
 checks, and a registered provider doing due diligence will notice.
 
+- [ ] 🔴 **Logo** — the supplied logo carries the line "Aged Care & Disability Support"
+      under the wordmark. The site, the metadata and every document now say NDIS only, so
+      the logo is the one surface still contradicting the position. A provider doing due
+      diligence will see it before they read a word. Needs a variant with that line removed
+      or replaced (for example "Disability Support", or nothing) before launch. The mark
+      itself — two figures around a home, in navy, green and gold — is fine and is what the
+      site's palette should be rebuilt around
 - [x] **Stat band** — replaced with process commitments rather than figures. A company
       registered in Aug 2026 has no headcount worth publishing, and a thin number a
       partner can check is worse than none. Revisit only when a figure genuinely helps
@@ -230,7 +280,7 @@ checks, and a registered provider doing due diligence will notice.
 
 ## Phase 2b — NDIS (added 7 Oct 2026)
 
-We now deliver both aged care and NDIS supports. Two audiences: providers who subcontract
+Two audiences: registered NDIS providers who subcontract
 to us, and self- or plan-managed participants who come to us directly (`/ndis/for-participants`).
 
 - [x] Site restructured for both streams — services, partners hub, disability providers page,

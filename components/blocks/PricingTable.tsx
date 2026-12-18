@@ -2,9 +2,9 @@ import { Container, Section } from "@/components/ui/Container";
 
 /**
  * Pricing transparency is the clearest gap in the market — no major
- * competitor publishes it. Support at Home price caps were due on 1 July
- * 2026 but were deferred in May 2026 with no new date, so providers still
- * set their own prices; check the current position before publishing any.
+ * competitor publishes it. NDIS supports are capped by the NDIS Pricing
+ * Arrangements and Price Limits, which the NDIA republishes each year, so
+ * check the current limits before publishing any figure.
  */
 export function PricingTable({
   heading,

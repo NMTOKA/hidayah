@@ -32,7 +32,7 @@ function outcome(notified: boolean, delivered: string, isComplaint = false): str
   const call = `Please also email us at ${site.email} so someone can pick it up`;
   return isComplaint
     ? `Thank you — your complaint is recorded and it will not be lost. ${call}, ` +
-      `or go straight to the Aged Care Quality and Safety Commission on 1800 951 822. ` +
+      `or go straight to the NDIS Quality and Safeguards Commission on 1800 035 544. ` +
       `You do not have to come to us first.`
     : `Thank you — your message is recorded. ${call}, rather than wait for a reply.`;
 }

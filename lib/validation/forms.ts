@@ -16,7 +16,7 @@ const phone = z
    a migration. Only the labels are audience-facing. */
 export const ENQUIRY_KINDS = [
   { value: "staffing", label: "We are a registered provider looking to subcontract" },
-  { value: "aged_care", label: "Residential aged care service delivery" },
+  { value: "aged_care", label: "Service delivery we no longer offer" },
   { value: "disability_ndis", label: "NDIS — participant, family or provider" },
   { value: "careers", label: "I'm looking for work" },
   { value: "complaint", label: "A complaint or concern" },
@@ -24,10 +24,14 @@ export const ENQUIRY_KINDS = [
   { value: "general", label: "Something else" },
 ] as const;
 
-/* What the contact form offers today. Residential aged care delivery is
-   still not something we offer — personal care on a facility roster is a
-   different operating model — so it stays hidden while remaining a valid
-   value: the enum, email routing and older submissions all still use it.
+/* What the contact form offers today.
+
+   `aged_care` is retired. Hidayah repositioned to NDIS-only in Dec 2026 and
+   no longer offers aged care delivery of any kind, so the option is hidden
+   and its label never renders. The VALUE stays because it is a Postgres
+   `enquiry_kind` enum member — dropping an enum value needs a migration, and
+   there is nothing to gain from one. Do not re-enable it.
+
    `disability_ndis` was re-enabled in Oct 2026 when NDIS work began, and now
    covers participants and families as well as providers. */
 const NOT_OFFERED: readonly string[] = ["aged_care"];

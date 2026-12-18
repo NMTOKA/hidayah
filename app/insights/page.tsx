@@ -8,7 +8,7 @@ import { getAllPosts } from "@/lib/content/posts";
 export const metadata: Metadata = {
   title: "Insights",
   description:
-    "Plain-language guides to Support at Home, aged care assessments, NDIS support and working in care.",
+    "Plain-language guides to NDIS supports, subcontracted delivery and working in disability care.",
   alternates: { canonical: "/insights" },
 };
 

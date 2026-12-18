@@ -20,7 +20,7 @@ export default function NotFound() {
               {[
                 ["What we deliver", "/services"],
                 ["How the arrangement works", "/services/how-we-work-together"],
-                ["Who we partner with", "/sectors/home-care-providers"],
+                ["Who we partner with", "/sectors"],
                 ["Find a job", "/careers/jobs"],
                 ["Contact us", "/contact"],
               ].map(([label, href]) => (

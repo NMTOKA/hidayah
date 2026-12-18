@@ -1,8 +1,8 @@
 # Hidayah Care Australia
 
-Website for Hidayah Care Australia Pty Ltd — an **associated provider** under the Aged
-Care Act 2024, delivering funded aged care and disability services on behalf of registered
-providers across Victoria.
+Website for Hidayah Care Australia Pty Ltd — a disability support provider delivering
+**NDIS supports** on behalf of registered providers in Melbourne's north, under written
+subcontract, and directly for self- and plan-managed participants.
 
 **Tagline:** Guided by care.
 
@@ -16,13 +16,18 @@ Most remaining blockers are not code.
 
 ## What this business actually is
 
-Hidayah is an **associated provider** under the Aged Care Act 2024: it delivers
-government-funded aged care services *on behalf of* registered providers, under written
-subcontract, using its own workers under its own supervision.
+Hidayah delivers **NDIS supports** — household tasks, personal care and community access
+— *on behalf of* registered providers, under written subcontract, using its own workers
+under its own supervision. It also works directly with self- and plan-managed participants,
+which does not require registration.
 
-It is **not** a registered provider (the partner holds registration, funding and the client
-relationship) and **not** a labour hire agency (we deliver a service, we do not supply
-workers to work under someone else's direction).
+It is **not** a registered NDIS provider (the application is with the Quality and
+Safeguards Commission and has not been granted) and **not** a labour hire agency (we
+deliver a service, we do not supply workers to work under someone else's direction).
+
+> **Repositioned to NDIS only on 19 Dec 2026.** Aged care, Support at Home, CHSP and the
+> associated provider model under the Aged Care Act 2024 were removed from the site
+> entirely. Do not reintroduce any of it. See Phase 3c in `docs/ROADMAP.md`.
 
 Two earlier framings were wrong and have been corrected: a consumer-facing care provider,
 then a staffing agency. Old URLs 301 to current equivalents in `next.config.ts`.
@@ -37,15 +42,15 @@ important pages on it.
 
 Victorian labour hire licensing turns on whether workers are **supplied to a host** to work
 in that host's business, or whether we **deliver a service** under our own direction. The
-associated provider model looks like the latter, which may put us outside the scheme —
+subcontracted delivery model looks like the latter, which may put us outside the scheme —
 but classification depends on the actual contracts and is unconfirmed.
 
 Until it is settled the site must not describe itself as supplying labour. Penalties for
 advertising labour hire while unlicensed are $167,280 for a corporation.
 
 `site.labourHireApplies` is `null` and `site.labourHireLicence` is `null`, so the footer
-states the associated provider relationship — which is accurate — and says nothing about
-licensing either way. Confirm with the Labour Hire Authority on **1300 545 200**, then set
+states the delivery model — which is accurate — and says nothing about licensing either
+way. Confirm with the Labour Hire Authority on **1300 545 200**, then set
 both fields.
 
 Verify status: <https://www.labourhireauthority.vic.gov.au/check-a-provider-s-licence-status/>
@@ -59,7 +64,7 @@ Three names exist and they are not interchangeable:
 |---|---|---|
 | `name` | Hidayah Care Australia | Brand, page titles, prose |
 | `legalEntity` | Hidayah Care Australia Pty Ltd | Beside the ABN, in the footer |
-| `registeredBusinessName` | Hidayah Care Australia Aged Care & Disability Support | Formal identification — service agreements, regulator-facing pages |
+| `registeredBusinessName` | Hidayah Care Australia Pty Ltd | Formal identification — service agreements, regulator-facing pages. Confirmed Dec 2026 as the same as `legalEntity` |
 
 **ABN 68 701 505 857** — verified against the ABR: checksum valid, active from
 18 Aug 2026, GST registered, VIC 3064.
@@ -296,9 +301,9 @@ Search for `TODO`:
 - `content/pages/home.ts` — the stat band renders `—`. Real figures only.
 - `content/pages/about.ts` — founding story, named team, real locations
 - `content/pages/legal.ts` — privacy policy and terms need a lawyer, not a template
-- `content/pages/aged-care.ts` — the Support at Home funding table needs the full
-  official classification figures from health.gov.au
-- `content/jobs.ts` — example vacancies, not real openings
+- `content/jobs.ts` — empty; add a real vacancy or leave it
+- **Logo** — the supplied artwork says "Aged Care & Disability Support", which now
+  contradicts every other surface. Needs a variant before launch
 - `content/posts.ts` — drafts, need editorial review
 
 **Registration claims.** Do not publish "registered provider" language until the

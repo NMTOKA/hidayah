@@ -19,14 +19,14 @@ export const aboutPages: PageDoc[] = [
     slug: "about",
     title: "About Hidayah",
     description:
-      "Hidayah Care Australia is an associated provider under the Aged Care Act 2024, delivering domestic assistance on behalf of registered aged care providers in Melbourne's north.",
+      "Hidayah Care Australia delivers NDIS supports on behalf of registered providers in Melbourne's north, under written subcontract, using its own workers under its own supervision.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "About us",
         heading: "Hidayah means guidance.",
         body:
-          "We are an associated provider under the Aged Care Act 2024, based in Roxburgh Park. We deliver domestic assistance to older people on behalf of registered providers, under a written subcontract, using our own workers under our own supervision. The provider keeps the registration, the funding and the relationship with the older person. Our job is to make the delivery something they can account for.",
+          "We are a disability support provider based in Roxburgh Park. We deliver NDIS supports to participants on behalf of registered providers, under a written subcontract, using our own workers under our own supervision. The provider keeps the registration, the funding and the relationship with the participant. Our job is to make the delivery something they can account for.",
         primary: { href: "/contact", label: "Discuss a partnership" },
         secondary: {
           href: "/services/how-we-work-together",
@@ -55,7 +55,7 @@ export const aboutPages: PageDoc[] = [
   {
     slug: "about/team",
     title: "Our team",
-    description: "The people accountable for the services Hidayah Care Australia delivers on behalf of registered aged care providers.",
+    description: "The people accountable for the supports Hidayah Care Australia delivers on behalf of registered NDIS providers.",
     blocks: [
       {
         _type: "hero",
@@ -146,7 +146,7 @@ export const aboutPages: PageDoc[] = [
         id: "story",
         heading: "Why we exist",
         paragraphs: [
-          "An older person can receive technically correct care and still be poorly served by it. If the worker cannot speak their language, does not know why the utensils are kept separate, or treats prayer as an interruption to the schedule, the care is being delivered to someone else's idea of that household.",
+          "A participant can receive technically correct support and still be poorly served by it. If the worker cannot speak their language, does not know why the utensils are kept separate, or treats prayer as an interruption to the schedule, the care is being delivered to someone else's idea of that household.",
           "Registered providers know this. Standard 1 makes diversity their obligation, and it is hardest to evidence exactly where their own workforce cannot match a client's language or faith. That is the gap we were built to close.",
           "We concluded that the fix is not better instructions at the bedside — it is the allocation decision. Match on language, gender and observance when the service is assigned, and most of what families complain about never happens. Leave it to the shift and no amount of cultural awareness training recovers it.",
           "So we built a workforce deliberately rather than opportunistically, and we made our compliance inspectable, because a provider subcontracting delivery to us is accountable for our workers as if they were its own.",
@@ -169,7 +169,7 @@ export const aboutPages: PageDoc[] = [
       {
         _type: "ctaBand",
         heading: "Want to work with us?",
-        body: "Whether you are a registered provider considering subcontracting delivery, or a worker looking for work in aged care — start with a conversation.",
+        body: "Whether you are a registered provider considering subcontracting delivery, or a support worker looking for work — start with a conversation.",
       },
     ],
   },
@@ -178,28 +178,28 @@ export const aboutPages: PageDoc[] = [
     slug: "about/quality-and-safety",
     title: "Quality and safety",
     description:
-      "How Hidayah is governed as an associated provider, our obligations under the Aged Care Act 2024 and the NDIS, our registration position, and how to raise a concern.",
+      "How Hidayah is governed, our obligations under the NDIS, our registration position, and how to raise a concern.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "Governance",
         heading: "Who holds us to account, and how to use them.",
         body:
-          "We are an associated provider, not a registered provider — so the organisations we work with carry the legal responsibility, and we make our compliance inspectable to them. You also have a right to complain to a regulator directly, and we will never make that difficult to find out about.",
+          "Our registration has not been granted, so where we deliver under subcontract the registered provider carries the legal responsibility — and we make our compliance inspectable to them rather than asking to be trusted. You also have a right to complain to a regulator directly, and we will never make that difficult to find out about.",
       },
       {
         /* Victorian labour hire licensing: whether the scheme applies to the
-           associated provider model is unconfirmed, pending a call to the
+           subcontracted delivery model is unconfirmed, pending a call to the
            Labour Hire Authority (1300 545 200). Tracked in docs/ROADMAP.md
            Phase 1. Deliberately not discussed on this page — asserting either
            answer before it is confirmed would be a claim we cannot support. */
         _type: "richText",
         id: "registration",
-        heading: "Our registration",
+        heading: "How we are engaged",
         paragraphs: [
-          "Hidayah is an associated provider under the Aged Care Act 2024, not a registered provider. We deliver funded aged care services on behalf of registered providers, who hold the registration, the funding and the relationship with the older person.",
-          "That means we do not hold our own aged care registration, and we will never claim to. Registered providers who engage us must notify the Aged Care Quality and Safety Commission of the arrangement, and we provide whatever detail that notification requires.",
-          "Under the Act our workers are treated as workers of the registered provider engaging us. They meet the same screening requirements and the same Aged Care Code of Conduct, and we keep the evidence current so it can be produced on request.",
+          "Hidayah delivers NDIS supports as a subcontractor to registered providers, and directly for self-managed and plan-managed participants. Where a registered provider engages us, they hold the registration, the funding and the relationship with the participant.",
+          "Subcontracting does not move their accountability to us. The supports are still delivered against their registration, so we are engaged under a written agreement that allocates screening, reporting and escalation explicitly rather than leaving them to goodwill.",
+          "Our workers meet the NDIS worker screening requirements and the NDIS Code of Conduct, and we keep the evidence current so it can be produced for any worker on request.",
         ],
       },
       {
@@ -224,11 +224,12 @@ export const aboutPages: PageDoc[] = [
         eyebrow: "The standards we work to",
         heading: "What applies to us.",
         body:
-          "The Aged Care Act 2024 and the seven strengthened Quality Standards have applied since 1 November 2025.",
+          "Some of these apply to us whether or not our registration is granted. We do not get to pick.",
         points: [
-          "The strengthened Aged Care Quality Standards, including governance, clinical care, food and nutrition, dementia and diversity",
-          "The Aged Care Code of Conduct",
-          "The Aged Care Rules 2025, including service agreement requirements",
+          "The NDIS Code of Conduct, which binds registered and unregistered providers alike, and every worker",
+          "NDIS worker screening requirements for workers in risk-assessed roles",
+          "The NDIS Practice Standards, which apply to the supports we deliver under a registered provider's registration",
+          "Incident reporting obligations under the NDIS Commission",
           "Privacy Act 1988 and the Australian Privacy Principles",
         ],
       },
@@ -274,7 +275,7 @@ export const aboutPages: PageDoc[] = [
         tone: "gold-tint",
         paragraphs: [
           "Tell us first if you are comfortable doing so — we would rather hear it and fix it. But you are not required to.",
-          "Contact the Aged Care Quality and Safety Commission on 1800 951 822.",
+          "Contact the NDIS Quality and Safeguards Commission on 1800 035 544.",
           "Raising a complaint will never affect the care you receive from us. See our feedback and complaints page for the full process.",
         ],
       },
@@ -292,7 +293,7 @@ export const aboutPages: PageDoc[] = [
   {
     slug: "about/locations",
     title: "Locations",
-    description: "Where Hidayah Care Australia currently delivers domestic assistance on behalf of registered aged care providers: Melbourne's north.",
+    description: "Where Hidayah Care Australia currently delivers NDIS supports: the Hume City Council area and Melbourne's north.",
     blocks: [
       {
         _type: "hero",
@@ -317,7 +318,7 @@ export const aboutPages: PageDoc[] = [
         id: "locations",
         heading: "Our service areas",
         paragraphs: [
-          "Hidayah Care Australia is based in Roxburgh Park and delivers domestic assistance across the Hume City Council area and the northern suburbs around it. We will widen that as our workforce grows, not before.",
+          "Hidayah Care Australia is based in Roxburgh Park and delivers NDIS supports across the Hume City Council area and the northern suburbs around it. We will widen that as our workforce grows, not before.",
           "Coverage genuinely varies by suburb, so we confirm it against your actual clients rather than publishing a map. A weekly visit is only worth promising if the same worker can reliably get there every week.",
           "Tell us the suburbs and the number of visits, and we will give you a straight answer at the first conversation — including when the answer is that we cannot deliver it consistently yet.",
         ],

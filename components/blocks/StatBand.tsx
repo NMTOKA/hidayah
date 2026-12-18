@@ -4,7 +4,7 @@ export type Stat = { value: string; label: string };
 
 /**
  * The trust band under the hero. Carries either verified figures or
- * process commitments — never invented numbers. On an aged care site a
+ * process commitments — never invented numbers. On a disability care site a
  * statistic a partner can check and find thin costs more than it earns.
  */
 export function StatBand({ stats, heading }: { stats: Stat[]; heading?: string }) {

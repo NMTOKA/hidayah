@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     template: "%s | Hidayah Care Australia",
   },
   description:
-    "Domestic assistance, personal care and community access delivered on behalf of " +
-    "registered aged care and NDIS providers in Melbourne's north — and directly for " +
+    "Household tasks, personal care and community access delivered on behalf of " +
+    "registered NDIS providers in Melbourne's north — and directly for " +
     "self- and plan-managed NDIS participants.",
   openGraph: {
     type: "website",

@@ -3,7 +3,7 @@
  *
  * Every value here is real and checked. Keep it that way: this site's
  * readers do due diligence, and an invented figure or an unverified
- * registration claim on an aged care site is both a trust problem and a
+ * registration claim on a disability care site is both a trust problem and a
  * compliance one.
  */
 
@@ -44,12 +44,13 @@ export const site = {
    */
   legalEntity: "Hidayah Care Australia Pty Ltd",
   /**
-   * The full business name registered against the ABN. Use this where a
-   * formal identification is expected — service agreements, complaints
-   * escalation, regulator-facing pages — rather than the short brand.
+   * The registered name, used where formal identification is expected —
+   * service agreements, complaints escalation, regulator-facing pages.
+   * Confirmed Dec 2026: this is the Pty Ltd name, and it is the same as
+   * `legalEntity`. Kept as a separate field so those pages do not have to
+   * change again if a trading name is registered later.
    */
-  registeredBusinessName:
-    "Hidayah Care Australia Aged Care & Disability Support",
+  registeredBusinessName: "Hidayah Care Australia Pty Ltd",
   /**
    * Victorian labour hire licence number.
    *
@@ -65,16 +66,16 @@ export const site = {
   /**
    * Whether Victorian labour hire licensing applies to us at all.
    *
-   * As an associated provider we deliver services under our own
-   * supervision rather than supplying workers to a host, which may put
+   * We deliver supports under our own supervision rather than supplying
+   * workers to a host to direct, which may put
    * us outside the scheme. Unconfirmed until the Labour Hire Authority
    * says so (1300 545 200), so the footer stays silent on licensing
    * rather than asserting a status either way.
    */
   labourHireApplies: null as boolean | null,
   /** Accurate today, and the thing providers actually need to know. */
-  associatedProviderStatement:
-    "An associated provider under the Aged Care Act 2024. We deliver aged care services on behalf of registered providers, and NDIS supports for participants and the providers who engage us.",
+  deliveryModelStatement:
+    "We deliver NDIS supports under subcontract to registered providers, using our own workers under our own supervision, and directly for self- and plan-managed participants.",
   /**
    * NDIS registration with the Quality and Safeguards Commission.
    *
@@ -113,7 +114,7 @@ export const nav: NavItem[] = [
       {
         label: "Domestic assistance & household tasks",
         href: "/services/domestic-assistance",
-        description: "Cleaning, laundry and a safe home — aged care and NDIS",
+        description: "Cleaning, laundry and a safe home",
       },
       {
         label: "Personal care",
@@ -151,14 +152,14 @@ export const nav: NavItem[] = [
     href: "/sectors",
     children: [
       {
-        label: "Home care providers",
-        href: "/sectors/home-care-providers",
-        description: "Support at Home and CHSP delivery capacity",
-      },
-      {
         label: "Disability providers",
         href: "/sectors/disability-providers",
         description: "NDIS providers subcontracting support delivery",
+      },
+      {
+        label: "Support coordinators",
+        href: "/sectors/support-coordinators",
+        description: "Referring a self- or plan-managed participant",
       },
     ],
   },

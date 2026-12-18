@@ -17,7 +17,7 @@ export const page = defineType({
       name: "slug",
       type: "slug",
       description:
-        "The URL path. Use a full path for nested pages, e.g. aged-care/chsp. Leave as '/' for the homepage.",
+        "The URL path. Use a full path for nested pages, e.g. sectors/disability-providers. Leave as '/' for the homepage.",
       options: { source: "title", maxLength: 96 },
       validation: (r) => r.required(),
     }),
@@ -140,7 +140,7 @@ export const post = defineType({
     defineField({
       name: "category",
       type: "string",
-      options: { list: ["Aged care", "NDIS", "Careers", "Culture"] },
+      options: { list: ["NDIS", "Careers", "Culture"] },
       validation: (r) => r.required(),
     }),
     defineField({ name: "publishedAt", type: "date", validation: (r) => r.required() }),

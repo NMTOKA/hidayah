@@ -42,7 +42,7 @@ export type ServiceCard = {
 };
 
 export type PageDoc = {
-  /** URL path without leading slash, e.g. "aged-care/chsp" */
+  /** URL path without leading slash, e.g. "sectors/disability-providers" */
   slug: string;
   title: string;
   /** Meta description. Keep under ~155 characters. */
@@ -70,7 +70,7 @@ export type Job = {
 
 export const CLASSIFICATIONS = [
   "Nursing",
-  "Aged care & support work",
+  "Support work",
   "Disability support",
   "Allied health",
   "Corporate",
