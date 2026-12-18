@@ -37,18 +37,27 @@ partnerships**, so Hidayah cannot yet deliver an hour of care. Since then the re
 commercial terms and the path to a first shift are in `docs/BUSINESS-MODEL.md`; provider
 due-diligence answers are in `docs/PARTNER-FAQ.md`.
 
-> ⚠️ **The production deployment is public.** `https://hidayah-jade.vercel.app` returns 200 to
-> anyone — this Vercel plan cannot apply Vercel Authentication to production, so the
-> `all_except_custom_domains` setting only ever covered preview deployments. It was recorded
-> in this file as "protected"; that was wrong. Since 9 Sep 2026 every response carries
-> `X-Robots-Tag: noindex, nofollow` and `robots.txt` disallows everything, so it cannot be
-> indexed, but anyone with the URL can read it. Treat the site as published when you change
-> it. To make it findable at launch, set `SITE_LIVE=true` in the Vercel environment — that
-> is the switch, and it belongs at the very end of [Phase 6](#phase-6--launch-gate).
+> ⚠️ **The production deployment is public, deliberately.** As at 19 Dec 2026
+> `https://hidayah-jade.vercel.app` returns 200 to anyone with the URL. Vercel
+> Authentication was switched on at some point and was switched **off again on
+> 19 Dec 2026 at the director's instruction**, so the site could be shared without a
+> token. This overrides the launch gate below — it was a deliberate call, not an
+> oversight.
+>
+> What still holds the line: every response carries `X-Robots-Tag: noindex, nofollow`
+> and `robots.txt` disallows everything, so the site cannot be indexed and nobody
+> finds it by searching. Only people given the URL can read it.
+>
+> **Treat the site as published when you change it.** To make it findable at launch,
+> set `SITE_LIVE=true` in the Vercel environment — that is the switch, and it belongs
+> at the very end of [Phase 6](#phase-6--launch-gate). To put protection back, set
+> `ssoProtection` to `deploymentType: "all"` on the project.
 
 **The one thing blocking launch:** no confirmed regulatory classification. Until the
-Labour Hire Authority confirms whether labour hire licensing applies to the associated
-provider model, the site must not go public. See [Phase 1](#phase-1--regulatory-clarity).
+Labour Hire Authority confirms whether labour hire licensing applies to subcontracted
+delivery, the site must not be made *findable* — `SITE_LIVE` stays false and the domain
+stays off Vercel. The site being readable by URL was accepted on 19 Dec 2026 as a
+separate, smaller risk. See [Phase 1](#phase-1--regulatory-clarity).
 
 ---
 
