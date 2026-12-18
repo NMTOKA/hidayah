@@ -326,11 +326,10 @@ Search for `TODO`:
 
 - `lib/site.ts` — email, **ABN** (required in the footer)
 - `content/pages/home.ts` — the stat band renders `—`. Real figures only.
-- `content/pages/about.ts` — founding story, named team, real locations
+- `content/pages/about.ts` — founding story, real locations (the team page names roles
+  deliberately, not people)
 - `content/pages/legal.ts` — privacy policy and terms need a lawyer, not a template
 - `content/jobs.ts` — empty; add a real vacancy or leave it
-- **Logo** — the supplied artwork says "Aged Care & Disability Support", which now
-  contradicts every other surface. Needs a variant before launch
 - `content/posts.ts` — drafts, need editorial review
 
 **Registration claims.** Do not publish "registered provider" language until the
@@ -340,8 +339,19 @@ breach, not a marketing error.
 
 ## Brand assets
 
-`brand/` holds the logo set: `mark.svg`, `mark-mono.svg`, `lockup-horizontal.svg`,
-`lockup-stacked.svg`, `lockup-reversed.svg`, `favicon.svg`.
+`brand/` holds `badge-master.png`, the business's own badge, and `regenerate.py`,
+which cuts the three served assets in `public/brand/` from it: `logo.png` (the full
+badge, masked to its circle), `icon.png` (the emblem alone) and `apple-icon.png`.
+
+The master has the **"Aged Care & Disability Support" line removed** (19 Dec 2026).
+The organisation is NDIS only and the line contradicted every other surface on the
+site. The wordmark, emblem, ring and motto are untouched. If amended artwork arrives
+from the business, replace `badge-master.png` and run `python3 -I brand/regenerate.py`
+— do not scale one served asset from another, because the emblem is a different crop
+rather than a smaller badge.
+
+The generated geometric "Guiding Star" mark that preceded this (`mark.svg`,
+`lockup-*.svg` and friends) was a placeholder nobody had signed off, and is deleted.
 
 The lockups use live `<text>` with Fraunces and Public Sans. **Convert to outlines before
 sending to any printer or signwriter** — they will not have the fonts.

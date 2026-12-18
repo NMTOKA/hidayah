@@ -225,9 +225,8 @@ and the associated provider model was removed from the site and from these docum
 
 **Still to do, and it is not a website task:**
 
-- [ ] The **logo** reads "Aged Care & Disability Support". Every other surface now says NDIS
-      only, so the logo contradicts the site. It needs a variant without that line before
-      launch — see the note in Phase 4
+- [x] The **logo** read "Aged Care & Disability Support" while every other surface said
+      NDIS only. The line was painted out of the artwork on 19 Dec 2026 — see Phase 4
 
 ---
 
@@ -236,13 +235,16 @@ and the associated provider model was removed from the site and from these docum
 Everything here is currently a placeholder. **Do not invent any of it** — this audience
 checks, and a registered provider doing due diligence will notice.
 
-- [ ] 🔴 **Logo** — the supplied logo carries the line "Aged Care & Disability Support"
-      under the wordmark. The site, the metadata and every document now say NDIS only, so
-      the logo is the one surface still contradicting the position. A provider doing due
-      diligence will see it before they read a word. Needs a variant with that line removed
-      or replaced (for example "Disability Support", or nothing) before launch. The mark
-      itself — two figures around a home, in navy, green and gold — is fine and is what the
-      site's palette should be rebuilt around
+- [x] **Logo** — resolved 19 Dec 2026. The supplied badge carried "Aged Care & Disability
+      Support" under the wordmark while the site, the metadata and every document said NDIS
+      only, and a provider doing due diligence would have seen it before reading a word.
+      The two lines were painted out of the artwork and the cream ground cloned back over
+      them; the wordmark, emblem, ring and motto are the business's own and untouched. The
+      master and the regeneration script live in `brand/`.
+      **Worth confirming with a designer before anything is printed** — this is a raster
+      retouch of a JPEG, which is fine at screen sizes but is not a vector original. If the
+      business has the source file, regenerating from that would be better.
+      The palette has since been rebuilt around the mark's navy, green and gold
 - [x] **Stat band** — replaced with process commitments rather than figures. A company
       registered in Aug 2026 has no headcount worth publishing, and a thin number a
       partner can check is worse than none. Revisit only when a figure genuinely helps

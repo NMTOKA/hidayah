@@ -9,12 +9,15 @@ import Image from "next/image";
  * figures around a home — cropped above the wordmark, for favicon sizes
  * where the badge lettering is illegible.
  *
- * Both are generated from the supplied 1024px artwork. If the artwork is
- * replaced, regenerate both rather than scaling one from the other.
+ * Both are cut from `brand/badge-master.png` by `brand/regenerate.py`.
+ * Replace the master and re-run that rather than scaling one served
+ * asset from the other — the emblem is a different crop, not a smaller
+ * badge.
  *
- * ⚠️ The badge carries the line "Aged Care & Disability Support". The site
- * is NDIS only as of Dec 2026, so the artwork contradicts the copy around
- * it. Tracked as a launch blocker in docs/ROADMAP.md Phase 4.
+ * The master has the "Aged Care & Disability Support" line painted out
+ * (19 Dec 2026): the site is NDIS only, and the artwork was the last
+ * surface still saying otherwise. The wordmark, emblem, ring and motto
+ * are the business's own and untouched.
  *
  * The badge's own colours are the brand: navy #1F497B, green #3D744D,
  * gold #DDAA41, cream #F3EAD9.

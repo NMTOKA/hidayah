@@ -8,11 +8,15 @@ import type { PageDoc } from "@/lib/content/types";
  * with and who is accountable" — not "why should my mother choose you".
  *
  * Still outstanding, and deliberately absent rather than invented: the real
- * founding story (see the comment on /about/our-story), Thien's and Nazir's
- * backgrounds and qualifications (see /about/team), the office address, and the exact
- * suburbs we cover. None of these are
- * placeholders on the page — where a fact is missing the copy either omits
- * it or says it is confirmed on request.
+ * founding story (see the comment on /about/our-story), the office address,
+ * and the exact suburbs we cover. None of these are placeholders on the page
+ * — where a fact is missing the copy either omits it or says it is confirmed
+ * on request.
+ *
+ * /about/team names roles rather than people at the business's instruction
+ * (19 Dec 2026) and commits to giving names and contact details before a
+ * support starts. Do not reintroduce names, biographies or photographs
+ * there without being asked for them.
  */
 export const aboutPages: PageDoc[] = [
   {
@@ -55,51 +59,51 @@ export const aboutPages: PageDoc[] = [
   {
     slug: "about/team",
     title: "Our team",
-    description: "The people accountable for the supports Hidayah Care Australia delivers on behalf of registered NDIS providers.",
+    description: "The people accountable for the supports Hidayah Care Australia delivers, and what each of them is responsible for.",
     blocks: [
       {
         _type: "hero",
         eyebrow: "Our team",
         heading: "The people accountable for delivery.",
         body:
-          "A provider subcontracting delivery to us should be able to see who is accountable for it before signing anything.",
+          "Participants, families and registered providers should be able to see who is responsible for our supports before they sign anything. We will give you the names and contact details of our team before any support starts.",
         primary: { href: "/contact", label: "Discuss a partnership" },
       },
       {
-        /* Name and role confirmed by the business (Sep 2026). Still to add,
-           and not to be invented: Thien's background and qualifications, and
-           a real photograph or none at all. Anyone else added here needs the
-           same — full name, role, background, qualifications. */
+        /* Roles rather than names, at the business's instruction
+           (19 Dec 2026). The page previously named the Director and the
+           Operations Manager; it now describes the accountabilities and
+           commits to giving names and contact details before a support
+           starts, which is the thing a participant or a provider
+           actually needs. Do not re-add names without being asked, and
+           do not add a biography, qualification or photograph that has
+           not been supplied. */
         _type: "featureSplit",
         id: "director",
         eyebrow: "Director",
-        heading: "Thien Basiroh",
+        heading: "Accountable for every support we deliver.",
         body:
-          "Thien leads Hidayah Care Australia and is accountable for the services we deliver on behalf of registered providers. Providers considering a partnership speak with Thien first.",
+          "Our Director leads Hidayah Care Australia and is accountable for all the supports we deliver. Our Director has 27 years of teaching experience, including teaching students with disability.",
         points: [
-          "The written agreement with each registered provider",
-          "Worker screening and training before anyone delivers a service",
-          "Incident reporting to the providers we work with",
-          "The evidence providers need to demonstrate oversight of us",
+          "Written agreements with participants and registered providers",
+          "Complaints Manager and Privacy Officer",
+          "Incident reporting to the providers we work with and, where required, to the NDIS Commission",
+          "Making sure workers are screened and trained before they deliver any support",
         ],
       },
       {
-        /* Name and role confirmed by the business (Dec 2026), from the
-           Provider+ governance meetings. Still to add, and not to be
-           invented: Nazir's background and qualifications, and a real
-           photograph or none at all. */
         _type: "featureSplit",
         id: "operations",
         eyebrow: "Operations Manager",
-        heading: "Nazir Mtoka",
+        heading: "Your contact once a support starts.",
         tone: "sand",
         body:
-          "Nazir runs delivery day to day. Where Thien holds the agreement with a provider, Nazir is who a provider's coordinator deals with once a service starts.",
+          "Our Operations Manager runs our supports day to day and is the main contact once a support starts.",
         points: [
-          "Rostering, worker matching and cover when someone is away",
-          "Checking screening and training are current before a first shift",
-          "Recording incidents, feedback and complaints, and escalating them",
-          "Keeping the registers a provider or an auditor can ask to see",
+          "Recruitment, rostering, worker matching and cover when someone is away",
+          "Checking that screening and training are current before a first shift",
+          "Recording incidents, feedback and complaints, and escalating them to the Director",
+          "Keeping registers up to date for providers and auditors",
         ],
       },
       {
@@ -116,8 +120,8 @@ export const aboutPages: PageDoc[] = [
       },
       {
         _type: "ctaBand",
-        heading: "Want to speak to Thien directly?",
-        body: "Tell us about your organisation and the clients you need support for, and Thien will be in touch.",
+        heading: "Want to speak to our Director?",
+        body: "Tell us what support you need, and our Director will be in touch.",
       },
     ],
   },
