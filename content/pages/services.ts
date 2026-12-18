@@ -82,6 +82,23 @@ export const servicePages: PageDoc[] = [
         ],
       },
       {
+        /* Respite, excursion support and counselling were named by the
+           business as services it intends to offer. None has started,
+           and the first support worker does not start until 8 January
+           2027, so they are listed here as planned and nowhere else.
+           Move one into the grid above only when it is actually being
+           delivered — a planned service in a list of current ones is
+           the kind of thing a provider's due diligence catches. */
+        _type: "richText",
+        id: "planned",
+        heading: "Planned, not yet available",
+        tone: "warm",
+        paragraphs: [
+          "We intend to offer respite, excursion support and counselling. None of them has started, and we are not taking referrals for them.",
+          "They are listed here so you know where we are heading rather than discovering it in a conversation. We will move each one into the list above when it is actually being delivered, and not before.",
+        ],
+      },
+      {
         _type: "featureSplit",
         id: "accountability",
         eyebrow: "The thing you are actually weighing up",
@@ -303,7 +320,9 @@ export const servicePages: PageDoc[] = [
         tone: "tint",
         points: [
           "NDIS Worker Screening Checks for workers in risk-assessed roles",
+          "Working with Children Check where a participant is under 18",
           "NDIS Code of Conduct training completed and recorded",
+          "First aid and CPR, current and tracked to expiry",
           "Infection prevention and control",
           "Safe manual handling and safe use of cleaning products",
           "Dementia awareness",
@@ -342,6 +361,7 @@ export const servicePages: PageDoc[] = [
         body: "Against the issuing register where one exists — never against a scan someone sent us.",
         points: [
           "NDIS Worker Screening Checks for workers in risk-assessed roles",
+          "Working with Children Check where a participant is under 18",
           "Right to work in Australia verified",
           "Qualifications sighted and verified",
           "Reference checks completed before first delivery",
@@ -527,8 +547,10 @@ export const servicePages: PageDoc[] = [
         points: [
           "Certificate III in Individual Support, or actively working towards it",
           "NDIS Worker Screening Check, verified at source and tracked to expiry",
+          "Working with Children Check where a participant is under 18",
           "NDIS Code of Conduct training, completed and recorded",
           "NDIS Worker Orientation Module",
+          "First aid and CPR, current and tracked to expiry",
           "Manual handling and infection prevention and control",
           "Dementia awareness",
           "Elder abuse awareness and mandatory reporting obligations",

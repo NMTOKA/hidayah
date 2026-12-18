@@ -27,7 +27,7 @@ export const homePage: PageDoc = {
       eyebrow: "NDIS supports · Melbourne's north",
       heading: "Support you can account for.",
       body:
-        "We deliver NDIS supports on your behalf, under a written subcontract, using our own workers under our own supervision. You keep the registration, the funding and the participant relationship. We make sure the delivery never becomes a compliance problem for you.",
+        "We deliver NDIS supports on your behalf, under a written subcontract, using our own workers under our own supervision. You keep the registration, the funding and the participant relationship. Our job is to make the delivery straightforward to oversee — screening and training evidenced before a first shift, incidents reported the same day, and records you can produce for an auditor.",
       primary: { href: "/contact", label: "Discuss a partnership" },
       secondary: {
         href: "/services/how-we-work-together",

@@ -59,7 +59,10 @@ export function ReferralForm() {
           id="serviceNeeded"
           name="serviceNeeded"
           label="What support is needed"
-          hint="For example: daily personal care, SIL staffing, respite."
+          /* Respite was an example here while it is a planned service we do
+             not deliver, and we do not deliver SIL at all — it needs
+             registration. Examples now name only current supports. */
+          hint="For example: daily personal care, household tasks, community access."
           error={e.serviceNeeded}
           required
         />

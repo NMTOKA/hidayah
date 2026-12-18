@@ -152,7 +152,9 @@ export const sectorPages: PageDoc[] = [
         tone: "tint",
         points: [
           "NDIS Worker Screening Check, verified and monitored",
+          "Working with Children Check where a participant is under 18",
           "NDIS Worker Orientation Module completed",
+          "First aid and CPR, current and tracked to expiry",
           "Understanding of the NDIS Code of Conduct",
           "Positive behaviour support awareness",
           "Restrictive practices — what they are and the obligations around them",
