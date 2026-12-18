@@ -8,8 +8,8 @@ import type { PageDoc } from "@/lib/content/types";
  * with and who is accountable" — not "why should my mother choose you".
  *
  * Still outstanding, and deliberately absent rather than invented: the real
- * founding story (see the comment on /about/our-story), Thien's background
- * and qualifications (see /about/team), the office address, and the exact
+ * founding story (see the comment on /about/our-story), Thien's and Nazir's
+ * backgrounds and qualifications (see /about/team), the office address, and the exact
  * suburbs we cover. None of these are
  * placeholders on the page — where a fact is missing the copy either omits
  * it or says it is confirmed on request.
@@ -81,6 +81,25 @@ export const aboutPages: PageDoc[] = [
           "Worker screening and training before anyone delivers a service",
           "Incident reporting to the providers we work with",
           "The evidence providers need to demonstrate oversight of us",
+        ],
+      },
+      {
+        /* Name and role confirmed by the business (Dec 2026), from the
+           Provider+ governance meetings. Still to add, and not to be
+           invented: Nazir's background and qualifications, and a real
+           photograph or none at all. */
+        _type: "featureSplit",
+        id: "operations",
+        eyebrow: "Operations Manager",
+        heading: "Nazir Mtoka",
+        tone: "sand",
+        body:
+          "Nazir runs delivery day to day. Where Thien holds the agreement with a provider, Nazir is who a provider's coordinator deals with once a service starts.",
+        points: [
+          "Rostering, worker matching and cover when someone is away",
+          "Checking screening and training are current before a first shift",
+          "Recording incidents, feedback and complaints, and escalating them",
+          "Keeping the registers a provider or an auditor can ask to see",
         ],
       },
       {
@@ -195,6 +214,7 @@ export const aboutPages: PageDoc[] = [
           "Our application for NDIS provider registration is with the NDIS Quality and Safeguards Commission and has not been granted. We are not a registered NDIS provider today and we will not describe ourselves as one.",
           "That is not a barrier to most of what we do. We deliver NDIS supports as a subcontractor to registered providers, and directly for self-managed and plan-managed participants — neither requires us to be registered.",
           "It does rule some things out, and we would rather say so here than in a meeting. We do not deliver supported independent living: since 1 July 2026 that requires registration regardless of how a participant's plan is managed. We also do not deliver specialist disability accommodation, behaviour support, or any support involving restrictive practices.",
+          "Our application covers early childhood intervention, therapeutic supports and group-based activity in the community, each with a nominated delegate who holds membership of the relevant professional body. None of those are supports we deliver today. They become available when the Commission grants the registration and the audit is passed — not before, and we will say so on this page when it happens.",
           "Whether or not we are registered, the NDIS Code of Conduct applies to us and to every worker. Our workers hold NDIS Worker Screening Checks and complete the NDIS Worker Orientation Module before they support anyone.",
         ],
       },
@@ -210,6 +230,41 @@ export const aboutPages: PageDoc[] = [
           "The Aged Care Code of Conduct",
           "The Aged Care Rules 2025, including service agreement requirements",
           "Privacy Act 1988 and the Australian Privacy Principles",
+        ],
+      },
+      {
+        /* Added Dec 2026 from the Provider+ governance work. Only name a
+           register here once it genuinely exists and is being maintained —
+           an auditor and a provider's quality manager will both ask to see
+           them, and a listed register that is empty is worse than an
+           unlisted one. Progress is tracked in docs/GOVERNANCE.md. */
+        _type: "featureSplit",
+        id: "oversight",
+        eyebrow: "How we evidence it",
+        heading: "The records behind the claim.",
+        body:
+          "A provider subcontracting delivery to us is accountable for our workers as if they were its own, so \u201ctrust us\u201d is not an answer. These are the records we keep, and a provider or an auditor can ask to see any of them.",
+        tone: "sand",
+        points: [
+          "A worker check register — screening, clearances and training, with expiry dates tracked",
+          "Incident, feedback and complaints registers, each with what was done about the entry",
+          "A continuous improvement register, so a complaint has to end in a change or a reason",
+          "Conflict of interest and compliance registers, reviewed at each governance meeting",
+          "Version control on every policy, so you can see which version applied on a given day",
+        ],
+      },
+      {
+        /* Business continuity and emergency planning. Written against the
+           Hume City Council Municipal Emergency Management Plan 2025–2027,
+           which is the plan that actually governs our service area. Do not
+           claim a tested plan until it has been tested. */
+        _type: "richText",
+        id: "continuity",
+        heading: "When something goes wrong",
+        paragraphs: [
+          "Heat, fire and flood are the emergencies that matter in Melbourne\u2019s north, and the people we support are among the least able to absorb them. We plan against the Hume City Council municipal emergency management plan rather than a generic template.",
+          "Each client has a named worker and a backup, so an absence is covered rather than cancelled. If a visit cannot go ahead we call the person, we call the provider who holds their care, and we say when we will be there instead \u2014 we do not leave a cancellation to be discovered at the door.",
+          "Every person we support has our mobile number and the numbers of the services to call if ours is unreachable. We would rather they ring someone else than no one.",
         ],
       },
       {
@@ -250,7 +305,10 @@ export const aboutPages: PageDoc[] = [
       {
         /* Still to add, neither invented in the meantime: the registered
            office address, and the confirmed suburbs or council areas we cover.
-           Geelong, Ballarat and Bendigo were removed in Sep 2026 — they were
+           Hume City Council was confirmed as the core service area in Dec 2026
+           and is the council whose emergency management plan we plan against;
+           the surrounding suburbs are deliberately left unnamed until we can
+           staff them. Geelong, Ballarat and Bendigo were removed in Sep 2026 — they were
            aspirational, not places a new domestic assistance service based in
            Roxburgh Park can reliably reach. Each region should eventually get its own page — location
            landing pages are the bulk of a care provider's organic search
@@ -259,7 +317,7 @@ export const aboutPages: PageDoc[] = [
         id: "locations",
         heading: "Our service areas",
         paragraphs: [
-          "Hidayah Care Australia is based in Roxburgh Park and delivers domestic assistance in Melbourne's northern suburbs. We will widen that as our workforce grows, not before.",
+          "Hidayah Care Australia is based in Roxburgh Park and delivers domestic assistance across the Hume City Council area and the northern suburbs around it. We will widen that as our workforce grows, not before.",
           "Coverage genuinely varies by suburb, so we confirm it against your actual clients rather than publishing a map. A weekly visit is only worth promising if the same worker can reliably get there every week.",
           "Tell us the suburbs and the number of visits, and we will give you a straight answer at the first conversation — including when the answer is that we cannot deliver it consistently yet.",
         ],

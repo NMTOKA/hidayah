@@ -11,8 +11,9 @@
 | **ABN** | 68 701 505 857 — active 18 Aug 2026, GST registered |
 | **Registered business name** | Hidayah Care Australia Aged Care & Disability Support |
 | **Director** | Thien Basiroh |
+| **Operations Manager** | Nazir Mtoka |
 | **Service** | Domestic assistance only, for now — personal care and nursing are parked until we expand |
-| **Location / service area** | Roxburgh Park, VIC 3064 · Melbourne's north |
+| **Location / service area** | Roxburgh Park, VIC 3064 · Hume City Council area, Melbourne's north |
 | **Website** | Built, 42 pages, deployed to Vercel production — **publicly reachable**, see below |
 | **Repo** | `NMTOKA/hidayah` (private) → auto-deploys `main` to Vercel production |
 
@@ -25,7 +26,7 @@
 
 **Current phase:** pre-launch. The site is complete enough to launch; the business is not.
 As at 29 Sep 2026 there are **no workers engaged, no insurance bound and no provider
-partnerships**, so Hidayah cannot yet deliver an hour of care. The economics, the standard
+partnerships**, so Hidayah cannot yet deliver an hour of care. Since then the registration and governance work has started with Provider+ (see [Phase 2c](#phase-2c--provider-registration-and-governance-added-19-dec-2026)), but none of the five audit documents exist yet. The economics, the standard
 commercial terms and the path to a first shift are in `docs/BUSINESS-MODEL.md`; provider
 due-diligence answers are in `docs/PARTNER-FAQ.md`.
 
@@ -249,6 +250,45 @@ to us, and self- or plan-managed participants who come to us directly (`/ndis/fo
 - [ ] Confirm pricing against the **NDIS Pricing Arrangements and Price Limits** — the
       participant page states we charge within them
 - [ ] A named **clinical governance lead** before personal care volume grows
+
+---
+
+## Phase 2c — Provider+ registration and governance (added 19 Dec 2026)
+
+Registration is being pursued through **Provider+**. Meetings held 22 Oct, 11 Nov and
+2 Dec 2026. The detail — document contents, register list, delegates, screening timeline —
+is in **`docs/GOVERNANCE.md`**; this is the tracker.
+
+**Registration groups in the application:** early childhood intervention, therapeutic
+supports, group-based activity in the community. Each has a nominated delegate holding
+professional body membership. `/about/quality-and-safety` names them as applied-for and
+explicitly not delivered. **They do not become services until registration is granted and
+the people to deliver them are engaged** — the site has already been corrected twice for
+claiming capability ahead of fact.
+
+- [x] Roles set in writing: Director Thien Basiroh, Operations Manager Nazir Mtoka
+- [x] Site updated with what is publishable — team page, governance page, service area
+- [ ] Org chart and a written position description per role
+- [ ] 🔴 **Business plan** — the heaviest audit item. Numbers pull from
+      `docs/BUSINESS-MODEL.md`, not restated. Needs SWOT, forecasting, marketing,
+      delegation of responsibility, and the capacity answers (40-hour week, transport
+      share, weeks operational, pricing arrangement)
+- [ ] Business continuity plan — what is the plan, what do you take, where do you go
+- [ ] Emergency preparedness checklist, against the **Hume** municipal emergency
+      management plan 2025–2027, not a generic template
+- [ ] Communication plan — monitored mobile, who calls participants, what they say,
+      participant contact list with our number as the last resort
+- [ ] Internal audit register, plus the eight registers in `docs/GOVERNANCE.md` §4
+- [ ] Blank templates ready to show at audit: complaints form, participant file,
+      incident register
+- [ ] Conflict of interest declaration (outstanding from 2 Dec)
+- [ ] Self-assessment (outstanding from 2 Dec)
+- [ ] 💰 Worker screening check + Working With Children Check — **screening sets the
+      first-shift date**, up to four weeks for NDIS Worker Screening
+- [ ] Register the worker screening employer number
+- [ ] 💰 SCHADS employment contracts via an HR consultancy, not drafted in-house
+- [ ] Confirm the signed-off vision, mission and values match the four value statements
+      already live on `/about/our-story`
 
 ---
 
